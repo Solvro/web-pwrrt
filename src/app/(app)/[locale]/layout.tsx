@@ -11,6 +11,7 @@ import Script from "next/script";
 
 import { ClientProviders } from "@/components/client-providers";
 import { Navbar } from "@/components/navbar";
+import { PageLoader } from "@/components/page-loader";
 import { FooterSection } from "@/components/section/FooterSection";
 import { getBannerData } from "@/functions/banner";
 import { routing } from "@/i18n/routing";
@@ -106,6 +107,7 @@ export default async function LocaleLayout({
         />
       </Head>
       <body className={cn(openSansFont.className, "overflow-x-hidden")}>
+        <PageLoader />
         <Script
           strategy="beforeInteractive"
           src={`https://www.google.com/recaptcha/api.js?render=${captchaKey}`}
