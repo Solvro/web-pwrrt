@@ -1,8 +1,10 @@
+import type { Metadata } from "next";
 import type { Locale } from "next-intl";
-import { getLocale } from "next-intl/server";
-import { redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 
+import { isEditorLoggedIn } from "@/functions/auth";
 import { getAllNews, getNewsBySlug } from "@/functions/news";
+import { pageMetadata } from "@/lib/seo";
 import { getUrlFromMedia } from "@/lib/utils";
 import type { News } from "@/payload-types";
 
@@ -17,35 +19,21 @@ export async function generateMetadata({
   params,
 }: {
   params: Promise<Iparams>;
-}) {
+}): Promise<Metadata> {
   const { newsId, locale } = await params;
-  const news = await getNewsBySlug(newsId, locale);
-  if (!news) {
-    return {
-      title: "Not found",
-    };
+  const news = await getNewsBySlug(newsId, locale, await isEditorLoggedIn());
+  if (news === null) {
+    return {};
   }
   return {
-    title: news.title,
-    description: news.shortDescription,
-    openGraph: {
+    ...pageMetadata({
+      locale,
+      path: `/news/${newsId}`,
       title: news.title,
       description: news.shortDescription,
-      images: news.images?.[0]
-        ? [
-            {
-              url: getUrlFromMedia(news.images[0]),
-            },
-          ]
-        : [],
-    },
-    alternates: {
-      canonical: `https://racing-pwr.pl/${locale}/news/${newsId}`,
-      languages: {
-        en: `https://racing-pwr.pl/en/news/${newsId}`,
-        pl: `https://racing-pwr.pl/pl/news/${newsId}`,
-      },
-    },
+      image: getUrlFromMedia(news.heroImage),
+      type: "article",
+    }),
   };
 }
 
@@ -69,24 +57,26 @@ const getPreviousNextNews = (
 };
 
 async function NewsPage(props: { params: Promise<Iparams> }) {
-  const parameters = await props.params;
-  const newsId = parameters.newsId;
-  const locale = await getLocale();
+  const { newsId, locale } = await props.params;
+  const isEditor = await isEditorLoggedIn();
+  const news = await getNewsBySlug(newsId, locale, isEditor);
+
+  if (news === null) {
+    notFound();
+  }
+
   const allNews = await getAllNews(locale);
-
-  if (!newsId) {
-    redirect("/news");
-  }
-
-  const news = await getNewsBySlug(newsId, locale);
-
-  if (!news) {
-    redirect("/news");
-  }
-
   const { prev, next } = getPreviousNextNews(allNews, news.slug);
 
-  return <NewsPageClient news={news} prev={prev} next={next} locale={locale} />;
+  return (
+    <NewsPageClient
+      news={news}
+      prev={prev}
+      next={next}
+      locale={locale}
+      livePreview={isEditor}
+    />
+  );
 }
 
 export default NewsPage;

@@ -2,13 +2,17 @@ import { useTranslations } from "next-intl";
 import type { StaticImageData } from "next/image";
 import Image from "next/image";
 import type { ComponentProps } from "react";
-import { FaArrowCircleRight } from "react-icons/fa";
+import { FiArrowRight } from "react-icons/fi";
 
 import { AccentLine } from "@/components/accent-line";
-import { Button } from "@/components/button";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
+/**
+ * Tile in the design system's style: square black box with a hairline frame (crimson on hover), the photo
+ * with its top-right corner cut at 45 degrees and a speed stripe along the cut, the label with a crimson
+ * line, one sentence and a crimson square arrow. The whole tile is the link.
+ */
 export function CtaCard({
   section,
   image,
@@ -16,6 +20,7 @@ export function CtaCard({
 }: {
   section: "team" | "partners";
   image: StaticImageData;
+  /** Crop of the photo (transform origin and object position); the photo is zoomed in. */
   className?: string;
 }) {
   const t = useTranslations("joinusSection");
@@ -23,39 +28,44 @@ export function CtaCard({
     section === "team" ? "/joinus" : "/partners";
   const title = t(`${section}.title`);
   const text = t(`${section}.text`);
-  // The card is as wide as its grid column; text sizes follow the card (@container queries), not the screen.
+
   return (
-    <div className="group font-monument-extended @container relative z-0 flex aspect-[1] w-full flex-col items-center justify-end gap-2 overflow-hidden rounded-3xl p-6 shadow-lg @xs:gap-6 @lg:gap-8">
-      <Image
-        className={cn(
-          "absolute inset-0 -z-10 size-full scale-130 object-cover transition-transform duration-700 group-hover:scale-135",
-          className,
-        )}
-        alt={title}
-        src={image}
-      />
-      <div
-        aria-hidden="true"
-        className="to-red/10 absolute inset-0 -z-10 bg-gradient-to-t from-black/80 from-30% via-black/60 via-45% to-70% shadow-[inset_0_0_150px_rgba(0,0,0,0.4)]"
-      />
-      <div className="text-custom-red flex items-center gap-4">
-        <AccentLine />
-        <h3 className="text-sm uppercase @2xs:shrink-0 @sm:text-lg">{title}</h3>
-        <AccentLine />
+    <Link
+      href={href}
+      className="group hover:border-crimson flex h-full flex-col border border-[#3a2a2b] bg-black transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+    >
+      <div className="relative">
+        <div
+          aria-hidden="true"
+          className="bg-crimson absolute inset-0 z-10 [clip-path:polygon(calc(100%_-_48px)_0,calc(100%_-_32px)_0,100%_32px,100%_48px)]"
+        />
+        <div className="relative aspect-[4/3] overflow-hidden [clip-path:polygon(0_0,calc(100%_-_64px)_0,100%_64px,100%_100%,0_100%)]">
+          <Image
+            className={cn(
+              "absolute inset-0 size-full scale-130 object-cover transition-transform duration-700 group-hover:scale-135",
+              className,
+            )}
+            alt=""
+            src={image}
+            sizes="(min-width: 768px) 45vw, 100vw"
+          />
+        </div>
       </div>
-      <p className="text-center text-sm font-light text-white @xs:text-xl @lg:text-3xl">
-        {text}
-      </p>
-      <Button
-        asChild
-        variant={null}
-        className="text-sm text-white @xs:text-lg @lg:text-xl"
-      >
-        <Link href={href}>
-          <span className="underline">{t("buttonText")}</span>
-          <FaArrowCircleRight />
-        </Link>
-      </Button>
-    </div>
+      <div className="flex flex-1 flex-col gap-5 p-6 md:p-8">
+        <div className="font-monument-extended text-grey-light flex items-center gap-4 text-xs uppercase sm:text-sm">
+          <span className="text-crimson shrink-0 [&>div]:w-10 sm:[&>div]:w-16">
+            <AccentLine />
+          </span>
+          <h3>{title}</h3>
+        </div>
+        <p className="text-lg leading-snug text-white md:text-2xl">{text}</p>
+        <span className="font-monument-extended mt-auto flex items-center gap-4 pt-2 text-sm text-white uppercase">
+          <span className="bg-crimson flex size-10 shrink-0 items-center justify-center transition-colors group-hover:bg-white group-hover:text-black">
+            <FiArrowRight aria-hidden="true" className="size-4" />
+          </span>
+          {t("buttonText")}
+        </span>
+      </div>
+    </Link>
   );
 }

@@ -1,8 +1,11 @@
 import config from "@payload-config";
 import { ArrowUpIcon } from "lucide-react";
+import type { Metadata } from "next";
+import type { Locale } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import Image from "next/image";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { getPayload } from "payload";
 import { BsFuelPumpFill } from "react-icons/bs";
 import { MdElectricCar } from "react-icons/md";
@@ -12,44 +15,50 @@ import { Container } from "@/components/container";
 import {
   getAllBolidsFunction,
   getBolidByNameFunction,
-  getFirstBolidFunction,
 } from "@/functions/bolid";
+import { pageMetadata } from "@/lib/seo";
 import { cn, getUrlFromMedia } from "@/lib/utils";
-import type { Bolid } from "@/payload-types";
 
 import { TeamSection } from "./_components/team-section";
 
 interface Iparams {
-  bolidId?: string;
+  bolidId: string;
+  locale: Locale;
 }
 
 export async function generateMetadata({
   params,
 }: {
   params: Promise<Iparams>;
-}) {
-  const { bolidId } = await params;
-  return {
-    title: bolidId,
-  };
+}): Promise<Metadata> {
+  const { bolidId, locale } = await params;
+  const bolid = await getBolidByNameFunction(bolidId, locale);
+  if (bolid === null) {
+    return {};
+  }
+  const t = await getTranslations({ locale, namespace: "metadata.pages" });
+  return pageMetadata({
+    locale,
+    path: `/bolid/${bolid.name}`,
+    title: bolid.name,
+    description:
+      bolid.short_description || t("bolid.description", { name: bolid.name }),
+    image: getUrlFromMedia(bolid.image),
+  });
 }
 
 async function BolidPage(props: { params: Promise<Iparams> }) {
   const parameters = await props.params;
   const locale = await getLocale();
-  const { bolidId } = parameters;
-  let bolid: Bolid | null = null;
+  const bolid = await getBolidByNameFunction(parameters.bolidId, locale);
 
-  bolid =
-    bolidId === undefined || bolidId === ""
-      ? await getFirstBolidFunction(locale)
-      : await getBolidByNameFunction(bolidId, locale);
-
-  if (!bolid) {
-    return <p>Bolid not found</p>;
+  if (bolid === null) {
+    notFound();
   }
 
-  const allBolids = await getAllBolidsFunction(locale, false, true);
+  const allBolids = await getAllBolidsFunction(locale, {
+    includeDrafts: true,
+  });
   const currentIndex = allBolids.findIndex((b) => b.name === bolid.name);
   const previousBolid = currentIndex > 0 ? allBolids[currentIndex - 1] : null;
   const nextBolid =
@@ -83,7 +92,7 @@ async function BolidPage(props: { params: Promise<Iparams> }) {
 
   return (
     <div className="flex flex-col">
-      <section className="flex min-h-150 w-full flex-col rounded-b-[100px] bg-[#D41E3E] max-md:rounded-b-[70px]">
+      <section className="bg-crimson flex min-h-150 w-full flex-col rounded-b-[100px] max-md:rounded-b-[70px]">
         <Container className="flex w-full flex-1 flex-col items-start justify-start pt-26 pb-10 max-md:pt-22 max-md:pb-6">
           <div className="w-full shrink-0 max-md:mt-4">
             {previousBolid ? (
@@ -99,7 +108,7 @@ async function BolidPage(props: { params: Promise<Iparams> }) {
               </div>
             )}
 
-            <h3 className="font-gilroy-heavy text-bolid-secondary mt-3 min-h-[2.5rem] text-4xl font-medium md:hidden">
+            <h3 className="font-gilroy-heavy text-grey-light mt-3 min-h-[2.5rem] text-4xl font-medium md:hidden">
               {previousBolid?.name ?? ""}
             </h3>
           </div>
@@ -114,7 +123,7 @@ async function BolidPage(props: { params: Promise<Iparams> }) {
                     : "max-md:h-auto",
                 )}
               >
-                <h3 className="font-gilroy-heavy text-bolid-secondary text-5xl font-medium max-md:hidden">
+                <h3 className="font-gilroy-heavy text-grey-light text-5xl font-medium max-md:hidden">
                   {previousBolid?.name ?? ""}
                 </h3>
                 <h1
@@ -156,7 +165,7 @@ async function BolidPage(props: { params: Promise<Iparams> }) {
                     !isDraft && "mt-2",
                   )}
                 >
-                  <h3 className="font-gilroy-heavy text-bolid-secondary mb-3 text-4xl font-medium">
+                  <h3 className="font-gilroy-heavy text-grey-light mb-3 text-4xl font-medium">
                     {nextBolid?.name ?? ""}
                   </h3>
                   {nextBolid ? (
@@ -173,7 +182,7 @@ async function BolidPage(props: { params: Promise<Iparams> }) {
                   )}
                 </div>
                 <div className="flex-1 max-md:hidden" />
-                <h3 className="font-gilroy-heavy text-bolid-secondary text-5xl font-medium max-md:hidden">
+                <h3 className="font-gilroy-heavy text-grey-light text-5xl font-medium max-md:hidden">
                   {nextBolid?.name ?? ""}
                 </h3>
               </div>
@@ -187,14 +196,14 @@ async function BolidPage(props: { params: Promise<Iparams> }) {
                 <div className="flex h-full w-60 flex-col items-start justify-center gap-4 max-md:h-auto max-md:w-full max-md:pb-2">
                   <div className="flex w-full items-center gap-4">
                     <div className="flex-1">
-                      <p className="font-sculptor text-bolid-secondary font-bold">
+                      <p className="font-sculptor text-grey-light font-bold">
                         {t("year")}
                       </p>
                       <h4 className="font-gilroy-heavy text-4xl text-white">
                         {bolid.year}
                       </h4>
                     </div>
-                    <div className="bg-bolid-secondary h-5 w-px"></div>
+                    <div className="bg-grey-light h-5 w-px"></div>
                     <div className="flex flex-1 items-center justify-center">
                       {isElectric ? (
                         <MdElectricCar
@@ -209,28 +218,28 @@ async function BolidPage(props: { params: Promise<Iparams> }) {
                       )}
                     </div>
                   </div>
-                  <div className="bg-bolid-secondary h-px w-full"></div>
+                  <div className="bg-grey-light h-px w-full"></div>
                   <div>
-                    <p className="font-sculptor text-bolid-secondary font-bold">
+                    <p className="font-sculptor text-grey-light font-bold">
                       {t("power")}
                     </p>
                     <h4 className="font-gilroy-heavy text-4xl text-white">
                       {bolid.power}
                     </h4>
                   </div>
-                  <div className="bg-bolid-secondary h-px w-full"></div>
+                  <div className="bg-grey-light h-px w-full"></div>
                   <div className="flex w-full items-center gap-4">
                     <div className="flex-1">
-                      <p className="font-sculptor text-bolid-secondary font-bold">
+                      <p className="font-sculptor text-grey-light font-bold">
                         {t("accelerationUnit")}
                       </p>
                       <h4 className="font-gilroy-heavy text-4xl text-white">
                         {bolid.acceleration}
                       </h4>
                     </div>
-                    <div className="bg-bolid-secondary h-5 w-px"></div>
+                    <div className="bg-grey-light h-5 w-px"></div>
                     <div className="flex-1">
-                      <p className="font-sculptor text-bolid-secondary font-bold">
+                      <p className="font-sculptor text-grey-light font-bold">
                         {t("mass")}
                       </p>
                       <h4 className="font-gilroy-heavy text-4xl text-white">

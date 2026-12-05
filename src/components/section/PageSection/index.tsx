@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { AccentLine } from "@/components/accent-line";
+import { PAGE_GUTTER, SectionLabel } from "@/components/section-label";
 import { cn } from "@/lib/utils";
 
 export function PageSection({
@@ -17,20 +18,22 @@ export function PageSection({
   return (
     <section
       className={cn(
-        "px-6 py-12 md:px-12 lg:px-24 2xl:px-48",
-        isRedBackground ? "bg-custom-red" : "bg-background",
+        PAGE_GUTTER,
+        "py-12",
+        // DRAFT: no background of its own, so the page's faint lines show through
+        isRedBackground && "bg-crimson",
       )}
     >
-      <header
-        className={cn(
-          "font-monument-extended flex items-center gap-12 py-12 font-normal uppercase",
-          isRedBackground ? "text-white" : "text-custom-red",
-        )}
-      >
-        {sectionNumber}
-        <AccentLine />
-        {header}
-      </header>
+      {isRedBackground ? (
+        <header className="font-monument-extended flex items-center gap-6 py-12 font-normal text-white uppercase sm:gap-12">
+          {sectionNumber}
+          <AccentLine />
+          {header}
+        </header>
+      ) : (
+        // same label as the redesigned subpages: grey name, crimson line
+        <SectionLabel number={sectionNumber}>{header}</SectionLabel>
+      )}
       {children}
     </section>
   );

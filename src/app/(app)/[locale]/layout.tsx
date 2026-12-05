@@ -5,16 +5,17 @@ import type { Locale } from "next-intl";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Open_Sans } from "next/font/google";
-import Head from "next/head";
 import { notFound } from "next/navigation";
-import Script from "next/script";
 
 import { ClientProviders } from "@/components/client-providers";
+import { DraftSwitcher } from "@/components/draft/draft-switcher";
+import { SiteBackground } from "@/components/draft/site-background";
 import { Navbar } from "@/components/navbar";
 import { PageLoader } from "@/components/page-loader";
 import { FooterSection } from "@/components/section/FooterSection";
 import { getBannerData } from "@/functions/banner";
 import { routing } from "@/i18n/routing";
+import { SITE_URL, pageMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 import { ToasterProvider } from "@/providers/toaster-provider";
 
@@ -37,17 +38,13 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: "metadata" });
 
   return {
+    metadataBase: new URL(SITE_URL),
     title: {
       template: t("titleTemplate"),
       default: t("titleDefault"),
     },
     description: t("description"),
-    authors: [
-      {
-        name: "Solvro Team",
-        url: "https://solvro.pwr.edu.pl",
-      },
-    ],
+    authors: [{ name: "(name) creative" }],
     robots: "index, follow",
     keywords: [
       "PWR Racing Team",
@@ -58,23 +55,14 @@ export async function generateMetadata({
       "Formula Student Poland",
       "Formula Student Europe",
       "pwrrt",
-      "pwr",
+      "pwrracing",
       "wrocław",
       "politechnika wrocławska",
-      "politechnika wrocławska",
-      "pwrracing",
-      "wroclaw racing",
-      "wrocław racing",
-      "wrocław racing team",
       "wrocław racing team",
     ],
-    alternates: {
-      canonical: `https://racing-pwr.pl/${locale}`,
-      languages: {
-        en: "https://racing-pwr.pl/en",
-        pl: "https://racing-pwr.pl/pl",
-      },
-    },
+    twitter: { card: "summary_large_image" },
+    // Pages override this with their own canonical URL (see lib/seo.ts).
+    openGraph: pageMetadata({ locale }).openGraph,
   };
 }
 
@@ -92,38 +80,25 @@ export default async function LocaleLayout({
   // eslint-disable-next-line @typescript-eslint/no-deprecated -- see src/i18n/request.ts
   setRequestLocale(locale as "pl" | "en");
 
-  const captchaKey = process.env.NEXT_PUBLIC_CAPTCHA_SITE_KEY ?? "";
   const bannerItems = await getBannerData();
+  const gaId = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID;
 
   return (
     <html lang={locale}>
-      <Head>
-        <link rel="alternate" hrefLang="en" href="https://racing-pwr.pl/en" />
-        <link rel="alternate" hrefLang="pl" href="https://racing-pwr.pl/pl" />
-        <link
-          rel="alternate"
-          hrefLang="x-default"
-          href="https://racing-pwr.pl/"
-        />
-      </Head>
       <body className={cn(openSansFont.className, "overflow-x-hidden")}>
         <PageLoader />
-        <Script
-          strategy="beforeInteractive"
-          src={`https://www.google.com/recaptcha/api.js?render=${captchaKey}`}
-        />
         <NextIntlClientProvider>
           <ClientProviders>
+            <SiteBackground />
             <Navbar bannerItems={bannerItems} />
             {children}
             <FooterSection />
             <ToasterProvider />
+            {process.env.NODE_ENV === "development" ? <DraftSwitcher /> : null}
           </ClientProviders>
         </NextIntlClientProvider>
       </body>
-      <GoogleAnalytics
-        gaId={process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID ?? ""}
-      />
+      {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
     </html>
   );
 }

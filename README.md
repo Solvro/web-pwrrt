@@ -1,47 +1,73 @@
-<!-- 6353 61,4GB -->
+# PWR Racing Team – strona internetowa
 
-<!--
-git add .
-git commit -m "link"
-git push github main
--->
+Strona [racing-pwr.pl](https://racing-pwr.pl) razem z panelem do edycji treści.
 
-<!--! loga sponsorów -->
-<!--TODO errory z img -->
+- **Next.js 16** (App Router) – publiczna strona w dwóch językach (`/pl`, `/en`, [next-intl](https://next-intl.dev)).
+- **Payload CMS 3** działa wewnątrz tej samej aplikacji: panel `/admin`, API `/api`.
+- **MongoDB** – baza danych, **S3 / Google Cloud Storage** – zdjęcia i pliki.
+- Formularze (kontakt, zgłoszenie błędu, partnerzy) trafiają do **Google Forms** po weryfikacji **reCAPTCHA v3**.
 
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+## Uruchomienie lokalnie
 
-## Getting Started
-
-First, run the development server:
+Potrzebne: Node.js 22, pnpm 10 (`corepack enable`), MongoDB 8.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env    # uzupełnij PAYLOAD_SECRET i DATABASE_URI
+pnpm install
+pnpm dev                # http://localhost:3000, panel: http://localhost:3000/admin
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Bez `S3_BUCKET` w `.env` pliki są zapisywane lokalnie w `./media`. Bez kluczy reCAPTCHA i Google Forms
+formularze się nie wyślą, reszta strony działa.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Dane z produkcji (opcjonalnie)
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+`pnpm seed:local` wczytuje do **lokalnej** bazy eksport z panelu (pliki JSON z REST API + zdjęcia),
+domyślnie z folderu `../db-export`. `pnpm seed:local reset` kasuje lokalne treści i wczytuje je od nowa.
+Skrypt odmówi pracy, jeśli `DATABASE_URI` nie wskazuje na `localhost`. Opis formatu eksportu jest na górze
+[`scripts/seed-from-export.ts`](scripts/seed-from-export.ts).
 
-## Learn More
+## Skrypty
 
-To learn more about Next.js, take a look at the following resources:
+| Komenda                       | Co robi                                                               |
+| ----------------------------- | --------------------------------------------------------------------- |
+| `pnpm dev`                    | serwer deweloperski                                                   |
+| `pnpm build`                  | build produkcyjny (nie wymaga bazy – strony renderują się na żądanie) |
+| `pnpm start`                  | uruchomienie zbudowanej aplikacji                                     |
+| `pnpm lint`                   | ESLint                                                                |
+| `pnpm types:check`            | TypeScript                                                            |
+| `pnpm format`                 | Prettier                                                              |
+| `pnpm knip`                   | szukanie nieużywanego kodu i zależności                               |
+| `pnpm payload generate:types` | po zmianie kolekcji: odświeża `src/payload-types.ts`                  |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Struktura
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+```
+src/
+  app/(app)/[locale]/   publiczne strony (pl/en)
+  app/(payload)/        panel admina i API Payload (generowane)
+  collections/          kolekcje CMS (aktualności, bolidy, zespół, partnerzy, pliki…)
+  globals/              pojedyncze ustawienia (stopka, kontakt, rekrutacja, pasek ogłoszeń…)
+  functions/            odczyt danych dla stron (tylko serwer)
+  actions/              server actions (formularze)
+  lib/                  pomocnicze: SEO, reCAPTCHA, start Payload
+messages/               teksty interfejsu pl/en
+scripts/                skrypty narzędziowe (seed lokalnej bazy)
+```
 
-## Deploy on Vercel
+## Zasady przy zmianach w CMS
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Każda kolekcja, global i pole ma **polską etykietę**, grupę w menu (`src/collections/admin-groups.ts`)
+  i krótki opis, co zmienia na stronie. Panel obsługują osoby nietechniczne.
+- Po zmianie pól: `pnpm payload generate:types`.
+- Zmiana `index`/`unique` pola wymaga dopisania kolekcji do listy w `src/lib/payload-startup.ts`
+  (indeksy synchronizują się przy starcie).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+## Zmienne środowiskowe
+
+Pełna lista z opisami: [`.env.example`](.env.example).
+
+## Commity
+
+Conventional Commits (`feat:`, `fix:`, `chore:` …), sprawdzane przez commitlint. CI (GitHub Actions)
+sprawdza formatowanie, lint i typy.

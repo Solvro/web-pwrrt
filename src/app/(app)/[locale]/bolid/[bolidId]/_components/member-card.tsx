@@ -155,9 +155,10 @@ export function MemberCard({ member, roleHistory }: MemberCardProps) {
                   <div className="relative mt-3 w-full py-2">
                     <div className="absolute top-0 left-[3px] h-full w-[2px] rounded-lg bg-neutral-400"></div>
                     <div className="custom-scrollbar flex max-h-28 w-full flex-col gap-2 overflow-x-hidden overflow-y-auto pr-1 text-white">
-                      {roleHistory.map((role) => (
+                      {roleHistory.map((role, index) => (
                         <div
-                          key={`${role.bolidName}-${role.role}`}
+                          // The same role can repeat in two departments of one bolid.
+                          key={`${role.bolidName}-${role.department}-${role.role}-${String(index)}`}
                           className="relative flex min-w-0 items-start"
                         >
                           <div className="mt-[7px] h-2 w-2 shrink-0 rounded-full bg-white"></div>
@@ -193,6 +194,7 @@ export function MemberCard({ member, roleHistory }: MemberCardProps) {
                         label={t("writeToMe")}
                         onClick={handleMail(member.email)}
                         icon={FaEnvelope}
+                        variant="crimson"
                       />
 
                       <button
@@ -203,7 +205,7 @@ export function MemberCard({ member, roleHistory }: MemberCardProps) {
                           t("emailClipboardSuccess"),
                           t("emailClipboardError"),
                         )}
-                        className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-blue-500 text-white transition duration-300 ease-in-out hover:scale-105 hover:opacity-80"
+                        className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white text-black transition duration-300 ease-in-out hover:scale-105 hover:opacity-80"
                       >
                         <FaCopy size={16} />
                       </button>

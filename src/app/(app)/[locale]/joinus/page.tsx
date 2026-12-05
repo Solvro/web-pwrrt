@@ -1,74 +1,40 @@
-import Photo1 from "@public/images/joinus/new_images/photo1.jpg";
-import type { Metadata } from "next";
-import { useTranslations } from "next-intl";
-import Image from "next/image";
+import { getTranslations } from "next-intl/server";
 
-import { PageSection } from "@/components/section/PageSection";
-import { Text } from "@/components/text";
-import { Title } from "@/components/title";
+import { PAGE_GUTTER, SectionLabel } from "@/components/section-label";
+import { staticPageMetadata } from "@/lib/seo";
+import { cn } from "@/lib/utils";
 
-import { CarouselSection } from "./carousel-section";
-import { JoinUsTimerSection } from "./join-us-timer-section";
+import { DivisionsGrid } from "./_components/divisions-grid";
+import { RecruitmentHero } from "./_components/recruitment-hero";
 
-export const metadata: Metadata = {
-  title: "Join Us",
-};
+export const generateMetadata = staticPageMetadata("joinus", "/joinus");
 
-export default function JoinUsPage() {
-  const t = useTranslations("joinUs");
+export default async function JoinUsPage() {
+  const t = await getTranslations("joinUs");
 
   return (
-    <div className="bg-background relative w-screen overflow-x-hidden">
-      <div className="relative inset-0 max-md:mt-22.5 md:h-screen">
-        <Image
-          src={Photo1}
-          alt="Join Us"
-          className="h-full w-full object-cover"
-        />
+    // DRAFT (December 2026): redesigned like /partners – no background of its own, so the site background (lines) shows through
+    <div className="pt-[100px] md:pt-[80px]">
+      <RecruitmentHero />
 
-        <div className="absolute inset-0 bg-black/70" />
-
-        <div className="absolute inset-x-0 bottom-0 z-10 flex justify-center px-4 md:bottom-20">
-          <div className="w-full max-w-5xl">
-            <JoinUsTimerSection />
-          </div>
-        </div>
-      </div>
-
-      <PageSection
-        isRedBackground={false}
-        sectionNumber={2}
-        header={t("career")}
-      >
-        <div className="relative mt-6 flex w-full flex-col items-center">
-          <div className="inset-0 flex flex-col gap-4 px-4 py-10 md:w-190">
-            <Title font="monument-extended" color="white" size="medium">
-              {t("racingTeamTitle")}
-            </Title>
-            <Text
-              font="monument-extended-light"
-              small
-              wide
-              center
-              color="white"
-            >
+      <section className={cn(PAGE_GUTTER, "pb-16")}>
+        <SectionLabel number={2}>{t("career")}</SectionLabel>
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-12 lg:gap-x-12">
+          <h2 className="font-monument-extended text-2xl text-white uppercase sm:text-4xl lg:col-span-5">
+            {t("racingTeamTitle")}
+          </h2>
+          <div className="flex flex-col gap-6 border-white/10 lg:col-span-7 lg:border-l lg:pl-12">
+            <p className="text-base leading-relaxed text-white md:text-lg">
               {t("careerDescription1")}
-            </Text>
-            <div className="opacity-50">
-              <Text
-                font="monument-extended-light"
-                small
-                wide
-                center
-                color="white"
-              >
-                {t("careerDescription2")}
-              </Text>
-            </div>
+            </p>
+            <p className="text-base leading-relaxed text-white/60 md:text-lg">
+              {t("careerDescription2")}
+            </p>
           </div>
         </div>
-      </PageSection>
-      <CarouselSection />
+      </section>
+
+      <DivisionsGrid />
     </div>
   );
 }

@@ -2,7 +2,40 @@
   "metadata": {
     "titleTemplate": "%s | PWR Racing",
     "titleDefault": "PWR Racing Team",
-    "description": "PWR Racing Team to Strategiczne Koło Naukowe, a zarazem najstarszy i najbardziej utytułowany Zespół wyścigowy Formula Student w Polsce, działający przy Politechnice Wrocławskiej."
+    "description": "PWR Racing Team to Strategiczne Koło Naukowe, a zarazem najstarszy i najbardziej utytułowany Zespół wyścigowy Formula Student w Polsce, działający przy Politechnice Wrocławskiej.",
+    "pages": {
+      "about": {
+        "title": "O nas",
+        "description": "Historia PWR Racing Team, nasze działy, warsztat i udział w zawodach Formula Student."
+      },
+      "team": {
+        "title": "Zespół",
+        "description": "Poznaj ludzi, którzy projektują i budują bolidy PWR Racing Team."
+      },
+      "partners": {
+        "title": "Partnerzy",
+        "description": "Firmy i instytucje, które wspierają PWR Racing Team."
+      },
+      "partnersJoin": {
+        "title": "Zostań partnerem",
+        "description": "Dołącz do grona partnerów PWR Racing Team i wspieraj studencki motorsport."
+      },
+      "joinus": {
+        "title": "Rekrutacja",
+        "description": "Dołącz do PWR Racing Team – zespołu Formula Student Politechniki Wrocławskiej."
+      },
+      "contact": {
+        "title": "Kontakt",
+        "description": "Skontaktuj się z PWR Racing Team – e-mail, telefon i osoby kontaktowe."
+      },
+      "news": {
+        "title": "Aktualności",
+        "description": "Najnowsze wiadomości z życia PWR Racing Team."
+      },
+      "bolid": {
+        "description": "Bolid {name} zespołu PWR Racing Team."
+      }
+    }
   },
   "heroSection": {
     "subtitle": "26. miejsce na świecie w Formula Student",
@@ -206,7 +239,7 @@
       },
       "business": {
         "title": "Business Plan Presentation",
-        "text": "Konkurencja, podczas której Członkowie Zespołu wcielają się w rolę zarządu start-upu, przykładowo tworzonych na zamówienie hamulców. Za pomocą dziesięciominutowej prezentacji mają za zadanie przekonać sędziów odgrywających inwestorów do wsparcia ich modelu biznesowego."
+        "text": "Konkurencja oceniająca umiejętność opracowania, zaprezentowania i obrony kompletnego modelu biznesowego opartego na produkcie wykorzystującym komponent naszego bolidu. Zespół ma dziesięć minut na pitch przed jury w roli inwestorów, po czym odpowiada na ich pytania podczas sesji Q&A."
       }
     }
   },
@@ -220,7 +253,25 @@
     "formSubmitBugReport": "Zgłoś błąd na stronie",
     "formSubmitContactButton": "Wyślij",
     "formSubmitContactReport": "Skontaktuj się z nami",
-    "theyWillAnswer": "Oni odpowiedzą na twoje pytania"
+    "theyWillAnswer": "Oni odpowiedzą na twoje pytania",
+    "formSending": "Wysyłanie…",
+    "formSent": "Dziękujemy! Wiadomość została wysłana.",
+    "bugReportSent": "Dziękujemy za zgłoszenie błędu!",
+    "formError": "Nie udało się wysłać wiadomości. Spróbuj ponownie później albo napisz do nas e-mailem.",
+    "captchaError": "Weryfikacja antyspamowa nie powiodła się. Odśwież stronę i spróbuj ponownie.",
+    "invalidEmail": "Podaj poprawny adres e-mail.",
+    "emptyMessage": "Wpisz treść wiadomości.",
+    "messageTooLong": "Wiadomość jest za długa.",
+    "fieldTooLong": "Ten tekst jest za długi.",
+    "bugReportTitle": "Zgłoś błąd na stronie",
+    "noEmail": "Brak adresu e-mail",
+    "noPhone": "Brak numeru",
+    "copied": "Skopiowano do schowka: {value}",
+    "copyFailed": "Nie udało się skopiować.",
+    "emailLabel": "E-mail",
+    "phoneLabel": "Telefon",
+    "writeLabel": "Napisz do nas",
+    "peopleLabel": "Osoby kontaktowe"
   },
   "joinUs": {
     "pageTitle": "REKRUTACJA",
@@ -231,16 +282,19 @@
     "recruitmentOpen": "Rekrutacja otwarta! Dołącz do nas i twórz z nami coś wyjątkowego. 🚀",
     "recruitmentOpenEndIn": "REKRUTACJA TRWA JESZCZE PRZEZ:",
     "career": "KARIERA",
-    "careerDescription1": "W naszym zespole każdy znajdzie przestrzeń do rozwoju – niezależnie od kierunku studiów czy doświadczenia. Działamy w wielu obszarach, od zaawansowanej inżynierii i projektowania bolidu, po marketing, PR i kontakty z partnerami.",
-    "careerDescription2": "Niezależnie od tego, czy interesuje Cię mechanika, elektronika, zarządzanie projektem, grafika czy media społecznościowe – PWR Racing Team to miejsce, gdzie Twoje umiejętności się liczą. Tworzymy zespół z pasją, a każda ścieżka jest równie ważna w drodze po sukces.",
+    "careerDescription1": "W naszym zespole każdy znajdzie przestrzeń do rozwoju – niezależnie od kierunku studiów czy doświadczenia. Zespół dzieli się na trzy piony – Mechaniczny, Elektryczny i Operacyjny – w których działa 16 podprojektów. Każdy podprojekt ma swojego Lidera, do którego raportują jego Członkowie.",
+    "careerDescription2": "Niezależnie od tego, czy interesuje Cię mechanika, elektronika, programowanie, media społecznościowe, współpraca z partnerami czy biznes – PWR Racing Team to miejsce, gdzie Twoje umiejętności się liczą. Poniżej opisujemy, czym zajmuje się każdy pion i podprojekt.",
     "whereToJoin": "GDZIE MOŻESZ DOŁĄCZYĆ",
-    "subprojectsLabel": "Podprojekty:",
     "days": "DNI",
     "hours": "GODZIN",
     "minutes": "MINUT",
     "seconds": "SEKUND",
     "becomePartner": "Zostań Partnerem",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "apply": "Aplikuj",
+    "recruitmentEnded": "Rekrutacja zakończona. Dziękujemy za zainteresowanie",
+    "recruitmentSoon": "Termin kolejnej rekrutacji podamy wkrótce",
+    "photoAlt": "Zespół PWR Racing Team z bolidem"
   },
   "admin": {
     "title": "Zaloguj się do panelu administratora",
@@ -260,7 +314,28 @@
     "platynowi": "Partnerzy platynowi",
     "strategiczni": "Partnerzy strategiczni",
     "mainPhotoDesc": "Zostań naszym partnerem i zyskaj międzynarodową promocję, większą widoczność marki i skuteczny employer branding. Dołącz do innowacyjnego projektu i pokaż się światu!",
-    "formDesc": "Skontaktuj się z nami, aby dowiedzieć się więcej o możliwościach współpracy lub przedstawić swoją ofertę partnerstwa. Wszystkich naszych dotychczasowych partnerów znajdziesz poniżej."
+    "formDesc": "Skontaktuj się z nami, aby dowiedzieć się więcej o możliwościach współpracy lub przedstawić swoją ofertę partnerstwa. Wszystkich naszych dotychczasowych partnerów znajdziesz poniżej.",
+    "listHeading": "Lista partnerów",
+    "listLead": "Kliknij logo, żeby przejść na stronę partnera.",
+    "openWebsite": "{name} – strona partnera (otwiera się w nowej karcie)",
+    "ctaTitle": "Twoje logo na naszym bolidzie?",
+    "globe": {
+      "title": "Nasi partnerzy",
+      "lead": "Każdy punkt na globie to siedziba firmy albo instytucji, która pomaga nam budować bolidy. Wszystkie drogi prowadzą do naszego warsztatu we Wrocławiu.",
+      "statPartners": "{count, plural, one {partner} few {partnerów} many {partnerów} other {partnera}}",
+      "statPlaces": "{count, plural, one {miejscowość} few {miejscowości} many {miejscowości} other {miejscowości}}",
+      "placesHeading": "Gdzie są nasi partnerzy",
+      "surroundings": "{city} i okolice",
+      "partnerCount": "{count, plural, one {# partner} few {# partnerów} many {# partnerów} other {# partnera}}",
+      "more": "i {count} więcej – pełna lista niżej",
+      "home": "PWR Racing Team",
+      "close": "Zamknij",
+      "clickPoint": "Kliknij punkt, żeby przypiąć tę listę.",
+      "clickName": "Kliknij nazwę, żeby zobaczyć logo na liście.",
+      "hint": "Przeciągnij glob, żeby go obrócić. Przyciski + i − przybliżają mapę. Najedź na punkt albo wybierz miejsce z listy.",
+      "zoomIn": "Przybliż",
+      "zoomOut": "Oddal"
+    }
   },
   "teamPage": {
     "doBolidu": "Do bolidu",

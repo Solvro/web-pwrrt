@@ -1,43 +1,48 @@
 import Image from "next/image";
 
+import { cn } from "@/lib/utils";
+
 interface NewsCardProps {
   title: string;
   shortDescription: string;
-  longDescription?: string;
   mainImage: string;
-  whiteMode?: boolean;
+  /** The news shown above the carousel: marked with a crimson rule under the photo. */
+  isActive?: boolean;
 }
+
+/** News tile in the design system's style: square black box, photo, crimson rule when chosen, title and lead. */
 export function NewsCard({
   title,
   shortDescription,
   mainImage,
+  isActive = false,
 }: NewsCardProps) {
   return (
-    <div className="group flex h-80 w-full cursor-pointer flex-col overflow-hidden rounded-md md:h-110">
-      <div className="relative h-full overflow-hidden">
+    <article className="group hover:border-crimson flex h-full w-full flex-col border border-[#3a2a2b] bg-black transition-colors">
+      <div className="relative aspect-[4/3] overflow-hidden">
         <Image
           src={mainImage}
-          alt="test"
-          className="duration-500 ease-in-out group-hover:scale-105"
+          alt=""
           fill
-          sizes="100%"
-          style={{
-            objectFit: "cover",
-            maxWidth: "100%",
-          }}
+          sizes="(min-width: 1024px) 25vw, (min-width: 768px) 40vw, 80vw"
+          className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/20 to-black/60" />
-        <div className="relative z-20 grid w-full grid-rows-2 px-5 py-50 md:py-80">
-          <h1 className="font-monument-extended text-l h-10 text-left text-white 2xl:text-xl">
-            {title}
-          </h1>
-          <div className="flex justify-start">
-            <p className="font-monument-extended-light sm:text-s text-m mt-3 line-clamp-2 text-left leading-tight font-normal text-white">
-              {shortDescription}
-            </p>
-          </div>
-        </div>
       </div>
-    </div>
+      <div
+        aria-hidden="true"
+        className={cn(
+          "h-1.5 transition-colors duration-300",
+          isActive ? "bg-crimson" : "bg-[#3a2a2b]",
+        )}
+      />
+      <div className="flex flex-1 flex-col gap-3 p-5">
+        <h3 className="font-monument-extended line-clamp-2 text-sm leading-snug text-white uppercase md:text-base">
+          {title}
+        </h3>
+        <p className="line-clamp-2 text-sm leading-relaxed text-white/70">
+          {shortDescription}
+        </p>
+      </div>
+    </article>
   );
 }

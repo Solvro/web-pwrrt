@@ -1,38 +1,30 @@
-import type { Metadata } from "next";
+import { getPartnersByType } from "@/functions/partners";
+import { buildPartnerGlobe } from "@/lib/partner-globe";
+import { staticPageMetadata } from "@/lib/seo";
 
-import {
-  getBronzeSponsors,
-  getGoldSponsors,
-  getPlatinumSponsors,
-  getSilverSponsors,
-  getStrategicSponsors,
-} from "@/functions/partners";
-
-import { PartnersSection } from "./partners-section";
+import { PartnersCta } from "./_components/partners-cta";
+import { PartnersHero } from "./_components/partners-hero";
+import { PartnersList } from "./_components/partners-list";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Partners",
-};
+export const generateMetadata = staticPageMetadata("partners", "/partners");
 
 export default async function Partners() {
-  const strategicSponsors = await getStrategicSponsors();
-  const platinumSponsors = await getPlatinumSponsors();
-  const goldSponsors = await getGoldSponsors();
-  const silverSponsors = await getSilverSponsors();
-  const bronzeSponsors = await getBronzeSponsors();
+  const sponsors = await getPartnersByType();
+  const partners = Object.values(sponsors).flat();
+  const globe = buildPartnerGlobe(partners);
+
   return (
-    <div className="font-monument-extended pt-[100px] md:pt-[80px]">
-      <PartnersSection
-        sponsors={{
-          bronze: bronzeSponsors,
-          silver: silverSponsors,
-          gold: goldSponsors,
-          platinum: platinumSponsors,
-          strategic: strategicSponsors,
-        }}
+    // DRAFT (December 2026): no background of its own, so the site background (lines) shows through
+    <div className="pt-[100px] md:pt-[80px]">
+      <PartnersHero
+        clusters={globe.clusters}
+        partnerCount={partners.length}
+        placeCount={globe.placeCount}
       />
+      <PartnersList sponsors={sponsors} />
+      <PartnersCta />
     </div>
   );
 }

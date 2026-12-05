@@ -74,7 +74,7 @@ export function TeamDirectory({ groups }: { groups: DirectoryGroup[] }) {
           }}
           placeholder={t("searchPlaceholder")}
           aria-label={t("searchPlaceholder")}
-          className="placeholder-ring border-ring w-full border-b bg-transparent px-1 py-3 focus:outline-none md:max-w-md"
+          className="placeholder-ring border-ring focus:border-crimson w-full border-b bg-transparent px-1 py-3 focus:outline-none md:max-w-md"
         />
         <div className="flex gap-2 overflow-x-auto pb-2 md:flex-wrap">
           {[null, ...groups].map((group) => (
@@ -88,7 +88,7 @@ export function TeamDirectory({ groups }: { groups: DirectoryGroup[] }) {
               className={cn(
                 "font-monument-extended shrink-0 cursor-pointer rounded-full border px-4 py-2 text-xs uppercase transition-colors",
                 activeGroup === (group?.key ?? null)
-                  ? "bg-custom-red border-custom-red text-white"
+                  ? "bg-crimson border-crimson text-white"
                   : "border-neutral-600 text-neutral-300 hover:border-white hover:text-white",
               )}
             >
@@ -107,11 +107,11 @@ export function TeamDirectory({ groups }: { groups: DirectoryGroup[] }) {
           {visibleGroups.map((group) => (
             <div key={group.key}>
               <div className="mb-8 flex items-center gap-10">
-                <h3 className="font-gilroy-heavy text-custom-red uppercase">
+                <h3 className="font-gilroy-heavy text-grey-light uppercase">
                   {group.number}
                 </h3>
-                <div className="bg-custom-red h-0.5 w-25"></div>
-                <h3 className="font-gilroy-heavy text-custom-red uppercase">
+                <div className="bg-crimson h-0.5 w-25"></div>
+                <h3 className="font-gilroy-heavy text-grey-light uppercase">
                   {group.name}
                 </h3>
               </div>

@@ -1,0 +1,248 @@
+{
+ "source": "bolid-transformed.glb",
+ "bakedAt": "2026-12-03T13:12:24.611Z",
+ "minAngle": 40,
+ "bbox": {
+  "min": [
+   -3.846395257569384,
+   0.002000000000000224,
+   -7.443164348602295
+  ],
+  "max": [
+   26.216642478306312,
+   11.681664884876227,
+   7.442854404449463
+  ]
+ },
+ "segments": 769866,
+ "occluderTriangles": 101561,
+ "layout": {
+  "linePositions": {
+   "offset": 0,
+   "length": 4619196,
+   "type": "Uint16"
+  },
+  "lineAngles": {
+   "offset": 9238392,
+   "length": 769866,
+   "type": "Uint8"
+  },
+  "lineGroups": {
+   "offset": 10008260,
+   "length": 769866,
+   "type": "Uint8"
+  },
+  "occluderPositions": {
+   "offset": 10778128,
+   "length": 146598,
+   "type": "Uint16"
+  },
+  "occluderIndices": {
+   "offset": 11071324,
+   "length": 304683,
+   "type": "Uint32"
+  }
+ },
+ "groups": [
+  {
+   "name": "_TRS.001",
+   "triangles": 1567,
+   "segments": 245
+  },
+  {
+   "name": "RT15e_aero.003",
+   "triangles": 1216556,
+   "segments": 563682
+  },
+  {
+   "name": "RT15e_aero.081",
+   "triangles": 141126,
+   "segments": 39089
+  },
+  {
+   "name": "RT15e_aero.089",
+   "triangles": 90040,
+   "segments": 33492
+  },
+  {
+   "name": "RT15e_aero.104",
+   "triangles": 9146,
+   "segments": 4638
+  },
+  {
+   "name": "RT15e_aero.279",
+   "triangles": 576,
+   "segments": 328
+  },
+  {
+   "name": "RT15e_aero.292",
+   "triangles": 14095,
+   "segments": 6833
+  },
+  {
+   "name": "Plane",
+   "triangles": 154,
+   "segments": 100
+  },
+  {
+   "name": "RT15e_mono+wheels.006",
+   "triangles": 806,
+   "segments": 418
+  },
+  {
+   "name": "RT15e_mono+wheels.008",
+   "triangles": 132,
+   "segments": 23
+  },
+  {
+   "name": "RT15E_RENDER_KABELKI_KAMERKI_PIERDÓŁKI.004",
+   "triangles": 29859,
+   "segments": 21243
+  },
+  {
+   "name": "ele kiera.001",
+   "triangles": 184046,
+   "segments": 81856
+  },
+  {
+   "name": "e15.001",
+   "triangles": 912,
+   "segments": 104
+  },
+  {
+   "name": "sponsorzy rw.001",
+   "triangles": 687,
+   "segments": 748
+  },
+  {
+   "name": "kct",
+   "triangles": 6,
+   "segments": 12
+  },
+  {
+   "name": "3m-mahle-fanuc",
+   "triangles": 38177,
+   "segments": 1567
+  },
+  {
+   "name": "kauf",
+   "triangles": 162604,
+   "segments": 2724
+  },
+  {
+   "name": "ams",
+   "triangles": 33,
+   "segments": 21
+  },
+  {
+   "name": "lapp",
+   "triangles": 85811,
+   "segments": 1567
+  },
+  {
+   "name": "involt",
+   "triangles": 3172,
+   "segments": 310
+  },
+  {
+   "name": "mibm",
+   "triangles": 15,
+   "segments": 15
+  },
+  {
+   "name": "radiotechnika",
+   "triangles": 180,
+   "segments": 48
+  },
+  {
+   "name": "brose",
+   "triangles": 838,
+   "segments": 146
+  },
+  {
+   "name": "schaeffler",
+   "triangles": 1562,
+   "segments": 152
+  },
+  {
+   "name": "mech",
+   "triangles": 475,
+   "segments": 85
+  },
+  {
+   "name": "pwr",
+   "triangles": 4,
+   "segments": 8
+  },
+  {
+   "name": "tuwroclaw",
+   "triangles": 484,
+   "segments": 88
+  },
+  {
+   "name": "man.001",
+   "triangles": 861,
+   "segments": 143
+  },
+  {
+   "name": "3designlab",
+   "triangles": 2304,
+   "segments": 192
+  },
+  {
+   "name": "ntt",
+   "triangles": 2392,
+   "segments": 278
+  },
+  {
+   "name": "hexcel",
+   "triangles": 75056,
+   "segments": 1815
+  },
+  {
+   "name": "indasa",
+   "triangles": 484,
+   "segments": 88
+  },
+  {
+   "name": "kghm",
+   "triangles": 4,
+   "segments": 8
+  },
+  {
+   "name": "papaj",
+   "triangles": 1030,
+   "segments": 313
+  },
+  {
+   "name": "vector",
+   "triangles": 4,
+   "segments": 8
+  },
+  {
+   "name": "wolfratech",
+   "triangles": 4,
+   "segments": 8
+  },
+  {
+   "name": "ec",
+   "triangles": 16,
+   "segments": 32
+  },
+  {
+   "name": "siemens",
+   "triangles": 2574,
+   "segments": 154
+  },
+  {
+   "name": "wamtechnik",
+   "triangles": 10544,
+   "segments": 629
+  },
+  {
+   "name": "opony (dorobione)",
+   "triangles": 18432,
+   "segments": 6656
+  }
+ ]
+}

@@ -15,6 +15,15 @@
 
 @theme {
   --color-custom-red: rgb(203, 31, 58);
+  /* Design system PWR Racing Team. crimson = oficjalny kolor zespołu #AF1D29 (od 2.12.2026):
+     wypełnienia, paski, ramki, linie; tekst w nim tylko 24px+ (3.0:1 na czarnym),
+     biały tekst na nim 6.9:1. logo-red = wyłącznie logo, nigdy na crimson (1.3:1).
+     Reszta strony przejdzie na te kolory przy redesignie. */
+  --color-crimson: #af1d29;
+  --color-maroon: #1f0409;
+  --color-logo-red: #d41e3e;
+  --color-grey-light: #d9d9d9;
+  --color-grey-muted: #cfcfcf;
   --color-custom-red-transparent: rgba(203, 31, 58, 0.2);
   --color-partners-text: rgba(255, 156, 156, 1);
   --text-6xl: 6rem;
@@ -466,5 +475,53 @@ body,
 @keyframes slide-enter-down {
   from {
     transform: translateY(-100%);
+  }
+}
+
+/* DRAFT (December 2026): desktop tabs in the navbar. On hover the crimson bar under a tab is drawn from
+   the left with a white front, like the hero car (mesh-car.tsx); when the pointer leaves it fades out. */
+@property --tab-draw {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+.nav-tab {
+  --tab-draw: 0;
+  transition:
+    color 200ms,
+    --tab-draw 0s linear 200ms;
+}
+.nav-tab:hover,
+.nav-tab:focus-visible,
+.nav-tab[aria-current="page"] {
+  --tab-draw: 1;
+  transition:
+    color 200ms,
+    --tab-draw 450ms linear;
+}
+.nav-tab-bar {
+  /* the front runs from just before the start to just past the end, so the white band leaves the bar */
+  --front: calc(var(--tab-draw) * (100% + 24px) - 12px);
+  background: linear-gradient(
+    90deg,
+    var(--color-crimson) calc(var(--front) - 12px),
+    color-mix(in srgb, var(--color-crimson), #fff 85%) var(--front),
+    transparent var(--front)
+  );
+  opacity: 0;
+  transition: opacity 200ms;
+}
+.nav-tab:hover .nav-tab-bar,
+.nav-tab:focus-visible .nav-tab-bar,
+.nav-tab[aria-current="page"] .nav-tab-bar {
+  opacity: 1;
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-tab,
+  .nav-tab:hover,
+  .nav-tab:focus-visible,
+  .nav-tab[aria-current="page"] {
+    transition: color 200ms;
   }
 }

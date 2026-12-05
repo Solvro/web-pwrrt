@@ -15,6 +15,8 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         default: "bg-custom-red border-custom-red text-white border-2",
+        // design system red (#AF1D29); used on the redesigned pages
+        crimson: "bg-crimson border-crimson text-white border-2",
         outline: "bg-white border-black text-black border-2",
         black: "bg-black border-black text-white border-2",
       },

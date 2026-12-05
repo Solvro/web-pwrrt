@@ -22,6 +22,7 @@ import FooterSection from "./globals/footer-section";
 import JoinUs from "./globals/join-us";
 import MainPage from "./globals/main-page";
 import TeamStats from "./globals/team-stats";
+import { onPayloadInit } from "./lib/payload-startup";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -32,25 +33,36 @@ export default buildConfig({
     importMap: {
       baseDir: path.resolve(dirname),
     },
+    meta: {
+      titleSuffix: " – panel PWR Racing Team",
+    },
   },
+  // The order here is the order in the admin panel menu (see collections/admin-groups.ts).
   collections: [
-    Users,
-    Media,
+    News,
     Bolids,
+    Achievements,
     Partners,
     TeamMembers,
-    News,
-    Achievements,
+    Media,
+    Users,
   ],
   globals: [
+    Banner,
+    FooterSection,
+    Contact,
+    JoinUs,
+    TeamStats,
     MainPage,
     Departments,
-    FooterSection,
-    JoinUs,
-    Contact,
-    TeamStats,
-    Banner,
   ],
+  upload: {
+    limits: {
+      // Largest file allowed in "Zdjęcia i pliki".
+      fileSize: 20_000_000, // 20 MB
+    },
+  },
+  onInit: onPayloadInit,
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET ?? "",
   typescript: {
@@ -70,6 +82,11 @@ export default buildConfig({
   sharp,
   plugins: [
     s3Storage({
+      // Locally (no S3_BUCKET in .env) files are stored on disk in ./media instead of S3.
+      enabled: Boolean(process.env.S3_BUCKET),
+      // Keep the plugin's fields (e.g. _objectKey) in the schema even when disabled,
+      // so local and production schemas / generated types stay identical.
+      alwaysInsertFields: true,
       collections: {
         media: true,
       },

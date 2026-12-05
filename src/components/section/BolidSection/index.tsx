@@ -1,37 +1,28 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
 import { ArrowRight } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useState } from "react";
 
-import { getAllBolids } from "@/actions/bolid";
-import { Button } from "@/components/button";
 import { SwipeCarousel } from "@/components/swipe-carousel";
 import { Link } from "@/i18n/navigation";
 import { cn, getUrlFromMedia } from "@/lib/utils";
 import type { Bolid } from "@/payload-types";
 
 interface BolidSectionProps {
-  presetBolid: Bolid;
+  /** Published bolids, newest first (loaded on the server). */
+  bolids: Bolid[];
 }
 
-export function BolidSection({ presetBolid }: BolidSectionProps) {
-  const locale = useLocale();
+export function BolidSection({ bolids }: BolidSectionProps) {
   const t = useTranslations("bolidSection");
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const { data: allBolids } = useQuery({
-    queryKey: ["allBolids", locale],
-    queryFn: async () => {
-      const response = await getAllBolids(locale);
-      return response;
-    },
-  });
-
-  const bolids = allBolids ?? [{ ...presetBolid }];
-  const activeBolid = bolids[activeIndex] ?? bolids[0];
+  const activeBolid = bolids.at(activeIndex) ?? bolids.at(0);
+  if (activeBolid === undefined) {
+    return null;
+  }
 
   return (
     <div className="flex w-full flex-col items-center gap-8">
@@ -50,9 +41,7 @@ export function BolidSection({ presetBolid }: BolidSectionProps) {
                   },
                 )}
               >
-                <div
-                  className={`relative h-48 w-full overflow-hidden rounded-lg transition-all duration-300 md:h-56 lg:h-72`}
-                >
+                <div className="relative h-48 w-full overflow-hidden transition-all duration-300 md:h-56 lg:h-72">
                   <Image
                     src={getUrlFromMedia(bolid.image)}
                     alt={bolid.name}
@@ -60,14 +49,18 @@ export function BolidSection({ presetBolid }: BolidSectionProps) {
                     className="object-contain"
                   />
                 </div>
-                <header
-                  className={`font-pp-monument-extended text-xl transition-colors duration-300 ${
-                    isActive ? "text-custom-red" : ""
-                  }`}
-                >
+                {/* the chosen car is marked with a crimson rule (crimson text this small would be too dim) */}
+                <div
+                  aria-hidden="true"
+                  className={cn(
+                    "mb-2 h-1 w-full transition-colors duration-300",
+                    isActive ? "bg-crimson" : "bg-[#3a2a2b]",
+                  )}
+                />
+                <header className="font-pp-monument-extended text-xl">
                   {bolid.name}
                 </header>
-                <p className="font-pp-monument-extended text-sm">
+                <p className="font-pp-monument-extended text-grey-light text-sm">
                   {bolid.year}
                 </p>
               </article>
@@ -79,19 +72,22 @@ export function BolidSection({ presetBolid }: BolidSectionProps) {
             desktop: "lg:basis-1/4",
           }}
           showDots={true}
+          squareControls
           className="mb-0"
           onChange={setActiveIndex}
         />
       </div>
-      <Button asChild className="group flex items-center gap-2 sm:w-sm">
-        <Link href={`/bolid/${activeBolid.name}`}>
-          {t("moreBolids")} {activeBolid.name}{" "}
-          <ArrowRight
-            size={18}
-            className="transition-transform duration-300 group-hover:translate-x-1.5"
-          />
-        </Link>
-      </Button>
+      <Link
+        href={`/bolid/${activeBolid.name}`}
+        className="group font-monument-extended bg-crimson flex items-center gap-3 px-8 py-4 text-sm text-white uppercase transition-colors hover:bg-white hover:text-black focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+      >
+        {t("moreBolids")} {activeBolid.name}
+        <ArrowRight
+          size={18}
+          aria-hidden="true"
+          className="transition-transform duration-300 group-hover:translate-x-1.5"
+        />
+      </Link>
     </div>
   );
 }

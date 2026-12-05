@@ -1,25 +1,39 @@
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
-import { CollectionConfig } from "payload";
+import type { CollectionConfig } from "payload";
 
 import { slugField } from "@/components/payload/fields/slug";
 
+import { ADMIN_GROUPS, NOT_SHOWN_ON_SITE } from "./admin-groups";
+
 export const News: CollectionConfig = {
   slug: "news",
+  labels: {
+    singular: "Aktualność",
+    plural: "Aktualności",
+  },
   versions: {
     drafts: true,
   },
   access: {
-    read: () => true,
+    // Visitors (and the public API) see only published news;
+    // logged-in editors also see drafts.
+    read: ({ req: { user } }) =>
+      user ? true : { _status: { equals: "published" } },
   },
   admin: {
+    group: ADMIN_GROUPS.content,
+    description:
+      "Wpisy w sekcji Aktualności. Na stronie pojawiają się dopiero po kliknięciu „Opublikuj zmiany” (w angielskim panelu: „Publish changes”). „Zapisz szkic” zapisuje bez publikowania.",
     useAsTitle: "title",
+    defaultColumns: ["title", "publishedAt", "_status", "updatedAt"],
+    listSearchableFields: ["title", "slug"],
     livePreview: {
       url: ({ data }) => {
         return `${process.env.NEXT_PUBLIC_SERVER_URL}/pl/news/${data.slug}`;
       },
       breakpoints: [
         {
-          label: "Mobile",
+          label: "Telefon",
           name: "mobile",
           width: 375,
           height: 667,
@@ -31,7 +45,7 @@ export const News: CollectionConfig = {
           height: 1024,
         },
         {
-          label: "Desktop",
+          label: "Komputer",
           name: "desktop",
           width: 1440,
           height: 900,
@@ -46,6 +60,10 @@ export const News: CollectionConfig = {
       label: "Główne zdjęcie",
       required: true,
       relationTo: "media",
+      admin: {
+        description:
+          "Duże zdjęcie na górze wpisu i na liście aktualności. Pokazuje się też przy udostępnianiu linku (Facebook, LinkedIn, Messenger).",
+      },
     },
     {
       type: "text",
@@ -60,6 +78,10 @@ export const News: CollectionConfig = {
       label: "Krótki opis",
       required: true,
       localized: true,
+      admin: {
+        description:
+          "1–2 zdania. Widać je na liście aktualności, w wynikach Google i przy udostępnianiu linku.",
+      },
     },
     {
       type: "text",
@@ -69,21 +91,25 @@ export const News: CollectionConfig = {
       hasMany: true,
       admin: {
         position: "sidebar",
+        description: "Wpisz tag i naciśnij Enter, żeby dodać kolejny.",
       },
     },
     {
       type: "date",
+      name: "publishedAt",
+      label: "Data publikacji",
+      required: true,
+      // A function, so every new news gets today's date (not the server start date).
+      defaultValue: () => new Date().toISOString(),
       admin: {
         date: {
           pickerAppearance: "dayOnly",
           displayFormat: "dd MMM yyyy",
         },
         position: "sidebar",
+        description:
+          "Data widoczna przy wpisie. Decyduje o kolejności na liście (najnowsze pierwsze).",
       },
-      name: "publishedAt",
-      label: "Data publikacji",
-      required: true,
-      defaultValue: new Date(),
     },
     {
       type: "number",
@@ -92,41 +118,31 @@ export const News: CollectionConfig = {
       required: true,
       admin: {
         position: "sidebar",
-        placeholder: "10",
+        placeholder: "3",
       },
     },
     {
       type: "richText",
       name: "content",
-      label: "Treść waszego suuuper pościka :)",
+      label: "Treść",
       localized: true,
       editor: lexicalEditor({
-        features: ({ defaultFeatures }) => [
-          ...defaultFeatures,
-          // BlocksFeature({
-          //   blocks: [
-          //     {
-          //       slug: 'tweet',
-          //       fields: [
-          //         {
-          //           name: 'tweetId',
-          //           type: 'text',
-          //           required: true,
-          //         },
-          //       ],
-          //     },
-          //   ],
-          // }),
-        ],
+        features: ({ defaultFeatures }) => [...defaultFeatures],
       }),
       required: true,
     },
     {
       type: "upload",
       name: "images",
+      label: "Dodatkowe zdjęcia",
       relationTo: "media",
       hasMany: true,
+      admin: {
+        description: NOT_SHOWN_ON_SITE,
+      },
     },
-    slugField(),
+    slugField("title", {
+      unique: true,
+    }),
   ],
 };
