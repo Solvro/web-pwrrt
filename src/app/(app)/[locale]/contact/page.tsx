@@ -1,162 +1,149 @@
 import { getTranslations } from "next-intl/server";
-import Image from "next/image";
 import Link from "next/link";
+import { FiArrowRight } from "react-icons/fi";
 
-import { Text } from "@/components/text";
+import { RecaptchaScript } from "@/components/recaptcha-script";
+import { PAGE_GUTTER, SectionLabel } from "@/components/section-label";
 import { getContactData } from "@/functions/contact";
+import { getFooterSectionData } from "@/functions/footer-section";
+import { staticPageMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
-import type { TeamMember as PayloadTeamMember } from "@/payload-types";
+import type { TeamMember } from "@/payload-types";
 
-import { UserCard } from "./_components/user-card";
+import { ContactPersonCard } from "./_components/contact-person";
+import type { ContactPerson } from "./_components/contact-person";
 import { sortRoles } from "./_components/utils";
 import { ContactReportForm } from "./contact-report";
-import { EmailAction } from "./email-action";
 import { ErrorReportForm } from "./error-report";
 
-interface Role {
-  department: string;
-  role: string;
-  bolidName: string;
-}
+export const generateMetadata = staticPageMetadata("contact", "/contact");
 
-interface TeamMember {
-  id: string;
-  name: string;
-  surname: string;
-  roles: Role[];
-  currentRole: string;
-  phoneNumber?: string | null;
-  email?: string | null;
-  profile?: Exclude<PayloadTeamMember["profile"], string> | null;
-}
+const LINK_CLASS =
+  "font-monument-extended decoration-crimson text-lg break-all text-white underline-offset-8 hover:underline sm:text-2xl";
 
-type RoleHistory = Record<string, Role[]>;
-
-const formatPhoneNumber = (phoneNumber: string | null | undefined) => {
-  if (!phoneNumber) {
-    return "";
-  }
-  const countryCode = phoneNumber.slice(0, 3);
-  const restOfNumber = phoneNumber.slice(3);
-  const formattedNumber = restOfNumber.replaceAll(/(\d{3})(?=\d)/g, "$1 ");
-  return `${countryCode} ${formattedNumber}`;
-};
-
-export default async function ContactUsRedesign() {
-  const t = await getTranslations("contactUs");
-  const contactData = await getContactData();
+export default async function ContactPage() {
+  const [t, tNavigation, contactData, footerData] = await Promise.all([
+    getTranslations("contactUs"),
+    getTranslations("navigation"),
+    getContactData(),
+    getFooterSectionData(),
+  ]);
   const phoneNumber = contactData.phoneNumber.trim();
   const phoneHref = phoneNumber.replaceAll(/\s+/g, "");
+  // One team e-mail for the whole site: edited in the admin panel (Footer → E-mail).
+  const teamEmail = footerData.email.trim();
 
-  const mainMembers: TeamMember[] = (contactData.people ?? []).map(
-    (person: { member?: string | PayloadTeamMember }) => {
+  // People removed from the team are skipped instead of breaking the page.
+  const people: ContactPerson[] = (contactData.people ?? []).flatMap(
+    (person: { member?: string | TeamMember }) => {
       const member = typeof person.member === "object" ? person.member : null;
-      if (!member) {
-        throw new Error("Member is missing");
+      if (member === null) {
+        return [];
       }
-
-      const profile = member.profile
-        ? typeof member.profile === "object"
-          ? member.profile
-          : null
-        : null;
-
-      return {
-        id: member.id,
-        name: member.name,
-        surname: member.surname,
-        roles: member.roles,
-        currentRole: member.roles[0]?.role ?? "",
-        email: member.email,
-        phoneNumber: member.phoneNumber,
-        profile,
-      };
+      const currentRole = member.roles[0]?.role ?? "";
+      const sorted = sortRoles(
+        member.roles.map((role) => ({
+          role: role.role,
+          bolidName: role.bolidName,
+          department: role.department,
+        })),
+      );
+      // the newest entry is the role shown in red, unless it is a different one
+      const earlier =
+        sorted.at(0)?.role === currentRole ? sorted.slice(1) : sorted;
+      return [
+        {
+          id: member.id,
+          name: member.name,
+          surname: member.surname,
+          currentRole,
+          earlierRoles: earlier.map(({ role, bolidName }) => ({
+            role,
+            bolidName,
+          })),
+          email: member.email,
+          phoneNumber: member.phoneNumber,
+          profile:
+            member.profile !== null && typeof member.profile === "object"
+              ? member.profile
+              : null,
+        },
+      ];
     },
   );
 
-  const roleHistory: RoleHistory = {};
-  for (const member of mainMembers) {
-    const memberFullName = `${member.name} ${member.surname}`;
-    roleHistory[memberFullName] = sortRoles(
-      member.roles.map((role) => ({
-        role: role.role,
-        bolidName: role.bolidName,
-        department: role.department,
-      })),
-    );
-  }
   return (
-    <div className="font-monument-extended pt-25 md:pt-20">
-      <div className="flex min-h-[82vh] w-full flex-col md:flex-row">
-        <div className="relative flex h-[60vh] w-full justify-center md:h-auto md:w-[55%]">
-          <Image
-            src="/images/contact/main1.jpg"
-            alt="Kontakt"
-            fill
-            className="object-cover object-[20%_center]"
-          />
-          <div className="absolute inset-0 bg-linear-to-r from-black/80 to-black/40"></div>
-          <div className="absolute bottom-12 flex flex-col items-center text-white">
-            <h2 className="text-center text-2xl font-normal tracking-wide uppercase lg:text-4xl">
-              {t("contactWithUs")}
-            </h2>
-            <Link
-              href="mailto:pwr.racing@gmail.com "
-              className="text-l mt-6 text-center font-medium md:text-base"
-            >
-              PWR.RACING@GMAIL.COM
-            </Link>
-            <Link
-              href={`tel:${phoneHref}`}
-              className="text-l mt-1 text-center font-medium md:text-base"
-            >
-              {phoneNumber}
-            </Link>
-          </div>
-        </div>
+    // DRAFT (December 2026): redesigned like /partners – no background of its own, so the site background (lines) shows through
+    <div className="pt-[100px] md:pt-[80px]">
+      <RecaptchaScript />
 
-        <div className="flex w-full justify-center bg-[#0c0c0c] text-gray-300 md:w-1/2">
-          <div className="flex h-full w-full flex-col justify-between gap-5 px-6 py-12 md:max-w-xl md:gap-0">
+      <section className={cn(PAGE_GUTTER, "pt-4 pb-16")}>
+        <SectionLabel number={1}>{tNavigation("contact")}</SectionLabel>
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-12 lg:gap-x-12">
+          <div className="flex flex-col gap-10 lg:col-span-5">
+            <h1 className="font-monument-extended text-3xl text-white uppercase sm:text-5xl">
+              {t("contactWithUs")}
+            </h1>
+            <dl className="flex flex-col gap-6 border-t border-white/10 pt-6">
+              <div className="flex flex-col gap-2">
+                <dt className="text-xs tracking-widest text-white/50 uppercase">
+                  {t("emailLabel")}
+                </dt>
+                <dd>
+                  <a href={`mailto:${teamEmail}`} className={LINK_CLASS}>
+                    {teamEmail}
+                  </a>
+                </dd>
+              </div>
+              <div className="flex flex-col gap-2">
+                <dt className="text-xs tracking-widest text-white/50 uppercase">
+                  {t("phoneLabel")}
+                </dt>
+                <dd>
+                  <a href={`tel:${phoneHref}`} className={LINK_CLASS}>
+                    {phoneNumber}
+                  </a>
+                </dd>
+              </div>
+            </dl>
             <Link
               href="/partners"
-              className="group flex cursor-pointer items-center gap-1.25"
+              className="group font-monument-extended flex w-fit items-center gap-4 text-sm text-white uppercase"
             >
-              <span
-                className={cn(
-                  "inline-block transition-transform duration-300 ease-out",
-                  "group-hover:-translate-x-1.5",
-                )}
-              >
-                ←
+              <span className="bg-crimson flex size-10 items-center justify-center transition-colors group-hover:bg-white group-hover:text-black">
+                <FiArrowRight aria-hidden="true" className="size-4" />
               </span>
-              <p className="color-ring">{t("becomePartner")}</p>
+              {t("becomePartner")}
             </Link>
-            <ContactReportForm />
-            <ErrorReportForm />
+          </div>
+
+          <div className="border border-[#3a2a2b] bg-black p-6 md:p-10 lg:col-span-6 lg:col-start-7">
+            <h2 className="font-monument-extended text-xl text-white uppercase md:text-2xl">
+              {t("writeLabel")}
+            </h2>
+            <div className="mt-8">
+              <ContactReportForm />
+            </div>
+            <div className="mt-8 border-t border-white/10 pt-6">
+              <ErrorReportForm />
+            </div>
           </div>
         </div>
-      </div>
-      <div className="container mx-auto mt-16 mb-12 flex w-full flex-col items-center">
-        <div className="mb-8">
-          <Text bold medium wide>
-            {t("theyWillAnswer")}
-          </Text>
-        </div>
-        <div className="grid w-full grid-cols-1 gap-6 md:col-span-2 lg:grid-cols-4">
-          {mainMembers.map((member) => (
-            <div
-              key={member.name + member.surname}
-              className="flex flex-col gap-6"
-            >
-              <UserCard member={member} roleHistory={roleHistory} />
-              <EmailAction email={member.email ?? "Brak adresu e-mail"} />
-              <EmailAction
-                email={formatPhoneNumber(member.phoneNumber) || "Brak numeru"}
-              />
-            </div>
-          ))}
-        </div>
-      </div>
+      </section>
+
+      {people.length > 0 ? (
+        <section className={cn(PAGE_GUTTER, "pb-24")}>
+          <SectionLabel number={2}>{t("peopleLabel")}</SectionLabel>
+          <p className="text-grey-light -mt-4 mb-12 max-w-2xl">
+            {t("theyWillAnswer").replace(/:$/, "")}
+          </p>
+          <ul className="flex flex-wrap justify-center gap-6 [--cols:1] sm:[--cols:2] lg:[--cols:3] xl:[--cols:4]">
+            {people.map((person) => (
+              <ContactPersonCard key={person.id} person={person} />
+            ))}
+          </ul>
+        </section>
+      ) : null}
     </div>
   );
 }

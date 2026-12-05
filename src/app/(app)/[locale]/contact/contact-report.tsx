@@ -1,14 +1,17 @@
 "use client";
 
-/// <reference types="grecaptcha" />
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useMemo } from "react";
 import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
-import type * as z from "zod";
 
-import { sendContactReportForm } from "@/actions/bug-report-form";
+import { sendContactForm } from "@/actions/forms";
+import {
+  FormSubmitButton,
+  MessageTextarea,
+  notifyFormResult,
+} from "@/components/forms/form-parts";
 import {
   Form,
   FormControl,
@@ -16,60 +19,52 @@ import {
   FormItem,
   FormMessage,
 } from "@/components/ui/form";
-import { cn } from "@/lib/utils";
+import { CAPTCHA_ACTIONS, getCaptchaToken } from "@/lib/recaptcha-client";
+import { createMessageFormSchema } from "@/schemas/index";
+import type { MessageFormValues } from "@/schemas/index";
 
-import { ReportFormSchema } from "../../../../schemas/index";
-
-async function getCaptchaToken() {
-  return new Promise<string | null>((resolve) => {
-    grecaptcha.ready(async () => {
-      const siteKey = process.env.NEXT_PUBLIC_CAPTCHA_SITE_KEY;
-      if (!siteKey) {
-        resolve(null);
-        return;
-      }
-      const token = await grecaptcha.execute(siteKey, {
-        action: "sendForm",
-      });
-      resolve(token);
-    });
-  });
-}
+import {
+  COUNTER_CLASS,
+  FIELD_CLASS,
+  SUBMIT_CLASS,
+} from "./_components/field-styles";
 
 export function ContactReportForm() {
-  const form = useForm<z.infer<typeof ReportFormSchema>>({
-    resolver: zodResolver(ReportFormSchema),
+  const t = useTranslations("contactUs");
+  const schema = useMemo(() => createMessageFormSchema((key) => t(key)), [t]);
+  const form = useForm<MessageFormValues>({
+    resolver: zodResolver(schema),
     defaultValues: {
       email: "",
       content: "",
     },
   });
 
-  const t = useTranslations("contactUs");
-  const [message, setMessage] = useState("");
-  async function onSubmit(values: z.infer<typeof ReportFormSchema>) {
+  async function onSubmit(values: MessageFormValues) {
     try {
-      const token = await getCaptchaToken();
-      const response = await sendContactReportForm(values, token);
-      if (!response.success) {
-        toast.error(
-          `Failed to send message. Please try again. ${response.reason}`,
-        );
-        return;
+      const token = await getCaptchaToken(CAPTCHA_ACTIONS.contact);
+      const result = await sendContactForm(values, token);
+      const sent = notifyFormResult(result, {
+        success: t("formSent"),
+        captchaError: t("captchaError"),
+        error: t("formError"),
+      });
+      if (sent) {
+        form.reset();
       }
-      toast.success("Thank you for sending a message!");
     } catch (error) {
-      console.error("Message failed:", error);
-      toast.error("Failed to send the message. Please try again.");
+      console.error("Contact form failed:", error);
+      toast.error(t("formError"));
     }
   }
 
   return (
-    <div className="flex flex-col items-center">
+    <div className="flex flex-col">
       <Form {...form}>
         <form
           onSubmit={form.handleSubmit(onSubmit)}
-          className="w-full space-y-4 shadow"
+          className="w-full space-y-4"
+          noValidate
         >
           <FormField
             control={form.control}
@@ -78,9 +73,11 @@ export function ContactReportForm() {
               <FormItem>
                 <FormControl>
                   <input
+                    type="email"
+                    autoComplete="email"
                     placeholder={t("formEmail")}
                     {...field}
-                    className="placeholder-ring border-ring w-full border-b bg-transparent px-1 py-3 focus:outline-none"
+                    className={FIELD_CLASS}
                   />
                 </FormControl>
                 <FormMessage />
@@ -93,44 +90,24 @@ export function ContactReportForm() {
             render={({ field }) => (
               <FormItem>
                 <FormControl>
-                  <div className="relative">
-                    <textarea
-                      placeholder={t("formContactDescription")}
-                      {...field}
-                      maxLength={200}
-                      rows={6}
-                      value={message}
-                      onChange={(event) => {
-                        setMessage(event.target.value);
-                      }}
-                      className="placeholder-ring border-ring w-full resize-none border-b bg-transparent px-1 py-3 focus:outline-none"
-                    />
-                    <span className="text-ring absolute right-0 bottom-3 text-sm">
-                      {message.length}/200
-                    </span>
-                  </div>
+                  <MessageTextarea
+                    className={FIELD_CLASS}
+                    counterClassName={COUNTER_CLASS}
+                    placeholder={t("formContactDescription")}
+                    {...field}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
             )}
           />
-          <button
-            type="submit"
-            className={cn(
-              "group border-ring text-ring flex gap-[5px] rounded-full border px-6 py-2 hover:bg-gray-800",
-              "cursor-pointer",
-            )}
+          <FormSubmitButton
+            className={SUBMIT_CLASS}
+            pending={form.formState.isSubmitting}
+            pendingLabel={t("formSending")}
           >
             {t("formSubmitContactButton")}
-            <span
-              className={cn(
-                "inline-block transition-transform duration-300 ease-out",
-                "group-hover:translate-x-1.5",
-              )}
-            >
-              →
-            </span>
-          </button>
+          </FormSubmitButton>
         </form>
       </Form>
     </div>

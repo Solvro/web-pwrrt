@@ -27,7 +27,7 @@ export function LangButton({ lang, black = false }: LangButtonProps) {
   return (
     <button
       onClick={handleLanguageChange}
-      className={`relative flex h-8 w-8 items-center justify-center rounded-full border-2 ${black ? "border-black text-black" : "border-white text-white"} hover:border-custom-red hover:bg-custom-red cursor-pointer transition duration-300`}
+      className={`relative flex h-8 w-8 items-center justify-center rounded-full border-2 ${black ? "border-black text-black" : "border-white text-white"} hover:border-crimson hover:bg-crimson cursor-pointer transition duration-300`}
     >
       <Image
         src={lang === "en" ? PLFlag : ENFlag}

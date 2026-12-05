@@ -14,25 +14,40 @@ import { Link } from "@/i18n/navigation";
 import { cn, getUrlFromMedia } from "@/lib/utils";
 import type { News } from "@/payload-types";
 
-// eslint-disable-next-line @typescript-eslint/consistent-type-definitions
-type NewsPageClientProps = {
+interface NewsPageClientProps {
   news: News;
   prev: News | null;
   next: News | null;
   locale: Locale;
-};
+  /** Follow unsaved changes from the admin panel (only for logged-in editors). */
+  livePreview: boolean;
+}
 
-export function NewsPageClient({
-  news,
-  prev,
-  next,
-  locale,
-}: NewsPageClientProps) {
+export function NewsPageClient({ livePreview, ...props }: NewsPageClientProps) {
+  return livePreview ? (
+    <LiveNewsArticle {...props} />
+  ) : (
+    <NewsArticle {...props} data={props.news} />
+  );
+}
+
+type NewsArticleProps = Omit<NewsPageClientProps, "livePreview">;
+
+function LiveNewsArticle(props: NewsArticleProps) {
   const { data } = useLivePreview<News>({
     serverURL: process.env.NEXT_PUBLIC_SERVER_URL ?? "",
     depth: 2,
-    initialData: news,
+    initialData: props.news,
   });
+  return <NewsArticle {...props} data={data} />;
+}
+
+function NewsArticle({
+  data,
+  prev,
+  next,
+  locale,
+}: NewsArticleProps & { data: News }) {
   const t = useTranslations("newsControls");
 
   return (

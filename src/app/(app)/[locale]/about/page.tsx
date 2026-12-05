@@ -1,10 +1,10 @@
 import config from "@payload-config";
-import type { Metadata } from "next";
 import { getPayload } from "payload";
 
 import { FSSection } from "@/components/section/FSSection";
 import { HistorySection } from "@/components/section/HistorySection";
 import { JoinusSection } from "@/components/section/JoinusSection";
+import { staticPageMetadata } from "@/lib/seo";
 
 // import { SponsorsSection } from "@/components/section/SponsorsSection";
 
@@ -15,9 +15,7 @@ import { HeroAbout } from "./hero-about";
 import { InternationalAbout } from "./international-about";
 import { NavAbout } from "./nav-about";
 
-export const metadata: Metadata = {
-  title: "About Us",
-};
+export const generateMetadata = staticPageMetadata("about", "/about");
 
 export const dynamic = "force-dynamic";
 

@@ -3,6 +3,9 @@
 out/
 .env
 
+# Local media uploads (used when S3 is not configured)
+/media/
+
 # Next.js specific
 .next/cache
 

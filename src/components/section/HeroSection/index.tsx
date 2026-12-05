@@ -2,79 +2,152 @@
 
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
-import { useRef } from "react";
+import dynamic from "next/dynamic";
 
-import { Container } from "@/components/container";
-import { Text } from "@/components/text";
+import { AccentLine } from "@/components/accent-line";
+import { CarPanel } from "@/components/draft/car-panel";
+import type { HeroLayout } from "@/components/draft/draft-variant";
+import { useDraftVariant } from "@/components/draft/draft-variant";
+import { cn } from "@/lib/utils";
 
-import { BackgroundVideo } from "./background-video";
-import { RacingStripes } from "./racing-stripes";
+// three.js and the 12 MB of lines – only in the browser, after the page
+const MeshCar = dynamic(
+  async () => import("./mesh-car").then((module) => module.MeshCar),
+  {
+    ssr: false,
+  },
+);
 
-const textVariants = {
-  hidden: { y: -100, opacity: 0 },
+const rise = {
+  hidden: { y: 24, opacity: 0 },
   visible: (delay: number) => ({
     y: 0,
     opacity: 1,
-    transition: {
-      duration: 0.8,
-      delay,
-    },
+    transition: { duration: 0.7, delay },
   }),
 };
 
+const TITLE_SIZE: Record<HeroLayout, string> = {
+  prawo: "text-4xl md:text-6xl xl:text-7xl max-w-[11ch]",
+  // 111px: the two lines measure 190px from the top of the capitals to the last baseline
+  srodek: "text-4xl md:text-7xl xl:text-[111px] lg:text-center",
+  bok: "text-4xl md:text-6xl xl:text-7xl",
+  blisko: "text-4xl md:text-6xl xl:text-7xl max-w-[11ch]",
+};
+
+const DESCRIPTION_WIDTH: Record<HeroLayout, string> = {
+  prawo: "mt-8 max-w-md",
+  // not in the hero: below the car, after the first screen
+  // relative: painted over the car's canvas, which may reach down here (the rings)
+  srodek: "relative mx-auto max-w-2xl px-6 pt-16 pb-4 text-center md:text-lg",
+  bok: "mt-6 max-w-md lg:mt-0 lg:pb-2",
+  blisko: "mt-6 max-w-md",
+};
+
+/** Where the copy sits in the hero (on phones always at the top, the car below it). */
+const COPY_PLACEMENT: Record<HeroLayout, string> = {
+  prawo: "lg:justify-center lg:pt-20",
+  srodek: "lg:pt-[83px]",
+  bok: "lg:pt-36",
+  blisko: "lg:justify-end lg:pb-20",
+};
+
+/**
+ * DRAFT of the new hero (December 2026): the car drawn as lines instead of the video, same copy as before.
+ * Four arrangements to compare (the switcher in the bottom-left corner, only on the local site).
+ */
 export function HeroSection() {
   const t = useTranslations("heroSection");
-  // const isMobile = useMobile();
-  const heroDivRef = useRef<HTMLDivElement>(null);
-  // const isVisible = useOnScreen(heroDivRef);
+  const { layout } = useDraftVariant();
+
+  const subtitle = (
+    <motion.div
+      initial="hidden"
+      animate="visible"
+      custom={0.2}
+      variants={rise}
+      className={cn(
+        "font-monument-extended text-grey-light flex items-center gap-6 text-xs uppercase md:text-sm",
+        layout === "srodek" && "lg:justify-center",
+      )}
+    >
+      <span className="text-crimson">
+        <AccentLine />
+      </span>
+      <p>{t("subtitle")}</p>
+      {layout === "srodek" ? (
+        <span className="text-crimson hidden lg:block">
+          <AccentLine />
+        </span>
+      ) : null}
+    </motion.div>
+  );
+  const title = (
+    <motion.h1
+      initial="hidden"
+      animate="visible"
+      custom={0.35}
+      variants={rise}
+      className={cn(
+        "font-monument-extended leading-[0.95] text-white uppercase",
+        TITLE_SIZE[layout],
+      )}
+    >
+      {t("title")}
+    </motion.h1>
+  );
+  const below = layout === "srodek";
+  const description = (
+    <motion.p
+      initial="hidden"
+      // below the hero it rises when scrolled into view, in the hero right after the title
+      animate={below ? undefined : "visible"}
+      whileInView={below ? "visible" : undefined}
+      viewport={{ once: true, amount: 0.6 }}
+      custom={below ? 0 : 0.5}
+      variants={rise}
+      className={cn(
+        "font-monument-extended-light text-grey-light text-sm leading-relaxed md:text-base",
+        DESCRIPTION_WIDTH[layout],
+      )}
+    >
+      {t("description")}
+    </motion.p>
+  );
 
   return (
-    <div className="relative h-svh md:h-screen" ref={heroDivRef}>
-      <BackgroundVideo />
-      <Container className="z-10 md:py-[8%]">
-        <div className="font-monument-extended text-md flex h-full flex-col items-center justify-center gap-8 text-center md:gap-4 md:text-xl lg:justify-end">
-          {/* Animated Titles */}
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            custom={0.6}
-            variants={textVariants}
-          >
-            <h2 className="text-xxs text-custom-red uppercase">
-              {t("subtitle")}
-            </h2>
-          </motion.div>
-
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            custom={0.4}
-            variants={textVariants}
-          >
-            <h1 className="text-5xl md:text-[4rem]">{t("title")}</h1>
-          </motion.div>
-
-          {/* Animated Description */}
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            custom={0.2}
-            variants={textVariants}
-            className="max-w-11/12 md:max-w-3/4 md:leading-tight lg:max-w-2/3"
-          >
-            <Text
-              font="monument-extended-light"
-              small
-              wide
-              center
-              color="white"
-            >
-              {t("description")}
-            </Text>
-          </motion.div>
+    <>
+      <section className="relative h-svh min-h-[640px]">
+        <MeshCar layout={layout} className="absolute inset-0" />
+        <div
+          className={cn(
+            "pointer-events-none relative z-10 flex h-full flex-col px-6 pt-28 pb-10 md:px-10 xl:px-20",
+            COPY_PLACEMENT[layout],
+          )}
+        >
+          {layout === "bok" ? (
+            <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+              <div className="flex flex-col gap-5">
+                {subtitle}
+                {title}
+              </div>
+              {description}
+            </div>
+          ) : (
+            <>
+              <div className="flex flex-col gap-5">
+                {subtitle}
+                {title}
+              </div>
+              {below ? null : description}
+            </>
+          )}
         </div>
-      </Container>
-      <RacingStripes className="absolute right-0 bottom-0" />
-    </div>
+      </section>
+      {below ? description : null}
+      {process.env.NODE_ENV === "development" ? (
+        <CarPanel layout={layout} />
+      ) : null}
+    </>
   );
 }

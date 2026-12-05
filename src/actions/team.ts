@@ -15,26 +15,6 @@ async function getPayloadClient() {
   return getPayload({ config: configPromise });
 }
 
-export async function getTeamByFullName(
-  name: string,
-  surname: string,
-): Promise<ProcessedTeamMember[]> {
-  const payload = await getPayloadClient();
-  const { docs } = await payload.find({
-    collection: "teamMembers",
-    where: {
-      and: [{ name: { equals: name } }, { surname: { equals: surname } }],
-    },
-    depth: 1,
-    limit: 1000,
-  });
-
-  return docs.map((document_) => ({
-    ...document_,
-    profile: isPopulatedMedia(document_.profile) ? document_.profile : null,
-  }));
-}
-
 export async function getTeamByBolid(
   bolidName: string,
 ): Promise<ProcessedTeamMember[]> {

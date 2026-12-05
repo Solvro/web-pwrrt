@@ -20,9 +20,14 @@ interface TeamCarouselProps {
   };
   showDots?: boolean;
   moveByClick?: boolean;
+  /** Design-system controls: square bordered arrows and square dots (the redesigned landing page). */
+  squareControls?: boolean;
   className?: string;
   onChange?: (index: number) => void;
 }
+
+const SQUARE_ARROW =
+  "flex size-10 items-center justify-center border border-[#3a2a2b] bg-black text-sm transition-colors hover:border-crimson hover:bg-crimson";
 
 export interface CarouselRef {
   moveToNext: () => void;
@@ -40,6 +45,7 @@ export const SwipeCarousel = forwardRef<CarouselRef, TeamCarouselProps>(
       },
       showDots = true,
       moveByClick = true,
+      squareControls = false,
       className,
       onChange,
     },
@@ -95,12 +101,20 @@ export const SwipeCarousel = forwardRef<CarouselRef, TeamCarouselProps>(
     return (
       <div className={cn("relative mb-20 w-full", className)}>
         <div className="mb-4 flex w-full items-center justify-end">
-          <div className="z-20 flex justify-between px-4">
+          <div
+            className={cn(
+              "z-20 flex justify-between",
+              squareControls ? "gap-2" : "px-4",
+            )}
+          >
             <button
               onClick={() => {
                 api?.scrollPrev();
               }}
-              className="cursor-pointer p-2 text-white"
+              className={cn(
+                "cursor-pointer text-white",
+                squareControls ? SQUARE_ARROW : "p-2",
+              )}
             >
               <FaArrowLeft />
             </button>
@@ -108,7 +122,10 @@ export const SwipeCarousel = forwardRef<CarouselRef, TeamCarouselProps>(
               onClick={() => {
                 api?.scrollNext();
               }}
-              className="cursor-pointer p-2 text-white"
+              className={cn(
+                "cursor-pointer text-white",
+                squareControls ? SQUARE_ARROW : "p-2",
+              )}
             >
               <FaArrowRight />
             </button>
@@ -147,10 +164,13 @@ export const SwipeCarousel = forwardRef<CarouselRef, TeamCarouselProps>(
                 key={item.key ?? `dot-${index.toString()}`}
                 onClick={() => api?.scrollTo(index)}
                 className={cn(
-                  "h-2 rounded-full transition-all duration-300",
-                  index === current
-                    ? "bg-custom-red w-8"
-                    : "w-2 bg-gray-600 hover:bg-gray-400",
+                  "transition-all duration-300",
+                  squareControls ? "h-1" : "h-2 rounded-full",
+                  index === current && "bg-crimson w-8",
+                  index !== current &&
+                    (squareControls
+                      ? "w-4 bg-[#3a2a2b] hover:bg-white/50"
+                      : "w-2 bg-gray-600 hover:bg-gray-400"),
                 )}
                 aria-label={`Go to slide ${String(index + 1)}`}
               />

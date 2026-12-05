@@ -1,35 +1,28 @@
-import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import Link from "next/link";
 
+import { RecaptchaScript } from "@/components/recaptcha-script";
 import { Text } from "@/components/text";
-import {
-  getBronzeSponsors,
-  getGoldSponsors,
-  getPlatinumSponsors,
-  getSilverSponsors,
-  getStrategicSponsors,
-} from "@/functions/partners";
+import { getPartnersByType } from "@/functions/partners";
+import { staticPageMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 import { JoinPartnersSection } from "./join-partners-section";
 import { PartnersForm } from "./partners-form";
 
-export const metadata: Metadata = {
-  title: "Partners",
-};
+export const generateMetadata = staticPageMetadata(
+  "partnersJoin",
+  "/partners/join-us",
+);
 
 export default async function Partners() {
   const t = await getTranslations("partnersPage");
 
-  const strategicSponsors = await getStrategicSponsors();
-  const platinumSponsors = await getPlatinumSponsors();
-  const goldSponsors = await getGoldSponsors();
-  const silverSponsors = await getSilverSponsors();
-  const bronzeSponsors = await getBronzeSponsors();
+  const sponsors = await getPartnersByType();
   return (
     <div className="font-monument-extended pt-[100px] md:pt-[80px]">
+      <RecaptchaScript />
       <div className="flex h-full w-full flex-col md:flex-row lg:h-full">
         <div className="flex w-full justify-between bg-[#0c0c0c] text-gray-300 md:w-1/2">
           <div className="mx-auto flex h-full max-w-xl flex-col gap-5 px-6 py-12 lg:gap-15">
@@ -91,15 +84,7 @@ export default async function Partners() {
           </div>
         </div>
       </div>
-      <JoinPartnersSection
-        sponsors={{
-          bronze: bronzeSponsors,
-          silver: silverSponsors,
-          gold: goldSponsors,
-          platinum: platinumSponsors,
-          strategic: strategicSponsors,
-        }}
-      />
+      <JoinPartnersSection sponsors={sponsors} />
     </div>
   );
 }

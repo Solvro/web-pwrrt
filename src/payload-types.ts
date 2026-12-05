@@ -67,13 +67,13 @@ export interface Config {
   };
   blocks: {};
   collections: {
-    users: User;
-    media: Media;
+    news: News;
     bolids: Bolid;
+    achievements: Achievement;
     partners: Partner;
     teamMembers: TeamMember;
-    news: News;
-    achievements: Achievement;
+    media: Media;
+    users: User;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -81,13 +81,13 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
-    users: UsersSelect<false> | UsersSelect<true>;
-    media: MediaSelect<false> | MediaSelect<true>;
+    news: NewsSelect<false> | NewsSelect<true>;
     bolids: BolidsSelect<false> | BolidsSelect<true>;
+    achievements: AchievementsSelect<false> | AchievementsSelect<true>;
     partners: PartnersSelect<false> | PartnersSelect<true>;
     teamMembers: TeamMembersSelect<false> | TeamMembersSelect<true>;
-    news: NewsSelect<false> | NewsSelect<true>;
-    achievements: AchievementsSelect<false> | AchievementsSelect<true>;
+    media: MediaSelect<false> | MediaSelect<true>;
+    users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -98,22 +98,22 @@ export interface Config {
   };
   fallbackLocale: ('false' | 'none' | 'null') | false | null | ('en' | 'pl') | ('en' | 'pl')[];
   globals: {
+    banner: Banner;
+    'footer-section': FooterSection;
+    contact: Contact;
+    'join-us': JoinUs;
+    'team-stats': TeamStat;
     'main-page': MainPage;
     departments: Department;
-    'footer-section': FooterSection;
-    'join-us': JoinUs;
-    contact: Contact;
-    'team-stats': TeamStat;
-    banner: Banner;
   };
   globalsSelect: {
+    banner: BannerSelect<false> | BannerSelect<true>;
+    'footer-section': FooterSectionSelect<false> | FooterSectionSelect<true>;
+    contact: ContactSelect<false> | ContactSelect<true>;
+    'join-us': JoinUsSelect<false> | JoinUsSelect<true>;
+    'team-stats': TeamStatsSelect<false> | TeamStatsSelect<true>;
     'main-page': MainPageSelect<false> | MainPageSelect<true>;
     departments: DepartmentsSelect<false> | DepartmentsSelect<true>;
-    'footer-section': FooterSectionSelect<false> | FooterSectionSelect<true>;
-    'join-us': JoinUsSelect<false> | JoinUsSelect<true>;
-    contact: ContactSelect<false> | ContactSelect<true>;
-    'team-stats': TeamStatsSelect<false> | TeamStatsSelect<true>;
-    banner: BannerSelect<false> | BannerSelect<true>;
   };
   locale: 'en' | 'pl';
   widgets: {
@@ -144,6 +144,246 @@ export interface UserAuthOperations {
   };
 }
 /**
+ * Wpisy w sekcji Aktualności. Na stronie pojawiają się dopiero po kliknięciu „Opublikuj zmiany” (w angielskim panelu: „Publish changes”). „Zapisz szkic” zapisuje bez publikowania.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "news".
+ */
+export interface News {
+  id: string;
+  /**
+   * Duże zdjęcie na górze wpisu i na liście aktualności. Pokazuje się też przy udostępnianiu linku (Facebook, LinkedIn, Messenger).
+   */
+  heroImage: string | Media;
+  title: string;
+  /**
+   * 1–2 zdania. Widać je na liście aktualności, w wynikach Google i przy udostępnianiu linku.
+   */
+  shortDescription: string;
+  /**
+   * Wpisz tag i naciśnij Enter, żeby dodać kolejny.
+   */
+  tags: string[];
+  /**
+   * Data widoczna przy wpisie. Decyduje o kolejności na liście (najnowsze pierwsze).
+   */
+  publishedAt: string;
+  howLong: number;
+  content: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  /**
+   * Obecnie nie jest wyświetlane na stronie – zmiany tutaj niczego nie zmienią.
+   */
+  images?: (string | Media)[] | null;
+  /**
+   * Tworzy się sam z tytułu. To końcówka adresu strony, np. racing-pwr.pl/pl/news/premiera-rt16e. Nie zmieniaj po publikacji – stare linki przestaną działać.
+   */
+  slug?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Wszystkie zdjęcia i pliki używane na stronie. Przed wgraniem zmniejsz duże zdjęcia (do ok. 2500 px szerokości) – szybciej się ładują.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: string;
+  /**
+   * Krótko, co jest na zdjęciu, np. „Bolid RT16e na torze w Hockenheim”. Czytają go osoby niewidome i Google.
+   */
+  alt?: string | null;
+  prefix?: string | null;
+  _objectKey?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * Bolidy na stronie głównej i na stronach /bolid. Kolejność ustawiasz przeciągając wiersze (najwyżej = najnowszy). Bolid zapisany jako szkic (bez publikacji) pokazuje się jako „w budowie”.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "bolids".
+ */
+export interface Bolid {
+  id: string;
+  _order?: string | null;
+  /**
+   * Używana w adresie strony (racing-pwr.pl/pl/bolid/RT14e) i do przypisania członków zespołu – musi być identyczna jak „Bolid” w rolach członków.
+   */
+  name: string;
+  year: string;
+  /**
+   * Widoczny na stronie bolidu, w wynikach Google i przy udostępnianiu linku.
+   */
+  short_description: string;
+  /**
+   * Sama liczba sekund, z kropką: 3.2
+   */
+  acceleration: string;
+  mass: number;
+  power: string;
+  /**
+   * Najlepiej PNG z przezroczystym tłem. Widoczne w karuzeli na stronie głównej i na stronie bolidu.
+   */
+  image: string | Media;
+  /**
+   * Obecnie nie jest wyświetlane na stronie – zmiany tutaj niczego nie zmienią.
+   */
+  parts?:
+    | {
+        partName: string;
+        description: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Obecnie nie jest wyświetlane na stronie – zmiany tutaj niczego nie zmienią.
+   */
+  gallery?:
+    | {
+        image: string | Media;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Wyniki z zawodów, pokazywane na stronie wybranego bolidu (kafelki z logo zawodów).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "achievements".
+ */
+export interface Achievement {
+  id: string;
+  title: string;
+  results?:
+    | {
+        result: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Małe logo na kafelku, najlepiej poziome PNG.
+   */
+  backgroundImage: string | Media;
+  /**
+   * Duże zdjęcie w tle kafelka.
+   */
+  raceLogo: string | Media;
+  /**
+   * Na stronie którego bolidu pokazać ten wynik.
+   */
+  bolid: string | Bolid;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Logotypy na stronach /partners i /partners/join-us, pogrupowane według typu partnera. Siedziba partnera pokazuje się jako punkt na globie.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "partners".
+ */
+export interface Partner {
+  id: string;
+  name: string;
+  /**
+   * Najlepiej PNG lub SVG z przezroczystym tłem.
+   */
+  logo: string | Media;
+  /**
+   * Pełny adres razem z https:// – kliknięcie logo otwiera tę stronę.
+   */
+  website: string;
+  /**
+   * Decyduje o sekcji i wielkości logo na stronie.
+   */
+  type: 'strategic' | 'platinum' | 'gold' | 'silver' | 'bronze';
+  /**
+   * Punkt na globie na stronie /partners. Wystarczy dokładność do miasta. Zostaw puste, jeśli partner ma się nie pojawiać na globie.
+   */
+  location?: {
+    /**
+     * Widoczna po najechaniu na punkt. Wymagana, jeśli są wpisane współrzędne.
+     */
+    city?: string | null;
+    /**
+     * W Google Maps kliknij prawym przyciskiem w miejsce siedziby i kliknij liczby na górze menu – skopiują się. Wklej je tutaj.
+     */
+    coordinates?: string | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Osoby pokazywane na stronach bolidów (sekcja zespołu) i na stronie kontaktu. Jedna osoba = jeden wpis; kolejne sezony dodawaj jako nowe role, nie jako nową osobę.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "teamMembers".
+ */
+export interface TeamMember {
+  id: string;
+  name: string;
+  surname: string;
+  fullName?: string | null;
+  /**
+   * Kwadratowe zdjęcie twarzy. Bez zdjęcia pokazuje się zastępcza grafika.
+   */
+  profile?: (string | null) | Media;
+  /**
+   * Jedna pozycja na każdy bolid, przy którym osoba pracowała. Pierwsza rola na liście jest pokazywana jako aktualna.
+   */
+  roles: {
+    role: string;
+    /**
+     * Wpisuj tak samo jak u innych osób z działu (także wielkość liter), inaczej dział pokaże się na stronie dwa razy.
+     */
+    department: string;
+    /**
+     * Nazwa dokładnie jak w kolekcji Bolidy, np. RT16e.
+     */
+    bolidName: string;
+    id?: string | null;
+  }[];
+  /**
+   * Widoczny publicznie na stronie bolidu i kontaktu.
+   */
+  email?: string | null;
+  /**
+   * Widoczny publicznie. Format: +48 i 9 cyfr.
+   */
+  phoneNumber?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Konta osób, które mogą logować się do tego panelu. Usuń konto, gdy ktoś odchodzi z zespołu.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
@@ -172,142 +412,6 @@ export interface User {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
- */
-export interface Media {
-  id: string;
-  _objectKey?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "bolids".
- */
-export interface Bolid {
-  id: string;
-  _order?: string | null;
-  name: string;
-  year: string;
-  short_description: string;
-  acceleration: string;
-  mass: number;
-  power: string;
-  image: string | Media;
-  parts?:
-    | {
-        partName: string;
-        description: string;
-        id?: string | null;
-      }[]
-    | null;
-  gallery?:
-    | {
-        image: string | Media;
-        id?: string | null;
-      }[]
-    | null;
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "partners".
- */
-export interface Partner {
-  id: string;
-  name: string;
-  logo: string | Media;
-  website: string;
-  type: 'strategic' | 'platinum' | 'gold' | 'silver' | 'bronze';
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "teamMembers".
- */
-export interface TeamMember {
-  id: string;
-  name: string;
-  surname: string;
-  fullName?: string | null;
-  profile?: (string | null) | Media;
-  roles: {
-    role: string;
-    department: string;
-    bolidName: string;
-    id?: string | null;
-  }[];
-  email?: string | null;
-  phoneNumber?: string | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "news".
- */
-export interface News {
-  id: string;
-  heroImage: string | Media;
-  title: string;
-  shortDescription: string;
-  tags: string[];
-  publishedAt: string;
-  howLong: number;
-  content: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  };
-  images?: (string | Media)[] | null;
-  slug?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "achievements".
- */
-export interface Achievement {
-  id: string;
-  title: string;
-  results?:
-    | {
-        result: string;
-        id?: string | null;
-      }[]
-    | null;
-  backgroundImage: string | Media;
-  raceLogo: string | Media;
-  bolid: string | Bolid;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -331,16 +435,16 @@ export interface PayloadLockedDocument {
   id: string;
   document?:
     | ({
-        relationTo: 'users';
-        value: string | User;
-      } | null)
-    | ({
-        relationTo: 'media';
-        value: string | Media;
+        relationTo: 'news';
+        value: string | News;
       } | null)
     | ({
         relationTo: 'bolids';
         value: string | Bolid;
+      } | null)
+    | ({
+        relationTo: 'achievements';
+        value: string | Achievement;
       } | null)
     | ({
         relationTo: 'partners';
@@ -351,12 +455,12 @@ export interface PayloadLockedDocument {
         value: string | TeamMember;
       } | null)
     | ({
-        relationTo: 'news';
-        value: string | News;
+        relationTo: 'media';
+        value: string | Media;
       } | null)
     | ({
-        relationTo: 'achievements';
-        value: string | Achievement;
+        relationTo: 'users';
+        value: string | User;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -402,45 +506,21 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users_select".
+ * via the `definition` "news_select".
  */
-export interface UsersSelect<T extends boolean = true> {
-  name?: T;
+export interface NewsSelect<T extends boolean = true> {
+  heroImage?: T;
+  title?: T;
+  shortDescription?: T;
+  tags?: T;
+  publishedAt?: T;
+  howLong?: T;
+  content?: T;
+  images?: T;
+  slug?: T;
   updatedAt?: T;
   createdAt?: T;
-  email?: T;
-  resetPasswordToken?: T;
-  resetPasswordExpiration?: T;
-  salt?: T;
-  hash?: T;
-  resetPasswordRequestedAt?: T;
-  loginAttempts?: T;
-  lockUntil?: T;
-  sessions?:
-    | T
-    | {
-        id?: T;
-        createdAt?: T;
-        expiresAt?: T;
-      };
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media_select".
- */
-export interface MediaSelect<T extends boolean = true> {
-  _objectKey?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  url?: T;
-  thumbnailURL?: T;
-  filename?: T;
-  mimeType?: T;
-  filesize?: T;
-  width?: T;
-  height?: T;
-  focalX?: T;
-  focalY?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -474,6 +554,24 @@ export interface BolidsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "achievements_select".
+ */
+export interface AchievementsSelect<T extends boolean = true> {
+  title?: T;
+  results?:
+    | T
+    | {
+        result?: T;
+        id?: T;
+      };
+  backgroundImage?: T;
+  raceLogo?: T;
+  bolid?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "partners_select".
  */
 export interface PartnersSelect<T extends boolean = true> {
@@ -481,6 +579,12 @@ export interface PartnersSelect<T extends boolean = true> {
   logo?: T;
   website?: T;
   type?: T;
+  location?:
+    | T
+    | {
+        city?: T;
+        coordinates?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
 }
@@ -508,39 +612,47 @@ export interface TeamMembersSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "news_select".
+ * via the `definition` "media_select".
  */
-export interface NewsSelect<T extends boolean = true> {
-  heroImage?: T;
-  title?: T;
-  shortDescription?: T;
-  tags?: T;
-  publishedAt?: T;
-  howLong?: T;
-  content?: T;
-  images?: T;
-  slug?: T;
+export interface MediaSelect<T extends boolean = true> {
+  alt?: T;
+  prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
-  _status?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "achievements_select".
+ * via the `definition` "users_select".
  */
-export interface AchievementsSelect<T extends boolean = true> {
-  title?: T;
-  results?:
-    | T
-    | {
-        result?: T;
-        id?: T;
-      };
-  backgroundImage?: T;
-  raceLogo?: T;
-  bolid?: T;
+export interface UsersSelect<T extends boolean = true> {
+  name?: T;
   updatedAt?: T;
   createdAt?: T;
+  email?: T;
+  resetPasswordToken?: T;
+  resetPasswordExpiration?: T;
+  salt?: T;
+  hash?: T;
+  resetPasswordRequestedAt?: T;
+  loginAttempts?: T;
+  lockUntil?: T;
+  sessions?:
+    | T
+    | {
+        id?: T;
+        createdAt?: T;
+        expiresAt?: T;
+      };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -583,6 +695,113 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
+ * Przewijany pasek z tekstem nad menu, na każdej podstronie. Bez żadnego tekstu pasek się nie pokazuje.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "banner".
+ */
+export interface Banner {
+  id: string;
+  items?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Dane w stopce na dole każdej strony. Adres e-mail z tego miejsca jest też na stronie kontaktu.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "footer-section".
+ */
+export interface FooterSection {
+  id: string;
+  /**
+   * Pokazywany w stopce i na górze strony kontaktu.
+   */
+  email: string;
+  phone: string;
+  address: string;
+  zipCode: string;
+  /**
+   * Link z Google Maps (Udostępnij → Kopiuj link). Otwiera się po kliknięciu adresu.
+   */
+  mapLink: string;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Telefon i osoby kontaktowe na stronie /contact. Adres e-mail zespołu ustawiasz w „Stopce”.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact".
+ */
+export interface Contact {
+  id: string;
+  /**
+   * Pokazywany pod adresem e-mail na górze strony kontaktu.
+   */
+  phoneNumber: string;
+  /**
+   * Karty osób w sekcji „Oni odpowiedzą na twoje pytania”, w tej kolejności.
+   */
+  people?:
+    | {
+        member: string | TeamMember;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Licznik, pasek odliczania i przycisk na stronie Rekrutacja (/joinus). Gdy rekrutacja jest otwarta, licznik odlicza do jej końca; gdy nie – do startu następnej.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "join-us".
+ */
+export interface JoinUs {
+  id: string;
+  /**
+   * Zaznaczone = widać przycisk z linkiem do formularza.
+   */
+  isEnabled?: boolean | null;
+  /**
+   * Rekrutacja otwarta → koniec rekrutacji. Zamknięta → start następnej.
+   */
+  time: string;
+  /**
+   * Od tej chwili pasek pod licznikiem zaczyna się zapełniać; pełny jest w chwili z pola „Data i godzina dla licznika”. Puste = 30 dni przed tą datą.
+   */
+  countdownFrom?: string | null;
+  /**
+   * Pełny adres formularza (np. Google Forms), otwierany przyciskiem „Aplikuj”.
+   */
+  formLink: string;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Animowane liczniki w sekcji historii (strona „O nas”).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "team-stats".
+ */
+export interface TeamStat {
+  id: string;
+  membersCount: number;
+  projectsCount: number;
+  achievementsCount: number;
+  formulaStudentPlaceCount: number;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Obecnie nie jest wyświetlane na stronie – zmiany tutaj niczego nie zmienią.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "main-page".
  */
@@ -594,6 +813,8 @@ export interface MainPage {
   createdAt?: string | null;
 }
 /**
+ * Obecnie nie jest wyświetlane na stronie – zmiany tutaj niczego nie zmienią. Działy na stronie „O nas” są dziś wpisane w kodzie.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "departments".
  */
@@ -612,73 +833,74 @@ export interface Department {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "footer-section".
+ * via the `definition` "banner_select".
  */
-export interface FooterSection {
-  id: string;
-  address: string;
-  mapLink: string;
-  zipCode: string;
-  phone: string;
-  email: string;
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "join-us".
- */
-export interface JoinUs {
-  id: string;
-  formLink: string;
-  isEnabled?: boolean | null;
-  time: string;
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "contact".
- */
-export interface Contact {
-  id: string;
-  people?:
-    | {
-        member: string | TeamMember;
-        id?: string | null;
-      }[]
-    | null;
-  phoneNumber: string;
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "team-stats".
- */
-export interface TeamStat {
-  id: string;
-  achievementsCount: number;
-  projectsCount: number;
-  membersCount: number;
-  formulaStudentPlaceCount: number;
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "banner".
- */
-export interface Banner {
-  id: string;
+export interface BannerSelect<T extends boolean = true> {
   items?:
+    | T
     | {
-        text: string;
-        id?: string | null;
-      }[]
-    | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
+        text?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "footer-section_select".
+ */
+export interface FooterSectionSelect<T extends boolean = true> {
+  email?: T;
+  phone?: T;
+  address?: T;
+  zipCode?: T;
+  mapLink?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact_select".
+ */
+export interface ContactSelect<T extends boolean = true> {
+  phoneNumber?: T;
+  people?:
+    | T
+    | {
+        member?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "join-us_select".
+ */
+export interface JoinUsSelect<T extends boolean = true> {
+  isEnabled?: T;
+  time?: T;
+  countdownFrom?: T;
+  formLink?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "team-stats_select".
+ */
+export interface TeamStatsSelect<T extends boolean = true> {
+  membersCount?: T;
+  projectsCount?: T;
+  achievementsCount?: T;
+  formulaStudentPlaceCount?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -702,76 +924,6 @@ export interface DepartmentsSelect<T extends boolean = true> {
         name?: T;
         description?: T;
         image?: T;
-        id?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "footer-section_select".
- */
-export interface FooterSectionSelect<T extends boolean = true> {
-  address?: T;
-  mapLink?: T;
-  zipCode?: T;
-  phone?: T;
-  email?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "join-us_select".
- */
-export interface JoinUsSelect<T extends boolean = true> {
-  formLink?: T;
-  isEnabled?: T;
-  time?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "contact_select".
- */
-export interface ContactSelect<T extends boolean = true> {
-  people?:
-    | T
-    | {
-        member?: T;
-        id?: T;
-      };
-  phoneNumber?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "team-stats_select".
- */
-export interface TeamStatsSelect<T extends boolean = true> {
-  achievementsCount?: T;
-  projectsCount?: T;
-  membersCount?: T;
-  formulaStudentPlaceCount?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "banner_select".
- */
-export interface BannerSelect<T extends boolean = true> {
-  items?:
-    | T
-    | {
-        text?: T;
         id?: T;
       };
   updatedAt?: T;

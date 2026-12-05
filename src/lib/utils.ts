@@ -8,12 +8,14 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export const formatPhoneNumber = (phoneNumber: string) => {
-  if (!phoneNumber) {
+/** "+48510550505" or "+48 510 550 505" → "+48 510 550 505". */
+export const formatPhoneNumber = (phoneNumber: string | null | undefined) => {
+  const compact = phoneNumber?.replaceAll(/\s+/g, "") ?? "";
+  if (compact === "") {
     return "";
   }
-  const countryCode = phoneNumber.slice(0, 3);
-  const restOfNumber = phoneNumber.slice(3);
+  const countryCode = compact.slice(0, 3);
+  const restOfNumber = compact.slice(3);
   const formattedNumber = restOfNumber.replaceAll(/(\d{3})(?=\d)/g, "$1 ");
   return `${countryCode} ${formattedNumber}`;
 };

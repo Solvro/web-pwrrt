@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, XIcon } from "lucide-react";
 import type { Route } from "next";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React, { useEffect, useState } from "react";
@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 
 import { Logo } from "./logo";
 import { TextTicker } from "./text-ticker";
+import { LangButton } from "./usermenu/lang-button";
 import { UserMenu } from "./usermenu/user-menu";
 
 export function Navbar({ bannerItems = [] }: { bannerItems?: string[] }) {
@@ -20,6 +21,7 @@ export function Navbar({ bannerItems = [] }: { bannerItems?: string[] }) {
   const [hideNavbar, setHideNavbar] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const t = useTranslations("navigation");
+  const locale = useLocale();
 
   const MENU_ITEMS = [
     { label: t("home"), href: "/" },
@@ -66,9 +68,58 @@ export function Navbar({ bannerItems = [] }: { bannerItems?: string[] }) {
           bannerItems.length > 0 ? "top-[39px]" : "top-0",
         )}
       >
+        {/* DRAFT (December 2026): on desktop the ☰ menu gives way to tabs, logo top-left. The bar is 60 px
+            high (border included) and the logo, the tabs' text and the icons sit on its middle line. */}
         <header
           className={cn(
-            "w-full py-4 transition-all duration-500",
+            "hidden h-15 w-full transition-all duration-500 lg:block",
+            !isHome || !atTop
+              ? "bg-background border-b border-[#2b2323]"
+              : "border-b border-transparent",
+            hideNavbar ? "-translate-y-full" : "translate-y-0",
+          )}
+        >
+          <div className="flex h-full items-center gap-10 px-10 xl:px-20">
+            <div className="flex w-32 shrink-0 items-center">
+              <Logo />
+            </div>
+            <nav className="flex h-full flex-1 gap-8 xl:gap-10">
+              {MENU_ITEMS.slice(1).map((item) => {
+                const active = pathname.slice(3).startsWith(item.href);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href as Route}
+                    aria-current={active ? "page" : undefined}
+                    className={cn(
+                      "nav-tab font-monument-extended relative flex h-full items-center text-xs uppercase xl:text-sm",
+                      active
+                        ? "text-white"
+                        : "text-grey-light hover:text-white focus-visible:text-white",
+                    )}
+                  >
+                    {item.label}
+                    {/* a crimson bar with 45° ends, like the speed stripes: drawn on hover, always on the
+                        open page's tab (globals.css, .nav-tab) */}
+                    <span
+                      aria-hidden="true"
+                      className="nav-tab-bar absolute inset-x-0 bottom-0 h-1 [clip-path:polygon(4px_0,100%_0,calc(100%_-_4px)_100%,0_100%)]"
+                    />
+                  </Link>
+                );
+              })}
+            </nav>
+            <div className="hidden xl:block">
+              <UserMenu />
+            </div>
+            <div className="xl:hidden">
+              <LangButton lang={locale} />
+            </div>
+          </div>
+        </header>
+        <header
+          className={cn(
+            "w-full py-4 transition-all duration-500 lg:hidden",
             "bg-gradient-to-b from-black/60 to-transparent",
             !isHome || !atTop ? "backdrop-blur-[18px]" : "backdrop-blur-0",
             hideNavbar ? "-translate-y-full" : "translate-y-0",
@@ -173,7 +224,7 @@ export function Navbar({ bannerItems = [] }: { bannerItems?: string[] }) {
                       onClick={() => {
                         setMenuOpen(false);
                       }}
-                      className="hover:text-custom-red font-monument-extended text-2xl font-black tracking-widest md:text-3xl md:tracking-[4px] xl:text-5xl xl:tracking-[10px]"
+                      className="hover:text-crimson font-monument-extended text-2xl font-black tracking-widest md:text-3xl md:tracking-[4px] xl:text-5xl xl:tracking-[10px]"
                     >
                       {item.label}
                     </Link>

@@ -6,7 +6,11 @@ import { getUrlFromMedia } from "@/lib/utils";
 import { NewsList } from "./news-list";
 import type { NewsItem } from "./news-list";
 
-export async function NewsShowcase() {
+export async function NewsShowcase({
+  sectionNumber,
+}: {
+  sectionNumber: number;
+}) {
   const locale = await getLocale();
   const allNews = await getAllNews(locale);
 
@@ -22,5 +26,5 @@ export async function NewsShowcase() {
       tags: Array.isArray(item.tags) ? item.tags : [],
     }));
 
-  return <NewsList allNews={filteredNews} />;
+  return <NewsList allNews={filteredNews} sectionNumber={sectionNumber} />;
 }

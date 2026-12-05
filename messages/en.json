@@ -2,7 +2,40 @@
   "metadata": {
     "titleTemplate": "%s | PWR Racing",
     "titleDefault": "PWR Racing Team",
-    "description": "PWR Racing Team is a Strategic Science Club of Wrocław University of Science and Technology, as well as the oldest and most titled Formula Student racing team in Poland since 2009."
+    "description": "PWR Racing Team is a Strategic Science Club of Wrocław University of Science and Technology, as well as the oldest and most titled Formula Student racing team in Poland since 2009.",
+    "pages": {
+      "about": {
+        "title": "About us",
+        "description": "The story of PWR Racing Team, our departments, workshop and Formula Student competitions."
+      },
+      "team": {
+        "title": "Team",
+        "description": "Meet the people who design and build the PWR Racing Team race cars."
+      },
+      "partners": {
+        "title": "Partners",
+        "description": "Companies and institutions supporting PWR Racing Team."
+      },
+      "partnersJoin": {
+        "title": "Become a partner",
+        "description": "Join the partners of PWR Racing Team and support student motorsport."
+      },
+      "joinus": {
+        "title": "Join us",
+        "description": "Join PWR Racing Team – the Formula Student team of Wrocław University of Science and Technology."
+      },
+      "contact": {
+        "title": "Contact",
+        "description": "Get in touch with PWR Racing Team – e-mail, phone and contact people."
+      },
+      "news": {
+        "title": "News",
+        "description": "The latest news from PWR Racing Team."
+      },
+      "bolid": {
+        "description": "{name} – a race car built by PWR Racing Team."
+      }
+    }
   },
   "heroSection": {
     "subtitle": "26th place worldwide in Formula Student",
@@ -206,7 +239,7 @@
       },
       "business": {
         "title": "Business Plan Presentation",
-        "text": "A competition where team members take on the role of a start-up board, for example, creating custom brake systems. Using a ten-minute presentation, they must convince judges acting as investors to support their business model."
+        "text": "A competition that assesses the ability to develop, present and defend a complete business model based on a product that uses a component of our car. The team has ten minutes to pitch to a jury acting as investors, and then answers their questions during a Q&A session."
       }
     }
   },
@@ -220,7 +253,25 @@
     "formSubmitBugReport": "Submit Bug",
     "formSubmitContactButton": "Send",
     "formSubmitContactReport": "Contact us",
-    "theyWillAnswer": "They will answer your questions:"
+    "theyWillAnswer": "They will answer your questions:",
+    "formSending": "Sending…",
+    "formSent": "Thank you! Your message has been sent.",
+    "bugReportSent": "Thank you for reporting the bug!",
+    "formError": "We could not send your message. Please try again later or e-mail us.",
+    "captchaError": "Spam protection check failed. Refresh the page and try again.",
+    "invalidEmail": "Enter a valid e-mail address.",
+    "emptyMessage": "Enter your message.",
+    "messageTooLong": "The message is too long.",
+    "fieldTooLong": "This text is too long.",
+    "bugReportTitle": "Report a bug on the website",
+    "noEmail": "No e-mail address",
+    "noPhone": "No phone number",
+    "copied": "Copied to clipboard: {value}",
+    "copyFailed": "Could not copy.",
+    "emailLabel": "E-mail",
+    "phoneLabel": "Phone",
+    "writeLabel": "Write to us",
+    "peopleLabel": "Contact people"
   },
   "joinUs": {
     "pageTitle": "RECRUITMENT",
@@ -231,16 +282,19 @@
     "recruitmentOpen": "Recruitment open! Join us and create something amazing with us. 🚀",
     "recruitmentOpenEndIn": "RECRUITMENT LASTS FOR:",
     "career": "CAREER",
-    "careerDescription1": "In our team, everyone will find space for development – regardless of their field of study or experience. We operate in many areas, from advanced engineering and car design to marketing, PR, and partner relations.",
-    "careerDescription2": "Regardless of whether you are interested in mechanics, electronics, project management, graphics, or social media – PWR Racing Team is a place where your skills matter. We create a team with passion, and every path is equally important on the road to success.",
+    "careerDescription1": "In our team, everyone will find space for development – regardless of their field of study or experience. The team is organised into three divisions – Mechanical, Electrical and Operations – which together run 16 subprojects. Each subproject has its own Leader, to whom its Members report.",
+    "careerDescription2": "Whether you are interested in mechanics, electronics, programming, social media, partner relations or business – PWR Racing Team is a place where your skills matter. Below you can read what each division and subproject does.",
     "whereToJoin": "WHERE YOU CAN JOIN",
-    "subprojectsLabel": "Subprojects:",
     "days": "DAYS",
     "hours": "HOURS",
     "minutes": "MINUTES",
     "seconds": "SECONDS",
     "becomePartner": "Become a Partner",
-    "contact": "Contact"
+    "contact": "Contact",
+    "apply": "Apply",
+    "recruitmentEnded": "Recruitment has ended. Thank you for your interest",
+    "recruitmentSoon": "We will announce the next recruitment soon",
+    "photoAlt": "PWR Racing Team with the car"
   },
   "partnersPage": {
     "zostanPartnerem": "Become a Partner",
@@ -255,7 +309,28 @@
     "platynowi": "Platinum PARTNERS",
     "strategiczni": "Strategic PARTNERS",
     "mainPhotoDesc": "Become our partner and gain international promotion, greater brand visibility, and effective employer branding. Join this innovative project and showcase your talent to the world!",
-    "formDesc": "Contact us to learn more about our collaboration opportunities or to submit your partnership proposal. You can find all of our current partners below."
+    "formDesc": "Contact us to learn more about our collaboration opportunities or to submit your partnership proposal. You can find all of our current partners below.",
+    "listHeading": "Partner list",
+    "listLead": "Click a logo to visit the partner's website.",
+    "openWebsite": "{name} – partner website (opens in a new tab)",
+    "ctaTitle": "Your logo on our car?",
+    "globe": {
+      "title": "Our partners",
+      "lead": "Every point on the globe is the home of a company or institution that helps us build our cars. All roads lead to our workshop in Wrocław.",
+      "statPartners": "{count, plural, one {partner} other {partners}}",
+      "statPlaces": "{count, plural, one {town or city} other {towns and cities}}",
+      "placesHeading": "Where our partners are",
+      "surroundings": "{city} area",
+      "partnerCount": "{count, plural, one {# partner} other {# partners}}",
+      "more": "and {count} more – full list below",
+      "home": "PWR Racing Team",
+      "close": "Close",
+      "clickPoint": "Click the point to pin this list.",
+      "clickName": "Click a name to see the logo in the list.",
+      "hint": "Drag the globe to rotate it. Use + and − to zoom. Hover over a point or pick a place from the list.",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out"
+    }
   },
   "teamPage": {
     "doBolidu": "To the car",

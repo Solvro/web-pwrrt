@@ -1,40 +1,30 @@
 import config from "@payload-config";
 import { getPayload } from "payload";
+import { cache } from "react";
 import "server-only";
 
-async function getPartnersByType(
-  type: "strategic" | "platinum" | "gold" | "silver" | "bronze",
-) {
+import type { Partner } from "@/payload-types";
+
+export type PartnersByType = Record<Partner["type"], Partner[]>;
+
+/** All partners grouped by tier, alphabetically. One database query, cached per request. */
+export const getPartnersByType = cache(async (): Promise<PartnersByType> => {
   const payload = await getPayload({ config });
   const result = await payload.find({
     collection: "partners",
-    where: {
-      type: {
-        equals: type,
-      },
-    },
     sort: "name",
-    limit: 100,
+    limit: 1000,
   });
-  return result.docs;
-}
 
-export async function getStrategicSponsors() {
-  return getPartnersByType("strategic");
-}
-
-export async function getPlatinumSponsors() {
-  return getPartnersByType("platinum");
-}
-
-export async function getGoldSponsors() {
-  return getPartnersByType("gold");
-}
-
-export async function getSilverSponsors() {
-  return getPartnersByType("silver");
-}
-
-export async function getBronzeSponsors() {
-  return getPartnersByType("bronze");
-}
+  const grouped: PartnersByType = {
+    strategic: [],
+    platinum: [],
+    gold: [],
+    silver: [],
+    bronze: [],
+  };
+  for (const partner of result.docs) {
+    grouped[partner.type].push(partner);
+  }
+  return grouped;
+});
