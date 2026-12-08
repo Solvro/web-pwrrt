@@ -2,13 +2,14 @@ import type { SerializedHeadingNode } from "@payloadcms/richtext-lexical";
 import type { SerializedLexicalNode } from "@payloadcms/richtext-lexical/lexical";
 import type { JSXConverters } from "@payloadcms/richtext-lexical/react";
 
+// Headings in the redesign's display face; spacing above sets them apart from the paragraph before.
 const HEADING_STYLES: Record<SerializedHeadingNode["tag"], string> = {
-  h1: "py-2 text-4xl font-bold",
-  h2: "text-2xl",
-  h3: "py-2 text-xl font-bold",
-  h4: "py-2 text-lg font-bold",
-  h5: "py-2 text-base font-bold",
-  h6: "py-2 text-sm font-bold",
+  h1: "font-monument-extended mt-10 mb-4 text-3xl leading-tight md:text-4xl",
+  h2: "font-monument-extended mt-10 mb-4 text-2xl leading-tight md:text-3xl",
+  h3: "font-monument-extended mt-8 mb-3 text-xl leading-snug md:text-2xl",
+  h4: "font-monument-extended mt-6 mb-2 text-lg leading-snug",
+  h5: "font-monument-extended mt-6 mb-2 text-base leading-snug",
+  h6: "font-monument-extended mt-6 mb-2 text-sm leading-snug",
 };
 
 /** Plain text of a node and its children, also inside bold, italic or links. */

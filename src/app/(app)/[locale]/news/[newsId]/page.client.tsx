@@ -104,12 +104,13 @@ function NewsArticle({
           <Text font="monument-extended-light" small wide center color="white">
             {data.shortDescription}
           </Text>
-          <div className="font-monument-extended-light text-white">
-            <RichText
-              data={data.content}
-              className="[&_*]:font-monument-extended-light text-white [&_*]:text-[16px] [&_*]:leading-relaxed [&_*]:tracking-widest"
-            />
-          </div>
+          {/* Body text in the site's text face, which has real bold and italic; headings set their
+              own face and size in the heading converter. No forced style on every element, so
+              the formatting from the editor shows. */}
+          <RichText
+            data={data.content}
+            className="mt-10 text-base leading-relaxed text-white md:text-lg"
+          />
         </div>
       </div>
     </div>
