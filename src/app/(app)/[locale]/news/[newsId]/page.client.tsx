@@ -90,13 +90,16 @@ function NewsArticle({
         <h1 className="font-monument-extended text-custom-red mt-10 text-lg sm:text-2xl">
           {t("title")}
         </h1>
-        <div className="h-50 max-w-3/4 break-words md:max-w-1/2">
-          <h1 className="font-monument-extended text-4xl text-white md:text-5xl">
+        {/* No fixed height (a long title ran into the date) and no mid-word breaks: on phones a
+            smaller size, and Polish hyphenation if a word still does not fit. */}
+        <div className="mt-2 max-w-full md:max-w-3/4 lg:max-w-1/2">
+          <h1 className="font-monument-extended text-2xl leading-tight hyphens-auto text-white sm:text-4xl md:text-5xl">
             {data.title}
           </h1>
         </div>
-        <div className="my-4 pr-10 pl-10 lg:pl-20 xl:pl-56">
-          <p className="font-monument-extended sm:text-l mb-10 flex text-xl text-white">
+        {/* indented from the title only from tablets up; on phones the text uses the full width */}
+        <div className="my-4 md:px-10 lg:pl-20 xl:pl-56">
+          <p className="font-monument-extended mt-6 mb-6 flex text-base text-white sm:text-xl md:mb-10">
             {format(new Date(data.publishedAt), "dd MMM yyyy", {
               locale: locale === "pl" ? pl : undefined,
             })}
@@ -107,9 +110,11 @@ function NewsArticle({
           {/* Body text in the site's text face, which has real bold and italic; headings set their
               own face and size in the heading converter. No forced style on every element, so
               the formatting from the editor shows. */}
+          {/* Justified paragraphs leave wide gaps in a narrow column, so on phones they are
+              left-aligned (the inline text-align from the editor needs !important). */}
           <RichText
             data={data.content}
-            className="mt-10 text-base leading-relaxed text-white md:text-lg"
+            className="mt-10 text-base leading-relaxed text-white md:text-lg max-md:[&_[style*=justify]]:text-left!"
           />
         </div>
       </div>
