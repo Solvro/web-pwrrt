@@ -1,4 +1,7 @@
-import { lexicalEditor } from "@payloadcms/richtext-lexical";
+import {
+  FixedToolbarFeature,
+  lexicalEditor,
+} from "@payloadcms/richtext-lexical";
 import type { CollectionConfig } from "payload";
 
 import { slugField } from "@/components/payload/fields/slug";
@@ -127,7 +130,12 @@ export const News: CollectionConfig = {
       label: "Treść",
       localized: true,
       editor: lexicalEditor({
-        features: ({ defaultFeatures }) => [...defaultFeatures],
+        // A toolbar always shown above the text, so headings, bold and italic are visible without
+        // first selecting text (the default toolbar only appears on a selection).
+        features: ({ defaultFeatures }) => [
+          ...defaultFeatures,
+          FixedToolbarFeature(),
+        ],
       }),
       required: true,
     },
