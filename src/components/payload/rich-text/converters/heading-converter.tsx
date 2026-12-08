@@ -1,5 +1,28 @@
 import type { SerializedHeadingNode } from "@payloadcms/richtext-lexical";
+import type { SerializedLexicalNode } from "@payloadcms/richtext-lexical/lexical";
 import type { JSXConverters } from "@payloadcms/richtext-lexical/react";
+
+const HEADING_STYLES: Record<SerializedHeadingNode["tag"], string> = {
+  h1: "py-2 text-4xl font-bold",
+  h2: "text-2xl",
+  h3: "py-2 text-xl font-bold",
+  h4: "py-2 text-lg font-bold",
+  h5: "py-2 text-base font-bold",
+  h6: "py-2 text-sm font-bold",
+};
+
+/** Plain text of a node and its children, also inside bold, italic or links. */
+function getPlainText(nodes: SerializedLexicalNode[]): string {
+  return nodes
+    .map((node) => {
+      const { text, children } = node as SerializedLexicalNode & {
+        text?: string;
+        children?: SerializedLexicalNode[];
+      };
+      return text ?? (children === undefined ? "" : getPlainText(children));
+    })
+    .join("");
+}
 
 function getHeadingId(textContent: string) {
   return textContent
@@ -9,67 +32,17 @@ function getHeadingId(textContent: string) {
 }
 
 export const headingConverter: JSXConverters<SerializedHeadingNode> = {
+  // Renders the converted children, so bold, italic and links inside a heading keep their formatting.
   heading: ({ node, nodesToJSX }) => {
-    switch (node.tag) {
-      case "h1": {
-        const text = nodesToJSX({ nodes: node.children });
-        const textContent = text
-          .map((item) => (typeof item === "string" ? item : ""))
-          .join("");
-        const id = getHeadingId(textContent);
-        return (
-          <h1 className="py-2 text-4xl font-bold" id={id}>
-            {textContent}
-          </h1>
-        );
-      }
-      case "h2": {
-        const text = nodesToJSX({ nodes: node.children });
-        const textContent = text
-          .map((item) => (typeof item === "string" ? item : ""))
-          .join("");
-
-        const id = getHeadingId(textContent);
-        return (
-          <h2 id={id} className="text-2xl">
-            {text}
-          </h2>
-        );
-      }
-
-      case "h3": {
-        const text = nodesToJSX({ nodes: node.children });
-        const textContent = text
-          .map((item) => (typeof item === "string" ? item : ""))
-          .join("");
-        const id = getHeadingId(textContent);
-        return (
-          <h3 className="py-2 text-xl font-bold" id={id}>
-            {textContent}
-          </h3>
-        );
-      }
-      case "h4": {
-        const text = nodesToJSX({ nodes: node.children });
-        const textContent = text
-          .map((item) => (typeof item === "string" ? item : ""))
-          .join("");
-        return <h4 className="py-2 text-lg font-bold">{textContent}</h4>;
-      }
-      case "h5": {
-        const text = nodesToJSX({ nodes: node.children });
-        const textContent = text
-          .map((item) => (typeof item === "string" ? item : ""))
-          .join("");
-        return <h5 className="py-2 text-base font-bold">{textContent}</h5>;
-      }
-      case "h6": {
-        const text = nodesToJSX({ nodes: node.children });
-        const textContent = text
-          .map((item) => (typeof item === "string" ? item : ""))
-          .join("");
-        return <h6 className="py-2 text-sm font-bold">{textContent}</h6>;
-      }
-    }
+    const Tag = node.tag;
+    // h1–h3 get an id, so they can be linked to
+    const id = ["h1", "h2", "h3"].includes(Tag)
+      ? getHeadingId(getPlainText(node.children))
+      : undefined;
+    return (
+      <Tag id={id} className={HEADING_STYLES[Tag]}>
+        {nodesToJSX({ nodes: node.children })}
+      </Tag>
+    );
   },
 };
