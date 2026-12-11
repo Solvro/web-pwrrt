@@ -21,6 +21,7 @@ import Departments from "./globals/departments";
 import FooterSection from "./globals/footer-section";
 import JoinUs from "./globals/join-us";
 import MainPage from "./globals/main-page";
+import PrivacyPolicy from "./globals/privacy-policy";
 import TeamStats from "./globals/team-stats";
 import { onPayloadInit } from "./lib/payload-startup";
 
@@ -55,6 +56,7 @@ export default buildConfig({
     TeamStats,
     MainPage,
     Departments,
+    PrivacyPolicy,
   ],
   upload: {
     limits: {
