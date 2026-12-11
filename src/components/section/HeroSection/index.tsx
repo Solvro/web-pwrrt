@@ -45,7 +45,7 @@ const rise = {
 const TITLE_SIZE: Record<HeroLayout, string> = {
   prawo: "text-4xl md:text-6xl xl:text-7xl max-w-[11ch]",
   // 111px: the two lines measure 190px from the top of the capitals to the last baseline
-  srodek: "text-4xl md:text-7xl xl:text-[111px] lg:text-center",
+  srodek: "text-4xl md:text-7xl xl:text-[111px] text-center",
   bok: "text-4xl md:text-6xl xl:text-7xl",
   blisko: "text-4xl md:text-6xl xl:text-7xl max-w-[11ch]",
 };
@@ -58,6 +58,9 @@ const DESCRIPTION_WIDTH: Record<HeroLayout, string> = {
   bok: "mt-6 max-w-md lg:mt-0 lg:pb-2",
   blisko: "mt-6 max-w-md",
 };
+
+// the subtitle's lines in the centred layout: 40px on phones, full length from md
+const CENTRED_LINE = "[&>div]:w-10 md:[&>div]:w-25";
 
 /** Where the copy sits in the hero (on phones always at the top, the car below it). */
 const COPY_PLACEMENT: Record<HeroLayout, string> = {
@@ -90,15 +93,16 @@ export function HeroSection() {
       variants={rise}
       className={cn(
         "font-monument-extended text-grey-light flex items-center gap-6 text-xs uppercase md:text-sm",
-        layout === "srodek" && "lg:justify-center",
+        // centred between two lines, shorter on phones so the text keeps its room
+        layout === "srodek" && "justify-center gap-4 text-center md:gap-6",
       )}
     >
-      <span className="text-crimson">
+      <span className={cn("text-crimson", layout === "srodek" && CENTRED_LINE)}>
         <AccentLine />
       </span>
       <p>{t("subtitle")}</p>
       {layout === "srodek" ? (
-        <span className="text-crimson hidden lg:block">
+        <span className={cn("text-crimson", CENTRED_LINE)}>
           <AccentLine />
         </span>
       ) : null}
