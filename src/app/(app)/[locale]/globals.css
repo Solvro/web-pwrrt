@@ -555,3 +555,163 @@ body,
     top: calc(73.61cqh - 45.25px - 0.2376 * var(--f));
   }
 }
+
+/* The footer's neon (footer-neon-sign.tsx, and the contact row's heading in footer-section-client.tsx). Unlit
+   until the sign comes into view (data-neon="lit" on the footer); then each tube lights up with a flicker, as
+   neon does when switched on, and the heading with it: in crimson, with a lighter glow around it.
+   The first seven values are the colours; every glow is mixed from them. */
+.footer-neon {
+  --neon-glass: #2a1113; /* the unlit glass */
+  --neon-tube: #d4252e; /* the lit tube, and the light it throws on the wall */
+  --neon-core: #ff858b; /* the bright line inside the tube */
+  --neon-halo: #ff1e2c; /* the wide glow around the sign */
+  --neon-halo-strength: 0.82;
+  --neon-text: #af1d29; /* the heading and its bar */
+  --neon-text-halo: #e04350; /* their glow */
+  --neon-text-glow:
+    0 0 1px color-mix(in srgb, var(--neon-text) 60%, transparent),
+    0 0 8px color-mix(in srgb, var(--neon-text-halo) 70%, transparent),
+    0 0 16px color-mix(in srgb, var(--neon-text-halo) 35%, transparent);
+  --neon-bar-glow:
+    0 0 2px var(--neon-text),
+    0 0 7px color-mix(in srgb, var(--neon-text-halo) 80%, transparent),
+    0 0 14px color-mix(in srgb, var(--neon-text-halo) 40%, transparent);
+  --neon-hover-glow:
+    0 0 6px color-mix(in srgb, var(--neon-text-halo) 90%, transparent),
+    0 0 14px color-mix(in srgb, var(--neon-text-halo) 50%, transparent);
+}
+.neon-halo {
+  flood-color: var(--neon-halo);
+  flood-opacity: var(--neon-halo-strength);
+}
+.neon-glass {
+  stroke: var(--neon-glass);
+}
+.neon-tube {
+  stroke: var(--neon-tube);
+}
+.neon-core {
+  stroke: var(--neon-core);
+}
+.neon-line {
+  opacity: 0;
+}
+.neon-spill {
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+.neon-heading {
+  color: var(--color-grey-light);
+}
+.neon-heading-bar {
+  background: var(--color-crimson);
+}
+[data-neon="lit"] .neon-line {
+  animation: neon-ignite var(--flicker) linear var(--delay) both;
+}
+[data-neon="lit"] .neon-spill {
+  opacity: 1;
+  transition-delay: 1.1s;
+}
+[data-neon="lit"] .neon-heading {
+  animation: neon-heading-ignite 1.1s linear var(--delay) both;
+}
+[data-neon="lit"] .neon-heading-bar {
+  animation: neon-bar-ignite 1.1s linear var(--delay) both;
+}
+@keyframes neon-ignite {
+  0% {
+    opacity: 0;
+  }
+  6% {
+    opacity: 0.85;
+  }
+  9% {
+    opacity: 0;
+  }
+  17% {
+    opacity: 0.6;
+  }
+  19% {
+    opacity: 0.05;
+  }
+  30% {
+    opacity: 1;
+  }
+  33% {
+    opacity: 0.25;
+  }
+  42%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes neon-heading-ignite {
+  0%,
+  9%,
+  19% {
+    color: var(--color-grey-light);
+    text-shadow: none;
+  }
+  6%,
+  17%,
+  30%,
+  100% {
+    color: var(--neon-text);
+    text-shadow: var(--neon-text-glow);
+  }
+}
+@keyframes neon-bar-ignite {
+  0%,
+  9%,
+  19% {
+    background: var(--color-crimson);
+    box-shadow: none;
+  }
+  6%,
+  17%,
+  30%,
+  100% {
+    background: var(--neon-text);
+    box-shadow: var(--neon-bar-glow);
+  }
+}
+/* the contact row's links and social icons: grey, white with a crimson glow on hover */
+.neon-link,
+.neon-icon {
+  transition:
+    color 0.15s,
+    text-shadow 0.15s,
+    filter 0.15s;
+}
+.neon-link:is(:hover, :focus-visible) {
+  color: #fff;
+  text-shadow: var(--neon-hover-glow);
+}
+.neon-icon:is(:hover, :focus-visible) {
+  color: #fff;
+  filter: drop-shadow(
+      0 0 3px color-mix(in srgb, var(--neon-text) 90%, transparent)
+    )
+    drop-shadow(
+      0 0 8px color-mix(in srgb, var(--neon-text-halo) 60%, transparent)
+    );
+}
+/* motion turned off: lit from the start */
+@media (prefers-reduced-motion: reduce) {
+  .neon-line,
+  .neon-spill {
+    opacity: 1;
+  }
+  [data-neon] :is(.neon-line, .neon-heading, .neon-heading-bar) {
+    animation: none;
+  }
+  .neon-heading {
+    color: var(--neon-text);
+    text-shadow: var(--neon-text-glow);
+  }
+  .neon-heading-bar {
+    background: var(--neon-text);
+    box-shadow: var(--neon-bar-glow);
+  }
+}
