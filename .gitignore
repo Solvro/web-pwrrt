@@ -6,6 +6,10 @@ out/
 # Local media uploads (used when S3 is not configured)
 /media/
 
+# The car's 3D lines for the live hero drawing (mesh-car.tsx): local only, so the model can't be downloaded
+# from the site or the repo. The site shows a recording of it (public/hero).
+/public/mesh/
+
 # Next.js specific
 .next/cache
 

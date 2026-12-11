@@ -525,3 +525,36 @@ body,
     transition: color 200ms;
   }
 }
+
+/* The landing page's car (hero-car-video.tsx), where the live drawing stood (measured from mesh-car.tsx at
+   several screen sizes). --f: the frame's width; the car itself is 1/1.681 of it and its top is the frame's.
+   The drawing's camera fitted the car to the hero's shorter side and moved it differently below 900px. */
+.hero-car {
+  --f: min(112.1cqw, 110.78cqh);
+  width: var(--f);
+  left: calc(50cqw - 0.4762 * var(--f));
+  top: calc(68.8cqh + 3.8cqw - 0.2376 * var(--f));
+}
+@media (width >= 900px) {
+  .hero-car {
+    left: calc(50cqw - 0.4594 * var(--f));
+    top: calc(73.61cqh - 45.25px - 0.2376 * var(--f));
+  }
+}
+/* drawn in from the rear wing to the front, like the live drawing on load */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-car {
+    mask-image: linear-gradient(#000 40%, transparent 60%);
+    mask-size: 100% 250%;
+    mask-repeat: no-repeat;
+    animation: hero-car-draw 2.5s ease-out 0.3s both;
+  }
+}
+@keyframes hero-car-draw {
+  from {
+    mask-position: 0 100%;
+  }
+  to {
+    mask-position: 0 0;
+  }
+}
