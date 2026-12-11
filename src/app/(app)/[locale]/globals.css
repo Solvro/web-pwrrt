@@ -541,20 +541,3 @@ body,
     top: calc(73.61cqh - 45.25px - 0.2376 * var(--f));
   }
 }
-/* drawn in from the rear wing to the front, like the live drawing on load */
-@media (prefers-reduced-motion: no-preference) {
-  .hero-car {
-    mask-image: linear-gradient(#000 40%, transparent 60%);
-    mask-size: 100% 250%;
-    mask-repeat: no-repeat;
-    animation: hero-car-draw 2.5s ease-out 0.3s both;
-  }
-}
-@keyframes hero-car-draw {
-  from {
-    mask-position: 0 100%;
-  }
-  to {
-    mask-position: 0 0;
-  }
-}
