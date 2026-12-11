@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
+import { CookieSettingsButton } from "@/components/cookie-consent";
 import { PAGE_GUTTER } from "@/components/section-label";
 import { cn } from "@/lib/utils";
 
@@ -14,7 +15,15 @@ interface FooterSectionClientProps {
   mapLink: string;
   address: string;
   zipCode: string;
+  /** Whether the privacy policy has text: only then is it linked. */
+  privacyPolicy: boolean;
 }
+
+// Google Analytics is set up (and so asks for consent): the footer offers to change the answer
+const ANALYTICS = Boolean(process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID);
+
+const GOOGLE_LINK =
+  "decoration-crimson text-white/70 underline decoration-1 underline-offset-2 hover:text-white";
 
 /**
  * One footer column: a short crimson rule and the name in Monument Extended, then its links.
@@ -50,6 +59,7 @@ export function FooterSectionClient({
   mapLink,
   address,
   zipCode,
+  privacyPolicy,
 }: FooterSectionClientProps) {
   const t = useTranslations("footer");
 
@@ -111,12 +121,31 @@ export function FooterSectionClient({
         </div>
 
         <div className="flex flex-col gap-4 border-t border-[#3a2a2b] py-6 text-xs text-white/50 xl:flex-row xl:items-center xl:justify-between">
-          <div className="flex flex-col gap-1">
-            <p>
-              ©{new Date().getFullYear()} PWR RACING TEAM - All rights reserved.
-            </p>
-            <p>This site is protected by reCAPTCHA and the Google</p>
-          </div>
+          {/* required by Google, as the reCAPTCHA badge of the forms is hidden (globals.css) */}
+          <p className="max-w-md">
+            {t.rich("recaptcha", {
+              privacy: (chunks) => (
+                <a
+                  href="https://policies.google.com/privacy"
+                  target="_blank"
+                  rel="noreferrer"
+                  className={GOOGLE_LINK}
+                >
+                  {chunks}
+                </a>
+              ),
+              terms: (chunks) => (
+                <a
+                  href="https://policies.google.com/terms"
+                  target="_blank"
+                  rel="noreferrer"
+                  className={GOOGLE_LINK}
+                >
+                  {chunks}
+                </a>
+              ),
+            })}
+          </p>
           {/* site credit, in the section labels' style: crimson dash, Monument uppercase */}
           <p className="flex items-center gap-3 uppercase">
             <span aria-hidden="true" className="bg-crimson h-0.5 w-6" />
@@ -125,17 +154,20 @@ export function FooterSectionClient({
               (name) creative
             </span>
           </p>
-          <ul className="flex flex-wrap gap-x-5 gap-y-2">
-            <FooterLink href="/" className="text-white/50">
-              {t("privacyPolicy")}
-            </FooterLink>
-            <FooterLink href="/" className="text-white/50">
-              {t("cookiesPolicy")}
-            </FooterLink>
-            <FooterLink href="/" className="text-white/50">
-              {t("rodo")}
-            </FooterLink>
-          </ul>
+          {privacyPolicy || ANALYTICS ? (
+            <ul className="flex flex-wrap gap-x-5 gap-y-2">
+              {privacyPolicy ? (
+                <FooterLink href="/privacy" className="text-white/50">
+                  {t("privacyPolicy")}
+                </FooterLink>
+              ) : null}
+              {ANALYTICS ? (
+                <li>
+                  <CookieSettingsButton className="text-white/50" />
+                </li>
+              ) : null}
+            </ul>
+          ) : null}
         </div>
       </div>
     </footer>

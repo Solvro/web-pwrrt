@@ -1,5 +1,4 @@
 /* eslint-disable unicorn/prevent-abbreviations */
-import { GoogleAnalytics } from "@next/third-parties/google";
 import type { Metadata } from "next";
 import type { Locale } from "next-intl";
 import { NextIntlClientProvider } from "next-intl";
@@ -8,12 +7,14 @@ import { Open_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
 
 import { ClientProviders } from "@/components/client-providers";
+import { CookieConsent } from "@/components/cookie-consent";
 import { DraftSwitcher } from "@/components/draft/draft-switcher";
 import { SiteBackground } from "@/components/draft/site-background";
 import { Navbar } from "@/components/navbar";
 import { PageLoader } from "@/components/page-loader";
 import { FooterSection } from "@/components/section/FooterSection";
 import { getBannerData } from "@/functions/banner";
+import { getPrivacyPolicy } from "@/functions/privacy-policy";
 import { routing } from "@/i18n/routing";
 import { SITE_URL, pageMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
@@ -80,7 +81,10 @@ export default async function LocaleLayout({
   // eslint-disable-next-line @typescript-eslint/no-deprecated -- see src/i18n/request.ts
   setRequestLocale(locale as "pl" | "en");
 
-  const bannerItems = await getBannerData();
+  const [bannerItems, privacyPolicy] = await Promise.all([
+    getBannerData(),
+    getPrivacyPolicy(locale),
+  ]);
   const gaId = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID;
 
   return (
@@ -94,11 +98,17 @@ export default async function LocaleLayout({
             {children}
             <FooterSection />
             <ToasterProvider />
+            {/* Google Analytics only after the visitor agrees */}
+            {gaId ? (
+              <CookieConsent
+                gaId={gaId}
+                privacyPolicy={privacyPolicy !== null}
+              />
+            ) : null}
             {process.env.NODE_ENV === "development" ? <DraftSwitcher /> : null}
           </ClientProviders>
         </NextIntlClientProvider>
       </body>
-      {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
     </html>
   );
 }

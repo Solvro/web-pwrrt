@@ -32,6 +32,10 @@
         "title": "News",
         "description": "The latest news from PWR Racing Team."
       },
+      "privacy": {
+        "title": "Privacy policy",
+        "description": "What data the PWR Racing Team website collects, why, who it is shared with and what your rights are. Cookies and GDPR."
+      },
       "bolid": {
         "description": "{name} – a race car built by PWR Racing Team."
       }
@@ -114,10 +118,22 @@
     "becomePartner": "Become a Partner",
     "generalInfo": "General Information",
     "privacyPolicy": "Privacy Policy",
-    "cookiesPolicy": "Cookies Policy",
-    "rodo": "RODO",
+    "cookieSettings": "Cookie settings",
+    "recaptcha": "This site is protected by reCAPTCHA and the Google <privacy>Privacy Policy</privacy> and <terms>Terms of Service</terms> apply.",
     "recruitment": "Recruitment",
     "seasonDescription": "Each season, we create a new Formula Student racing car. We have twelve unique combustion engine models to our credit, each one easily outperforming the previous one. In 2022, the team's first ever electric car with autonomous driving systems was built – the RT12e. We are currently working on our seventeenth design, including the fifth of its kind – the RT16e."
+  },
+  "cookieConsent": {
+    "title": "Cookies",
+    "text": "With your consent we use Google Analytics to count visits and see which pages are read. Google stores cookies in your browser for this. Without consent the site works the same; you can change your choice in the footer, under “Cookie settings”.",
+    "policy": "Privacy policy",
+    "current": "Your current choice: {choice, select, granted {consent} other {no consent}}.",
+    "accept": "Accept",
+    "decline": "Decline"
+  },
+  "privacyPage": {
+    "title": "Privacy policy",
+    "updated": "Last updated: {date}"
   },
   "sidebar": {
     "media": "Media",
