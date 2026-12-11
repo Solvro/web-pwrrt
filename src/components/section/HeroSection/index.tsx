@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
+import { useSyncExternalStore } from "react";
 
 import { AccentLine } from "@/components/accent-line";
 import { CarPanel } from "@/components/draft/car-panel";
@@ -10,13 +11,27 @@ import type { HeroLayout } from "@/components/draft/draft-variant";
 import { useDraftVariant } from "@/components/draft/draft-variant";
 import { cn } from "@/lib/utils";
 
-// three.js and the 12 MB of lines – only in the browser, after the page
-const MeshCar = dynamic(
-  async () => import("./mesh-car").then((module) => module.MeshCar),
-  {
-    ssr: false,
-  },
-);
+import { HeroCarVideo } from "./hero-car-video";
+
+// The live drawing (three.js and 12 MB of lines): only on the local site, to tune and record the car. The
+// model is not in the repo (it would let anyone download the car), see public/mesh in .gitignore.
+const MeshCar =
+  process.env.NODE_ENV === "development"
+    ? dynamic(
+        async () => import("./mesh-car").then((module) => module.MeshCar),
+        { ssr: false },
+      )
+    : null;
+
+/** `?bolid=3d` on the local site: the live drawing instead of the recording. */
+const wantsLiveCar = () =>
+  new URLSearchParams(globalThis.location.search).get("bolid") === "3d";
+const onHistory = (callback: () => void) => {
+  globalThis.addEventListener("popstate", callback);
+  return () => {
+    globalThis.removeEventListener("popstate", callback);
+  };
+};
 
 const rise = {
   hidden: { y: 24, opacity: 0 },
@@ -53,12 +68,19 @@ const COPY_PLACEMENT: Record<HeroLayout, string> = {
 };
 
 /**
- * DRAFT of the new hero (December 2026): the car drawn as lines instead of the video, same copy as before.
- * Four arrangements to compare (the switcher in the bottom-left corner, only on the local site).
+ * DRAFT of the new hero (December 2026): the car drawn as lines, same copy as before. On the site it is a
+ * recording of the drawing (hero-car-video.tsx), made for the "srodek" layout. Four arrangements to compare
+ * (the switcher in the bottom-left corner, only on the local site; the other three show the live drawing).
  */
 export function HeroSection() {
   const t = useTranslations("heroSection");
   const { layout } = useDraftVariant();
+  const liveRequested = useSyncExternalStore(
+    onHistory,
+    wantsLiveCar,
+    () => false,
+  );
+  const live = liveRequested || layout !== "srodek";
 
   const subtitle = (
     <motion.div
@@ -118,7 +140,11 @@ export function HeroSection() {
   return (
     <>
       <section className="relative h-svh min-h-[640px]">
-        <MeshCar layout={layout} className="absolute inset-0" />
+        {MeshCar !== null && live ? (
+          <MeshCar layout={layout} className="absolute inset-0" />
+        ) : (
+          <HeroCarVideo className="absolute inset-0" />
+        )}
         <div
           className={cn(
             "pointer-events-none relative z-10 flex h-full flex-col px-6 pt-28 pb-10 md:px-10 xl:px-20",
@@ -145,7 +171,7 @@ export function HeroSection() {
         </div>
       </section>
       {below ? description : null}
-      {process.env.NODE_ENV === "development" ? (
+      {process.env.NODE_ENV === "development" && live ? (
         <CarPanel layout={layout} />
       ) : null}
     </>

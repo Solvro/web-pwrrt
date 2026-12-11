@@ -20,6 +20,7 @@ import {
  * Today the old RT15e with generated tyres; the new car comes later as a STEP export.
  * Camera, colour, brightness and motion: car-settings.ts (on the local site also the "Bolid" panel, live).
  */
+// not in the repo (see .gitignore): copied in by hand to tune or record the car on the local site
 const MODEL = "/mesh/rt15e";
 const GROUND = "#3a2a2b";
 const GROUPS = 64;

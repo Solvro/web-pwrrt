@@ -32,6 +32,10 @@
         "title": "Aktualności",
         "description": "Najnowsze wiadomości z życia PWR Racing Team."
       },
+      "privacy": {
+        "title": "Polityka prywatności",
+        "description": "Jakie dane zbiera strona PWR Racing Team, po co, komu je przekazuje i jakie masz prawa. Pliki cookies i RODO."
+      },
       "bolid": {
         "description": "Bolid {name} zespołu PWR Racing Team."
       }
@@ -114,10 +118,22 @@
     "becomePartner": "Zostań partnerem",
     "generalInfo": "Informacje Ogólne",
     "privacyPolicy": "Polityka prywatności",
-    "cookiesPolicy": "Pliki Cookies",
-    "rodo": "RODO",
+    "cookieSettings": "Ustawienia cookies",
+    "recaptcha": "Ta strona jest chroniona przez reCAPTCHA i obowiązują w niej <privacy>Polityka prywatności</privacy> oraz <terms>Warunki korzystania z usług</terms> Google.",
     "recruitment": "Rekrutacja",
     "seasonDescription": "W każdym sezonie tworzymy nowy bolid wyścigowy klasy Formula Student. Na swoim koncie mamy az dwanaście niepowtarzalnych modeli bolidów spalinowych, z czego każdy kolejny jest w stanie z łatwością pokonać poprzedni. W 2022 roku powstał pierwszy w historii Zespołu bolid elektryczny z systemami jazdy autonomicznej – RT12e. Obecnie pracujemy nad nasza siedemnastą konstrukcja, w tym piątą tego typu – RT16e"
+  },
+  "cookieConsent": {
+    "title": "Pliki cookies",
+    "text": "Za Twoją zgodą korzystamy z Google Analytics: liczymy odwiedziny i sprawdzamy, które podstrony są czytane. Google zapisuje do tego pliki cookies w Twojej przeglądarce. Bez zgody strona działa tak samo, a wybór zmienisz w stopce, w „Ustawieniach cookies”.",
+    "policy": "Polityka prywatności",
+    "current": "Twój obecny wybór: {choice, select, granted {zgoda} other {brak zgody}}.",
+    "accept": "Akceptuję",
+    "decline": "Odrzucam"
+  },
+  "privacyPage": {
+    "title": "Polityka prywatności",
+    "updated": "Ostatnia zmiana: {date}"
   },
   "sidebar": {
     "media": "Media",

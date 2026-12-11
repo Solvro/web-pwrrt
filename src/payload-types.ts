@@ -105,6 +105,7 @@ export interface Config {
     'team-stats': TeamStat;
     'main-page': MainPage;
     departments: Department;
+    'privacy-policy': PrivacyPolicy;
   };
   globalsSelect: {
     banner: BannerSelect<false> | BannerSelect<true>;
@@ -114,6 +115,7 @@ export interface Config {
     'team-stats': TeamStatsSelect<false> | TeamStatsSelect<true>;
     'main-page': MainPageSelect<false> | MainPageSelect<true>;
     departments: DepartmentsSelect<false> | DepartmentsSelect<true>;
+    'privacy-policy': PrivacyPolicySelect<false> | PrivacyPolicySelect<true>;
   };
   locale: 'en' | 'pl';
   widgets: {
@@ -832,6 +834,35 @@ export interface Department {
   createdAt?: string | null;
 }
 /**
+ * Treść strony /privacy: jedna polityka prywatności, razem z plikami cookies i RODO. Dopóki jest pusta, strony nie ma, a w stopce i w okienku o cookies nie ma do niej linku. Wersję angielską wpisz po przełączeniu języka (bez niej angielska strona pokazuje polską).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "privacy-policy".
+ */
+export interface PrivacyPolicy {
+  id: string;
+  /**
+   * Co powinno się w niej znaleźć: kto jest administratorem danych i jak się z nim skontaktować; jakie dane zbiera strona i po co (formularze kontaktu i partnerski, statystyki Google Analytics, ochrona formularzy Google reCAPTCHA, imiona, zdjęcia i kontakty członków zespołu na stronie) i na jakiej podstawie; komu dane są przekazywane (Google, hosting); jak długo są przechowywane; prawa osób, których dane dotyczą (dostęp, sprostowanie, usunięcie, sprzeciw, skarga do Prezesa UODO); jakie pliki cookies zapisuje strona i jak zmienić zgodę („Ustawienia cookies” w stopce).
+   */
+  content?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "banner_select".
  */
@@ -926,6 +957,16 @@ export interface DepartmentsSelect<T extends boolean = true> {
         image?: T;
         id?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "privacy-policy_select".
+ */
+export interface PrivacyPolicySelect<T extends boolean = true> {
+  content?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

@@ -149,12 +149,15 @@ async function BolidPage(props: { params: Promise<Iparams> }) {
                 ) : null}
 
                 {isDraft ? null : (
+                  // Resized by Next.js to the width it is shown at: the uploads are large (RT16e's is a 10.7 MB
+                  // PNG, about 66 KB once resized). It is the first thing seen, so it is loaded first.
                   <Image
                     src={getUrlFromMedia(bolid.image)}
                     alt={bolid.name}
                     width={1000}
                     height={1000}
-                    unoptimized
+                    sizes="(min-width: 1280px) 800px, (min-width: 1024px) 600px, 100vw"
+                    preload
                     className="absolute h-auto max-lg:relative lg:top-70 lg:left-40 lg:w-150 xl:top-60 xl:left-40 xl:w-200"
                   />
                 )}

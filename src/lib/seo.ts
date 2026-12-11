@@ -82,7 +82,8 @@ type StaticPage =
   | "partnersJoin"
   | "joinus"
   | "contact"
-  | "news";
+  | "news"
+  | "privacy";
 
 /**
  * `generateMetadata` for a page with a fixed title and description
