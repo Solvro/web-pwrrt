@@ -177,12 +177,12 @@
   "divisions": {
     "mechanical": {
       "name": "Pion Mechaniczny",
-      "description": "Projektuje, wytwarza i testuje mechaniczne układy bolidu – zawieszenie z układem kierowniczym, napęd, hamulce, chłodzenie, monocoque i aerodynamikę – oraz analizuje dynamikę pojazdu.",
+      "description": "Projektuje, wytwarza i testuje mechaniczne układy bolidu – zawieszenie z układem kierowniczym, napęd, hamulce, monocoque i aerodynamikę – analizuje dynamikę pojazdu oraz zbiera i analizuje dane z testów.",
       "forYou": "Dla Ciebie, jeśli lubisz CAD, obliczenia i pracę w warsztacie."
     },
     "electrical": {
       "name": "Pion Elektryczny",
-      "description": "Projektuje i buduje baterię wysokiego napięcia, wiązkę elektryczną i elektronikę bolidu, zbiera i analizuje dane z testów oraz rozwija system jazdy autonomicznej.",
+      "description": "Projektuje i buduje baterię wysokiego napięcia, wiązkę elektryczną i elektronikę bolidu, rozwija układ napędowy z jego chłodzeniem oraz system jazdy autonomicznej.",
       "forYou": "Dla Ciebie, jeśli interesuje Cię elektronika, wysokie napięcie albo programowanie."
     },
     "operations": {

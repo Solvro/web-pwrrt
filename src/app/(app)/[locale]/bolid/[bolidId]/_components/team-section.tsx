@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import type { ProcessedTeamMember } from "@/actions/team";
 import { Container } from "@/components/container";
 import {
+  FIRST_SEASON_WITH_DIVISIONS,
   TEAM_GROUPS,
   normalizeDepartment,
   placeDepartment,
@@ -92,6 +93,7 @@ function organizeMembersByGroup(
   roleHistory: Record<string, RoleHistoryItem[]>;
 } {
   const groups = new Map<string, Group>();
+  const divisions = parseBolidName(bolidName) >= FIRST_SEASON_WITH_DIVISIONS;
   const roleHistory: Record<string, RoleHistoryItem[]> = {};
 
   for (const member of members) {
@@ -117,7 +119,7 @@ function organizeMembersByGroup(
 
     for (const currentRole of currentRoles) {
       const department = currentRole.department.trim() || "uncategorized";
-      const placement = placeDepartment(department);
+      const placement = placeDepartment(department, { divisions });
       const groupKey =
         placement.group ?? `other:${normalizeDepartment(department)}`;
 
@@ -126,7 +128,7 @@ function organizeMembersByGroup(
         group = {
           key: groupKey,
           group: placement.group,
-          label: department,
+          label: placement.label ?? department,
           subgroups: new Map(),
         };
         groups.set(groupKey, group);
@@ -178,10 +180,10 @@ function organizeMembersByGroup(
   return { groups, roleHistory };
 }
 
-// Known groups in TEAM_GROUPS order, then departments we could not place, A–Z.
+// Known groups in TEAM_GROUPS order; other departments (all of them before RT17e) A–Z before the drivers.
 function groupSortValue(group: Group): number {
   return group.group === null
-    ? TEAM_GROUPS.length
+    ? TEAM_GROUPS.indexOf("drivers") - 0.5
     : TEAM_GROUPS.indexOf(group.group);
 }
 

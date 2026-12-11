@@ -13,7 +13,11 @@ export interface Division {
   subprojects: readonly { key: SubprojectKey; name: string }[];
 }
 
-/** Team structure: 3 divisions (piony) with 16 subprojects. Names stay in English in every locale. */
+/**
+ * Team structure since RT17e: 3 divisions (piony) with 16 subprojects, as the team assigns them
+ * (Powertrain and Cooling in Electrical, Data Acquisition & Testing in Mechanical).
+ * Names stay in English in every locale.
+ */
 export const DIVISIONS: readonly Division[] = [
   {
     key: "mechanical",
@@ -21,11 +25,10 @@ export const DIVISIONS: readonly Division[] = [
     subprojects: [
       { key: "suspensionSteering", name: "Suspension & Steering" },
       { key: "drivetrainBrakes", name: "Drivetrain & Brakes" },
-      { key: "powertrain", name: "Powertrain" },
-      { key: "cooling", name: "Cooling" },
       { key: "aerodynamics", name: "Aerodynamics" },
       { key: "chassis", name: "Chassis" },
       { key: "vehicleDynamics", name: "Vehicle Dynamics" },
+      { key: "dataAcquisitionTesting", name: "Data Acquisition & Testing" },
     ],
   },
   {
@@ -35,8 +38,9 @@ export const DIVISIONS: readonly Division[] = [
       { key: "battery", name: "Battery" },
       { key: "wiringHarness", name: "Wiring Harness" },
       { key: "autonomy", name: "Autonomy" },
-      { key: "dataAcquisitionTesting", name: "Data Acquisition & Testing" },
       { key: "electronics", name: "Electronics" },
+      { key: "powertrain", name: "Powertrain" },
+      { key: "cooling", name: "Cooling" },
     ],
   },
   {
