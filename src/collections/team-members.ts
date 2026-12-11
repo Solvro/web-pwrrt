@@ -187,3 +187,49 @@ export async function backfillTeamMemberFullNames(payload: Payload) {
     );
   }
 }
+
+/** Misspellings in role names, fixed on start: [wrong, right], matched with this exact letter case. */
+const ROLE_TYPOS: [string, string][] = [
+  ["Autonomus", "Autonomous"],
+  ["autonomus", "autonomous"],
+  ["AUTONOMUS", "AUTONOMOUS"],
+];
+
+/**
+ * Corrects the misspellings above in every role name (e.g. "Autonomus Steering Design Engineer"),
+ * written straight to the database like the full names above. Idempotent: once fixed, nothing matches.
+ */
+export async function fixTeamMemberRoleTypos(payload: Payload) {
+  const database = payload.db as unknown as MongooseAdapter;
+  const fixedRole = ROLE_TYPOS.reduce<unknown>(
+    (input, [find, replacement]) => ({
+      $replaceAll: { input, find, replacement },
+    }),
+    "$$entry.role",
+  );
+  const result = await database.collections.teamMembers.collection.updateMany(
+    {
+      "roles.role": {
+        $regex: ROLE_TYPOS.map(([find]) => find).join("|"),
+      },
+    },
+    [
+      {
+        $set: {
+          roles: {
+            $map: {
+              input: "$roles",
+              as: "entry",
+              in: { $mergeObjects: ["$$entry", { role: fixedRole }] },
+            },
+          },
+        },
+      },
+    ],
+  );
+  if (result.modifiedCount > 0) {
+    payload.logger.info(
+      `Team members: fixed misspelled roles of ${String(result.modifiedCount)} people`,
+    );
+  }
+}

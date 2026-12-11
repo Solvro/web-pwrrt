@@ -51,7 +51,7 @@
     "title": "Zespół",
     "subtitle": "Kilka słów o nas",
     "description1": "Młodzi, ambitni, zaangażowani i odważni – tak najlepiej można opisać studentów Politechniki Wrocławskiej, a zwłaszcza Członków PWR Racing Team. Nasza organizacja funkcjonuje w oparciu o strukturę podobną do tej, którą spotyka się w dużych przedsiębiorstwach. Na jej czele stoi trzyosobowy Zarząd.",
-    "description2": "Lider Zespołu ponosi największą odpowiedzialność za jego działalność i rozwój. Współpracują z nim Dyrektor Finansowy oraz Lider Techniczny. Zespół dzieli się na trzy piony – Mechaniczny, Elektryczny i Operacyjny – w których działa 16 podprojektów. Każdy podprojekt ma swojego Lidera, do którego raportują jego Członkowie.",
+    "description2": "Zarząd tworzą Lider Zespołu, który ponosi największą odpowiedzialność za jego działalność i rozwój, oraz dwóch Liderów Technicznych – Pionu Mechanicznego i Pionu Elektrycznego. Zespół dzieli się na trzy piony – Mechaniczny, Elektryczny i Operacyjny – w których działa 16 podprojektów. Każdy podprojekt ma swojego Menadżera, do którego raportują jego Członkowie.",
     "buttonLabel": "Poznaj nasz zespół",
     "members": "członków"
   },
@@ -66,7 +66,7 @@
     "achievementsDescription": "W międzynarodowych zawodach",
     "formmulaStudentPlace": "MIEJSCE",
     "formmulaStudentPlaceDescription": "W Formula Student na świecie",
-    "description": "PWR Racing Team jest najstarszym oraz najbardziej utytułowanym Zespołem Formula Student w Polsce. Od momentu powstania w 2009 roku zaprojektowaliśmy i skonstruowaliśmy łącznie 16 pojazdów, w tym 12 bolidów spalinowych oraz cztery bolidy elektryczne wyposażone w systemy jazdy autonomicznej. Obecnie pracujemy nad piątą konstrukcją tego typu. Z sezonu na sezon konsekwentnie udoskonalamy nasze projekty, wdrażając coraz bardziej innowacyjne rozwiązania inżynierskie. Na przestrzeni 16 lat działalności trzykrotnie zajęliśmy 1. miejsce w klasyfikacji generalnej zawodów Formuły Student, tym samym zwyciężając całe edycje. Po raz pierwszy miało to miejsce w 2017 roku podczas zawodów Formula SAE Italy, następnie w sezonie 2022/2023 podczas pierwszej polskiej odsłony rywalizacji. Ostatnie zwycięstwo odnieśliśmy w 2025 roku podczas zawodów Formula Student Easter, gdzie oprócz triumfu w klasyfikacji generalnej wygraliśmy również cztere konkurencji - 2 dynamiczne oraz 2 statyczne. Obecnie utrzymujemy tytuł najlepszego polskiego Zespołu Formula Student.",
+    "description": "PWR Racing Team jest najstarszym oraz najbardziej utytułowanym Zespołem Formula Student w Polsce. Od momentu powstania w 2009 roku zaprojektowaliśmy i skonstruowaliśmy łącznie 17 pojazdów, w tym 12 bolidów spalinowych oraz pięć bolidów elektrycznych wyposażone w systemy jazdy autonomicznej. Obecnie pracujemy nad szóstą konstrukcją tego typu. Z sezonu na sezon konsekwentnie udoskonalamy nasze projekty, wdrażając coraz bardziej innowacyjne rozwiązania inżynierskie. Na przestrzeni 16 lat działalności trzykrotnie zajęliśmy 1. miejsce w klasyfikacji generalnej zawodów Formuły Student, tym samym zwyciężając całe edycje. Po raz pierwszy miało to miejsce w 2017 roku podczas zawodów Formula SAE Italy, następnie w sezonie 2022/2023 podczas pierwszej polskiej odsłony rywalizacji. Ostatnie zwycięstwo odnieśliśmy w 2026 roku podczas zawodów Formula Student Easter, gdzie oprócz triumfu w klasyfikacji generalnej wygraliśmy również cztery konkurencje - 2 dynamiczne oraz 2 statyczne. Obecnie utrzymujemy tytuł najlepszego polskiego Zespołu Formula Student.",
     "buttonText": "Dowiedz się więcej"
   },
   "joinusSection": {
@@ -76,7 +76,7 @@
     },
     "partners": {
       "title": "Zostań partnerem",
-      "text": "Wpółpracuj z nami i twórz wartościowe projekty, które robią różnicę!"
+      "text": "Współpracuj z nami i twórz wartościowe projekty, które robią różnicę!"
     },
     "buttonText": "Dowiedz się więcej"
   },
@@ -160,8 +160,8 @@
     "teamHistory": "Historia Zespołu",
     "departments": "Piony i podprojekty",
     "formulaStudent": "Formula Student",
-    "paragraph1": "PWR Racing Team to Strategiczne Koło Naukowe Politechniki Wrocławskiej oraz najstarszy i najbardziej utytułowany Zespół wyścigowy Formula Student w Polsce. Od 2009 roku grupa około 90 studentów i studentek wrocławskich uczelni każdego roku projektuje i konstruuje bolidy wyścigowe, z którymi rywalizuje w prestiżowych, międzynarodowych zawodach inżynierskich na całym świecie. Największym sukcesem PWR Racing Teamu jest zwycięstwo w zawodach Formula Student Easter w 2025 roku, obejmujące 1. miejsce w klasyfikacji generalnej oraz wygrane w czterech konkurencjach - Endurance, Efficiency, Cost and Manufacturing oraz Business Plan Presentation. Istotnym kamieniem milowym w historii Zespołu było również wygranie całej edycji zawodów Formula SAE Italy w 2017 roku. Byo to pierwsze zwycięstwo polskiego Zespołu Formula Student w historii.",
-    "paragraph2": "Na przestrzeni lat działalności Zespół skonstruował 12 bolidów spalinowych, które wielokrotnie zajmowały czołowe miejsca w zawodach Formula Student w Europie i na całym świecie. Odpowiadając na dynamiczne zmiany w branży motoryzacyjnej, PWR Racing Team podjął nowe wyzwanie i w ciągu zaledwie jednego roku dokonał przejścia na napęd elektryczny. Równolegle opracowano zestaw innowacyjnych rozwiązań umożliwiających jazdę autonomiczną. W efekcie w 2022 roku powstał pierwszy bolid elektryczny z systemami jazdy autonomicznej – RT12e. Obecnie trwają prace nad piątą konstrukcją tego typu – RT16e.",
+    "paragraph1": "PWR Racing Team to Strategiczne Koło Naukowe Politechniki Wrocławskiej oraz najstarszy i najbardziej utytułowany Zespół wyścigowy Formula Student w Polsce. Od 2009 roku grupa około 90 studentów i studentek wrocławskich uczelni każdego roku projektuje i konstruuje bolidy wyścigowe, z którymi rywalizuje w prestiżowych, międzynarodowych zawodach inżynierskich na całym świecie. Największym sukcesem PWR Racing Teamu jest zwycięstwo w zawodach Formula Student Easter w 2026 roku, obejmujące 1. miejsce w klasyfikacji generalnej oraz wygrane w czterech konkurencjach - Endurance, Efficiency, Cost and Manufacturing oraz Business Plan Presentation. Istotnym kamieniem milowym w historii Zespołu było również wygranie całej edycji zawodów Formula SAE Italy w 2017 roku. Było to pierwsze zwycięstwo polskiego Zespołu Formula Student w historii.",
+    "paragraph2": "Na przestrzeni lat działalności Zespół skonstruował 12 bolidów spalinowych, które wielokrotnie zajmowały czołowe miejsca w zawodach Formula Student w Europie i na całym świecie. Odpowiadając na dynamiczne zmiany w branży motoryzacyjnej, PWR Racing Team podjął nowe wyzwanie i w ciągu zaledwie jednego roku dokonał przejścia na napęd elektryczny. Równolegle opracowano zestaw innowacyjnych rozwiązań umożliwiających jazdę autonomiczną. W efekcie w 2022 roku powstał pierwszy bolid elektryczny z systemami jazdy autonomicznej – RT12e. Obecnie trwają prace nad szóstą konstrukcją tego typu – RT17e.",
     "paragraph3": "Projektowanie i budowa bolidu klasy Formula Student to zaawansowany, interdyscyplinarny projekt inżynierski, który umożliwia rozwój młodym inżynierom oraz przyszłym menedżerom. Wymaga on ogromnego zaangażowania Zespołu, przekładającego się na tysiące godzin, które Członkowie spędzają w warsztacie oraz przy pracach projektowych i wykonawczych. Realizacja projektu jest możliwa dzięki wsparciu Politechniki Wrocławskiej, Miasta Wrocław, Fundacji Manus oraz około 150 partnerów – firm i instytucji z całej Europy."
   },
   "garage": {
@@ -282,7 +282,7 @@
     "recruitmentOpen": "Rekrutacja otwarta! Dołącz do nas i twórz z nami coś wyjątkowego. 🚀",
     "recruitmentOpenEndIn": "REKRUTACJA TRWA JESZCZE PRZEZ:",
     "career": "KARIERA",
-    "careerDescription1": "W naszym zespole każdy znajdzie przestrzeń do rozwoju – niezależnie od kierunku studiów czy doświadczenia. Zespół dzieli się na trzy piony – Mechaniczny, Elektryczny i Operacyjny – w których działa 16 podprojektów. Każdy podprojekt ma swojego Lidera, do którego raportują jego Członkowie.",
+    "careerDescription1": "W naszym zespole każdy znajdzie przestrzeń do rozwoju – niezależnie od kierunku studiów czy doświadczenia. Zespół dzieli się na trzy piony – Mechaniczny, Elektryczny i Operacyjny – w których działa 16 podprojektów. Każdy podprojekt ma swojego Menadżera, do którego raportują jego Członkowie.",
     "careerDescription2": "Niezależnie od tego, czy interesuje Cię mechanika, elektronika, programowanie, media społecznościowe, współpraca z partnerami czy biznes – PWR Racing Team to miejsce, gdzie Twoje umiejętności się liczą. Poniżej opisujemy, czym zajmuje się każdy pion i podprojekt.",
     "whereToJoin": "GDZIE MOŻESZ DOŁĄCZYĆ",
     "days": "DNI",
@@ -361,7 +361,7 @@
     "internationalsTracksDescription2": "Dzięki ciężkiej pracy, innowacyjnym rozwiązaniom oraz doskonałej współpracy zespołowej osiągnęliśmy wysokie lokaty w klasyfikacjach generalnych. Największym osiągnięciem sezonu było zwycięstwo w zawodach Formula Student Easter, gdzie zajęliśmy 1. miejsce w klasyfikacji generalnej oraz wygraliśmy 4 z poszczególnych konkurencji.",
     "slide1Text": "Nasz bolid RT11B dwa lata temu zadebiutował na torze w Michigan",
     "slide2Text": "RT14e zawody we Włoszech",
-    "slide3Text": "RT12e zawody we Czechach",
+    "slide3Text": "RT11 zawody w Czechach",
     "slide4Text": "RT14e podczas testów na torze Krzywa",
     "joinUsLabel": "DOŁĄCZ DO PWR RACING TEAM",
     "quote1": "PWR Racing Team oficjalnie potwierdza swoją pozycję wśród najlepszych zespołów na świecie, awansując o 95 pozycji na 33. lokatę w światowym rankingu Formula Student! Ponadto, Zespół z Politechniki Wrocławskiej klasyfikuje się na 1. miejscu w Polsce! Otrzymał on miano najlepszego, a zarazem najbardziej utytułowanego Zespołu Formula Student w kraju. Jest to historyczny wynik i dowód na to, że technologiczne ambicje i ciężka praca Członków przynoszą zauważalne efekty na arenie regionalnej, jak i międzynarodowej.",

@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
@@ -8,6 +8,7 @@ import { FiMinus, FiPlus, FiX } from "react-icons/fi";
 
 import { AccentLine } from "@/components/accent-line";
 import type { GlobeCluster, GlobePlace } from "@/lib/partner-globe";
+import { countryForLocale, splitPlace, townForLocale } from "@/lib/place-names";
 import { cn } from "@/lib/utils";
 
 import type { GlobeZoom } from "./globe-canvas";
@@ -86,6 +87,7 @@ export function PartnersHero({
   placeCount,
 }: PartnersHeroProps) {
   const t = useTranslations("partnersPage");
+  const locale = useLocale();
   const reducedMotion = usePrefersReducedMotion();
 
   const [hoverId, setHoverId] = useState<string | null>(null);
@@ -132,15 +134,16 @@ export function PartnersHero({
     };
   }, []);
 
-  // A foreign town keeps its country last: "Monachium i okolice (Niemcy)".
+  // A foreign town keeps its country last: "Monachium i okolice (Niemcy)"; on /en in English.
   const placeLabel = (place: GlobePlace) => {
-    if (!place.withSurroundings) {
-      return place.city;
-    }
-    const foreign = /^(.*) \((.+)\)$/.exec(place.city);
-    return foreign === null
-      ? t("globe.surroundings", { city: place.city })
-      : `${t("globe.surroundings", { city: foreign[1] })} (${foreign[2]})`;
+    const [town, country] = splitPlace(place.city);
+    const name = townForLocale(town, locale);
+    const label = place.withSurroundings
+      ? t("globe.surroundings", { city: name })
+      : name;
+    return country === null
+      ? label
+      : `${label} (${countryForLocale(country, locale)})`;
   };
 
   return (

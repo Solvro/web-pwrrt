@@ -1,7 +1,8 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 
 import type { ProcessedTeamMember } from "@/actions/team";
 import { Container } from "@/components/container";
+import { roleForLocale } from "@/lib/role-names";
 import {
   FIRST_SEASON_WITH_DIVISIONS,
   TEAM_GROUPS,
@@ -88,6 +89,7 @@ interface Group {
 function organizeMembersByGroup(
   members: ProcessedTeamMember[],
   bolidName: string,
+  locale: string,
 ): {
   groups: Map<string, Group>;
   roleHistory: Record<string, RoleHistoryItem[]>;
@@ -106,7 +108,7 @@ function organizeMembersByGroup(
 
     for (const role of roles) {
       roleHistory[memberFullName].push({
-        role: role.role || "N/A",
+        role: roleForLocale(role.role || "N/A", locale),
         bolidName: role.bolidName || "N/A",
         department: role.department || "N/A",
       });
@@ -148,7 +150,7 @@ function organizeMembersByGroup(
         group.subgroups.set(subgroupKey, subgroup);
       }
 
-      const roleName = currentRole.role.trim() || "N/A";
+      const roleName = roleForLocale(currentRole.role.trim() || "N/A", locale);
       const existing = subgroup.members.find(
         (m) => m.name === memberName && m.surname === memberSurname,
       );
@@ -220,6 +222,7 @@ export async function TeamSection({
   const { groups, roleHistory } = organizeMembersByGroup(
     teamMembers,
     bolidName,
+    await getLocale(),
   );
 
   if (groups.size === 0) {
