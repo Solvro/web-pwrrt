@@ -16,8 +16,10 @@ export const TEAM_GROUPS = [
 export type TeamGroupKey = (typeof TEAM_GROUPS)[number];
 
 export interface DepartmentPlacement {
-  /** Known group, or null for a department we cannot place (shown on its own at the end). */
+  /** Known group, or null for a department shown as its own group (before the drivers). */
   group: TeamGroupKey | null;
+  /** Heading of a group that is not a known one; defaults to the department as typed. */
+  label?: string;
   /** Heading inside a division: the subproject name, or null for the division leads. */
   subgroup: string | null;
   /** Sort order of the subgroup inside its group. */
@@ -60,14 +62,23 @@ const COACH_ALIASES = new Set([
   "coaches",
 ]);
 
-// Departments from older seasons, shown under their own name in the closest division.
-const LEGACY_DEPARTMENTS: Record<string, DivisionKey> = {
-  software: "electrical",
-  composites: "mechanical",
-  "vehicle performance": "mechanical",
-  workshop: "mechanical",
-  business: "operations",
-};
+/** First season with divisions (piony); earlier seasons only had departments (działy). */
+export const FIRST_SEASON_WITH_DIVISIONS = 17;
+
+// Groups that are not divisions, so older seasons keep them too.
+const NON_DIVISION_GROUPS = new Set<TeamGroupKey>([
+  "management",
+  "supervisors",
+  "drivers",
+]);
+
+// "vehicle performance" → "Vehicle Performance"
+const departmentTitle = (department: string): string =>
+  department
+    .trim()
+    .split(/\s+/)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
 
 // "Suspension & Steering" also matches "suspension"; "BPP – Business Plan Presentation"
 // also matches "bpp" and "business plan presentation".
@@ -97,27 +108,16 @@ for (const division of DIVISIONS) {
   }
 }
 
-/** Where a member with this department goes on the Team page. */
-export function placeDepartment(department: string): DepartmentPlacement {
+/**
+ * Where a member with this department goes on the Team page. Seasons before RT17e had no
+ * divisions, so there every department is its own group, under its own name.
+ */
+export function placeDepartment(
+  department: string,
+  { divisions }: { divisions: boolean },
+): DepartmentPlacement {
   const key = normalizeDepartment(department);
 
-  const subproject = SUBPROJECTS.get(key);
-  if (subproject !== undefined) {
-    return {
-      group: subproject.division,
-      subgroup: subproject.name,
-      subgroupOrder: subproject.order,
-      memberRank: 0,
-    };
-  }
-  if (key in GROUP_ALIASES) {
-    return {
-      group: GROUP_ALIASES[key],
-      subgroup: null,
-      subgroupOrder: 0,
-      memberRank: 0,
-    };
-  }
   if (COACH_ALIASES.has(key)) {
     return {
       group: "drivers",
@@ -126,11 +126,33 @@ export function placeDepartment(department: string): DepartmentPlacement {
       memberRank: 1,
     };
   }
-  if (key in LEGACY_DEPARTMENTS) {
+  if (
+    key in GROUP_ALIASES &&
+    (divisions || NON_DIVISION_GROUPS.has(GROUP_ALIASES[key]))
+  ) {
     return {
-      group: LEGACY_DEPARTMENTS[key],
-      subgroup: department.trim(),
-      subgroupOrder: 100,
+      group: GROUP_ALIASES[key],
+      subgroup: null,
+      subgroupOrder: 0,
+      memberRank: 0,
+    };
+  }
+  if (!divisions) {
+    return {
+      group: null,
+      label: departmentTitle(department),
+      subgroup: null,
+      subgroupOrder: 0,
+      memberRank: 0,
+    };
+  }
+
+  const subproject = SUBPROJECTS.get(key);
+  if (subproject !== undefined) {
+    return {
+      group: subproject.division,
+      subgroup: subproject.name,
+      subgroupOrder: subproject.order,
       memberRank: 0,
     };
   }
