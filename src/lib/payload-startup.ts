@@ -1,9 +1,15 @@
 import type { MongooseAdapter } from "@payloadcms/db-mongodb";
 import type { CollectionSlug, Payload } from "payload";
 
-import { backfillTeamMemberFullNames } from "@/collections/team-members";
+import {
+  backfillTeamMemberFullNames,
+  fixTeamMemberRoleTypos,
+} from "@/collections/team-members";
 
-import { PARTNER_LOCATIONS } from "./partner-locations";
+import {
+  PARTNER_LOCATIONS,
+  PARTNER_LOCATION_CORRECTIONS,
+} from "./partner-locations";
 
 /**
  * Collections whose database indexes changed in the config (e.g. a field became
@@ -70,6 +76,23 @@ async function backfillPartnerLocations(payload: Payload) {
         `Globe locations added to ${String(filled)} partners`,
       );
     }
+
+    // Wrong automatic locations, replaced only while they are unchanged.
+    for (const [name, { from }] of Object.entries(
+      PARTNER_LOCATION_CORRECTIONS,
+    )) {
+      const result = await partners.updateMany(
+        {
+          name,
+          "location.city": from.city,
+          "location.coordinates": from.coordinates,
+        },
+        { $set: { location: PARTNER_LOCATIONS[name] } },
+      );
+      if (result.modifiedCount > 0) {
+        payload.logger.info(`Globe location of "${name}" corrected`);
+      }
+    }
   } catch (error) {
     // The site works without globe points, so a failure here must not stop the start.
     payload.logger.warn(
@@ -82,6 +105,7 @@ async function backfillPartnerLocations(payload: Payload) {
 /** Small, safe data fixes run every time the app starts (each one is idempotent). */
 export async function onPayloadInit(payload: Payload) {
   await backfillTeamMemberFullNames(payload);
+  await fixTeamMemberRoleTypos(payload);
   await syncIndexes(payload);
   await backfillPartnerLocations(payload);
 }

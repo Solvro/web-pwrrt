@@ -2,7 +2,8 @@
  * Globe points for partners on /partners: partner name (as in the admin panel) → town and "lat, lng".
  * Production had no locations when the globe was added, so `backfillPartnerLocations` fills them in on
  * start – only for partners whose location is still empty, so edits made in the panel are kept.
- * Foreign brands point to the brand's headquarters, not the Polish branch or distributor.
+ * Foreign brands point to the brand's headquarters, not the Polish branch or distributor – except where
+ * the team works with the Polish branch itself (3M Poland).
  */
 export const PARTNER_LOCATIONS: Record<
   string,
@@ -24,7 +25,8 @@ export const PARTNER_LOCATIONS: Record<
     coordinates: "48.13510, 11.58200",
   },
   "3Design Lab": { city: "Wrocław", coordinates: "51.10790, 17.03850" },
-  "3M Poland": { city: "Saint Paul (USA)", coordinates: "44.95370, -93.09000" },
+  // the Polish branch the team works with is in Wrocław (team testers, 5.12.2026)
+  "3M Poland": { city: "Wrocław", coordinates: "51.10790, 17.03850" },
   Aboutenergy: {
     city: "Londyn (Wielka Brytania)",
     coordinates: "51.50740, -0.12780",
@@ -184,4 +186,17 @@ export const PARTNER_LOCATIONS: Record<
   XSENS: { city: "Enschede (Holandia)", coordinates: "52.22150, 6.89370" },
   z_Ministerstwo: { city: "Warszawa", coordinates: "52.22970, 21.01220" },
   "ZKZ Gears": { city: "Oleśnica", coordinates: "51.20940, 17.38000" },
+};
+
+/**
+ * Automatic locations that turned out wrong. On start, a partner whose location is still exactly `from`
+ * (so nobody changed it in the panel) gets the one from `PARTNER_LOCATIONS`.
+ */
+export const PARTNER_LOCATION_CORRECTIONS: Record<
+  string,
+  { from: { city: string; coordinates: string } }
+> = {
+  "3M Poland": {
+    from: { city: "Saint Paul (USA)", coordinates: "44.95370, -93.09000" },
+  },
 };
