@@ -538,6 +538,17 @@ body,
   left: calc(50cqw - 0.4762 * var(--f));
   top: calc(68.8cqh + 3.8cqw - 0.2376 * var(--f));
 }
+/* Phones held upright: the formulas put the car in the lower half, far from the copy, which ends about
+   244px down (it starts 112px down and doesn't grow with the screen). There the car sits below it, larger,
+   and the copy below the hero stays out of the first screen. The gap grows with the screen's height: 48px
+   on the shortest hero (640px), 118px on an iPhone 16 (393×852). */
+@media (width < 768px) and (orientation: portrait) {
+  .hero-car {
+    --f: 145cqw;
+    left: calc(50cqw - 0.4762 * var(--f));
+    top: calc(80.7px + 33cqh);
+  }
+}
 @media (width >= 900px) {
   .hero-car {
     left: calc(50cqw - 0.4594 * var(--f));
