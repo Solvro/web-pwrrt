@@ -525,3 +525,22 @@ body,
     transition: color 200ms;
   }
 }
+
+/* The landing page's car (hero-car-video.tsx), where the live drawing stood (measured from mesh-car.tsx at
+   several screen sizes). --f: the frame's width; the car itself is 1/1.681 of it and its top is the frame's.
+   The drawing's camera fitted the car to the hero's shorter side and moved it differently below 900px. */
+.hero-car {
+  --f: min(112.1cqw, 110.78cqh);
+  width: var(--f);
+  /* at fractional pixels the layers' edge pixels are only partly covered and their tints show as a thin line
+     around the frame; the recording is black there anyway */
+  clip-path: inset(1px);
+  left: calc(50cqw - 0.4762 * var(--f));
+  top: calc(68.8cqh + 3.8cqw - 0.2376 * var(--f));
+}
+@media (width >= 900px) {
+  .hero-car {
+    left: calc(50cqw - 0.4594 * var(--f));
+    top: calc(73.61cqh - 45.25px - 0.2376 * var(--f));
+  }
+}
