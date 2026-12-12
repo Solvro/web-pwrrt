@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useState } from "react";
 
-import { getUrlFromMedia } from "@/lib/utils";
+import { partnerLogoUrl } from "@/lib/partner-logo";
 import type { Media } from "@/payload-types";
 
 import { NavPartner } from "./nav-partner";
@@ -21,7 +21,7 @@ function SponsorList({ gridCols, height, sponsors }: SponsorGridProps) {
           className={`${height} relative mx-6 overflow-hidden rounded-md bg-white duration-300 ease-in-out hover:scale-110`}
         >
           <Image
-            src={getUrlFromMedia(sponsor.logo)}
+            src={partnerLogoUrl(sponsor.logo)}
             alt={sponsor.name}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"

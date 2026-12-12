@@ -315,7 +315,7 @@ export interface Partner {
   id: string;
   name: string;
   /**
-   * Najlepiej PNG lub SVG z przezroczystym tłem.
+   * Najlepiej PNG lub SVG z przezroczystym tłem. Pusty, przezroczysty albo biały margines wokół logo w PNG i JPG strona obcina sama – nie trzeba go kadrować.
    */
   logo: string | Media;
   /**
