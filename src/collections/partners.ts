@@ -49,7 +49,8 @@ const Partners: CollectionConfig = {
       required: true,
       label: "Logo",
       admin: {
-        description: "Najlepiej PNG lub SVG z przezroczystym tłem.",
+        description:
+          "Najlepiej PNG lub SVG z przezroczystym tłem. Pusty, przezroczysty albo biały margines wokół logo w PNG i JPG strona obcina sama – nie trzeba go kadrować.",
       },
     },
     {

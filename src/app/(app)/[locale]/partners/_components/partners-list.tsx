@@ -6,7 +6,8 @@ import { isValidPartnerWebsite } from "@/collections/partners";
 import { AccentLine } from "@/components/accent-line";
 import type { PartnersByType } from "@/functions/partners";
 import { partnerDisplayName } from "@/lib/partner-globe";
-import { cn, getUrlFromMedia } from "@/lib/utils";
+import { partnerLogoUrl } from "@/lib/partner-logo";
+import { cn } from "@/lib/utils";
 import type { Partner } from "@/payload-types";
 
 interface Tier {
@@ -63,11 +64,11 @@ function PartnerTile({
   const name = partnerDisplayName(partner.name);
   const logo = (
     <Image
-      src={getUrlFromMedia(partner.logo)}
+      src={partnerLogoUrl(partner.logo)}
       alt={name}
       fill
       sizes={imageSizes}
-      className="object-contain p-[11%]"
+      className="object-contain px-[11%] py-[6%]"
     />
   );
   const tileClass =
