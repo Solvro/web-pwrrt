@@ -187,7 +187,7 @@ export interface News {
     [k: string]: unknown;
   };
   /**
-   * Obecnie nie jest wyświetlane na stronie – zmiany tutaj niczego nie zmienią.
+   * Pokazują się pod treścią wpisu jako pasek zdjęć do przewijania w bok, w kolejności z tej listy.
    */
   images?: (string | Media)[] | null;
   /**
