@@ -6,7 +6,7 @@ import type { CollectionConfig } from "payload";
 
 import { slugField } from "@/components/payload/fields/slug";
 
-import { ADMIN_GROUPS, NOT_SHOWN_ON_SITE } from "./admin-groups";
+import { ADMIN_GROUPS } from "./admin-groups";
 
 export const News: CollectionConfig = {
   slug: "news",
@@ -146,7 +146,8 @@ export const News: CollectionConfig = {
       relationTo: "media",
       hasMany: true,
       admin: {
-        description: NOT_SHOWN_ON_SITE,
+        description:
+          "Pokazują się pod treścią wpisu jako pasek zdjęć do przewijania w bok, w kolejności z tej listy.",
       },
     },
     slugField("title", {

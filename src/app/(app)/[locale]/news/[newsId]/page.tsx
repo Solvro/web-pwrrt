@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import type { Locale } from "next-intl";
 import { notFound } from "next/navigation";
 
+import { toNewsSummaries } from "@/components/news/news-data";
 import { isEditorLoggedIn } from "@/functions/auth";
 import { getAllNews, getNewsBySlug } from "@/functions/news";
 import { pageMetadata } from "@/lib/seo";
 import { getUrlFromMedia } from "@/lib/utils";
-import type { News } from "@/payload-types";
 
 import { NewsPageClient } from "./page.client";
 
@@ -37,25 +37,6 @@ export async function generateMetadata({
   };
 }
 
-const getPreviousNextNews = (
-  news: News[],
-  currentSlug: string | null | undefined,
-) => {
-  const index = news.findIndex((item) => item.slug === currentSlug);
-
-  if (index === -1) {
-    return {
-      prev: null,
-      next: null,
-    };
-  }
-
-  return {
-    prev: index > 0 ? news[index - 1] : null,
-    next: index < news.length - 1 ? news[index + 1] : null,
-  };
-};
-
 async function NewsPage(props: { params: Promise<Iparams> }) {
   const { newsId, locale } = await props.params;
   const isEditor = await isEditorLoggedIn();
@@ -65,15 +46,19 @@ async function NewsPage(props: { params: Promise<Iparams> }) {
     notFound();
   }
 
-  const allNews = await getAllNews(locale);
-  const { prev, next } = getPreviousNextNews(allNews, news.slug);
+  // newest first; a draft (only for editors) is not on the list yet, so it gets no neighbours
+  const summaries = toNewsSummaries(await getAllNews(locale));
+  const index = summaries.findIndex((item) => item.slug === news.slug);
 
   return (
     <NewsPageClient
       news={news}
-      prev={prev}
-      next={next}
-      locale={locale}
+      newer={index > 0 ? summaries[index - 1] : null}
+      older={
+        index !== -1 && index < summaries.length - 1
+          ? summaries[index + 1]
+          : null
+      }
       livePreview={isEditor}
     />
   );

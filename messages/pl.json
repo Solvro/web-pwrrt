@@ -88,7 +88,16 @@
     "title": "Aktualności",
     "becomePartner": "Zostań partnerem",
     "contact": "Kontakt",
-    "buttonText": "Więcej informacji"
+    "buttonText": "Więcej informacji",
+    "allNews": "Wszystkie aktualności",
+    "newer": "Nowszy wpis",
+    "older": "Starszy wpis",
+    "minutes": "{count} min",
+    "readingTime": "Czas czytania",
+    "date": "Data",
+    "photos": "Zdjęcia",
+    "latest": "Najnowszy wpis",
+    "read": "Czytaj wpis"
   },
   "navigation": {
     "home": "Strona główna",

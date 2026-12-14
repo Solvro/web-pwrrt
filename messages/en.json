@@ -88,7 +88,16 @@
     "title": "News",
     "becomePartner": "Become a Partner",
     "contact": "Contact",
-    "buttonText": "Learn more"
+    "buttonText": "Learn more",
+    "allNews": "All news",
+    "newer": "Newer post",
+    "older": "Older post",
+    "minutes": "{count} min",
+    "readingTime": "Reading time",
+    "date": "Date",
+    "photos": "Photos",
+    "latest": "Latest post",
+    "read": "Read post"
   },
   "navigation": {
     "home": "Homepage",
