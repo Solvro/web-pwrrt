@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import {
@@ -17,6 +18,7 @@ import { cn } from "@/lib/utils";
 
 import { FooterLink } from "./footer-link";
 import { FooterNeonSign } from "./footer-neon-sign";
+import { NameCreativeLogo } from "./name-creative-logo";
 
 interface FooterSectionClientProps {
   email: string;
@@ -208,14 +210,24 @@ export function FooterSectionClient({
               ),
             })}
           </p>
-          {/* site credit, in the section labels' style: crimson dash, Monument uppercase */}
-          <p className="flex items-center gap-3 uppercase">
+          {/* site credits, in the section labels' style: a crimson dash, then who designed and who built the site */}
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 uppercase">
             <span aria-hidden="true" className="bg-crimson h-0.5 w-6" />
-            Created by
-            <span className="font-monument-extended text-white">
-              (name) creative
-            </span>
-          </p>
+            <p className="flex items-center gap-3">
+              Designed by:
+              <NameCreativeLogo className="h-6 w-auto text-white" />
+            </p>
+            <p className="flex items-center gap-3">
+              Built by:
+              <Image
+                src="/images/solvro-logo.png"
+                alt="KN Solvro"
+                width={676}
+                height={146}
+                className="h-5 w-auto"
+              />
+            </p>
+          </div>
           {privacyPolicy || ANALYTICS ? (
             <ul className="flex flex-wrap gap-x-5 gap-y-2">
               {privacyPolicy ? (
