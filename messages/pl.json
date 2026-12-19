@@ -48,8 +48,8 @@
   },
   "fsSection": {
     "title": "ZAWODY FORMULA STUDENT",
-    "description": "Zawody Formuły Student sprawdzają nie tylko osiągi bolidu, ale również wiedzę inżynierską oraz umiejętności zarządzania. Rywalizajca odbywa się w ramach dwóch klas w zależności od rodzaju bolidu — elektrycznej (EV) lub spalinowej (CV). Na niektórych edycjach istnieje też możliwość startowania w opcjonalnej kategorii autonomicznej (DV). Zespoły walczą ze sobą na przestrzeni kilku punktowanych konkurencji, które dzielą się na statyczne i dynamiczne. Zespół z największą ilością punktów na tysiąc możliwych, zostaje ogłoszony zwycięzcą swojej klasy. Sposób ich przyznawania różni się w niewielkim stopniu pomiędzy edycjami.",
-    "buttonText": "Dowiedz się więcej"
+    "lead": "Zawody Formuły Student sprawdzają nie tylko osiągi bolidu, ale również wiedzę inżynierską oraz umiejętności zarządzania.",
+    "description": "Rywalizacja odbywa się w ramach dwóch klas w zależności od rodzaju bolidu: elektrycznej (EV) lub spalinowej (CV). Na niektórych edycjach istnieje też możliwość startowania w opcjonalnej kategorii autonomicznej (DV). Zespoły walczą ze sobą na przestrzeni kilku punktowanych konkurencji, które dzielą się na statyczne i dynamiczne. Zespół z największą liczbą punktów na tysiąc możliwych zostaje ogłoszony zwycięzcą swojej klasy. Sposób ich przyznawania różni się w niewielkim stopniu pomiędzy edycjami."
   },
   "teamSection": {
     "title": "Zespół",
@@ -179,7 +179,8 @@
     }
   },
   "heroAbout": {
-    "title": "POZNAJ NASZ ZESPÓŁ"
+    "title": "POZNAJ NASZ ZESPÓŁ",
+    "photoAlt": "Kierowca w kasku w kokpicie bolidu, nad nim członek Zespołu, o zachodzie słońca"
   },
   "navAbout": {
     "garage": "Garaż",
@@ -188,7 +189,8 @@
     "formulaStudent": "Formula Student",
     "paragraph1": "PWR Racing Team to Strategiczne Koło Naukowe Politechniki Wrocławskiej oraz najstarszy i najbardziej utytułowany Zespół wyścigowy Formula Student w Polsce. Od 2009 roku grupa około 90 studentów i studentek wrocławskich uczelni każdego roku projektuje i konstruuje bolidy wyścigowe, z którymi rywalizuje w prestiżowych, międzynarodowych zawodach inżynierskich na całym świecie. Największym sukcesem PWR Racing Teamu jest zwycięstwo w zawodach Formula Student Easter w 2026 roku, obejmujące 1. miejsce w klasyfikacji generalnej oraz wygrane w czterech konkurencjach - Endurance, Efficiency, Cost and Manufacturing oraz Business Plan Presentation. Istotnym kamieniem milowym w historii Zespołu było również wygranie całej edycji zawodów Formula SAE Italy w 2017 roku. Było to pierwsze zwycięstwo polskiego Zespołu Formula Student w historii.",
     "paragraph2": "Na przestrzeni lat działalności Zespół skonstruował 12 bolidów spalinowych, które wielokrotnie zajmowały czołowe miejsca w zawodach Formula Student w Europie i na całym świecie. Odpowiadając na dynamiczne zmiany w branży motoryzacyjnej, PWR Racing Team podjął nowe wyzwanie i w ciągu zaledwie jednego roku dokonał przejścia na napęd elektryczny. Równolegle opracowano zestaw innowacyjnych rozwiązań umożliwiających jazdę autonomiczną. W efekcie w 2022 roku powstał pierwszy bolid elektryczny z systemami jazdy autonomicznej – RT12e. Obecnie trwają prace nad szóstą konstrukcją tego typu – RT17e.",
-    "paragraph3": "Projektowanie i budowa bolidu klasy Formula Student to zaawansowany, interdyscyplinarny projekt inżynierski, który umożliwia rozwój młodym inżynierom oraz przyszłym menedżerom. Wymaga on ogromnego zaangażowania Zespołu, przekładającego się na tysiące godzin, które Członkowie spędzają w warsztacie oraz przy pracach projektowych i wykonawczych. Realizacja projektu jest możliwa dzięki wsparciu Politechniki Wrocławskiej, Miasta Wrocław, Fundacji Manus oraz około 150 partnerów – firm i instytucji z całej Europy."
+    "paragraph3": "Projektowanie i budowa bolidu klasy Formula Student to zaawansowany, interdyscyplinarny projekt inżynierski, który umożliwia rozwój młodym inżynierom oraz przyszłym menedżerom. Wymaga on ogromnego zaangażowania Zespołu, przekładającego się na tysiące godzin, które Członkowie spędzają w warsztacie oraz przy pracach projektowych i wykonawczych. Realizacja projektu jest możliwa dzięki wsparciu Politechniki Wrocławskiej, Miasta Wrocław, Fundacji Manus oraz około 150 partnerów – firm i instytucji z całej Europy.",
+    "photoAlt": "Zespół z pucharem, banerem PWR Racing Team i polską flagą przed garażem na zawodach"
   },
   "garage": {
     "title": "Garaż",
@@ -241,31 +243,63 @@
     "competitions": {
       "acceleration": {
         "title": "Acceleration",
-        "text": "Konkurencja, która polega na jak najszybszym pokonaniu 75 metrów, dzięki czemu możliwe jest ocenienie przyspieszenia bolidu. Zespoły mają do dyspozycji dwie próby i lepsza z nich jest oceniana."
+        "text": "Konkurencja, która polega na jak najszybszym pokonaniu 75 metrów, dzięki czemu możliwe jest ocenienie przyspieszenia bolidu. Zespoły mają do dyspozycji dwie próby i lepsza z nich jest oceniana.",
+        "fact1": "75 m",
+        "fact2": "2 próby"
       },
       "skidPad": {
         "title": "Skid Pad",
-        "text": "Konkurencja polegająca na jeździe po “ósemce”. Każdy Zespół ma do dyspozycji dwie próby, z których przy punktowaniu brana jest pod uwagę lepsza z nich."
+        "text": "Konkurencja polegająca na jeździe po “ósemce”. Każdy Zespół ma do dyspozycji dwie próby, z których przy punktowaniu brana jest pod uwagę lepsza z nich.",
+        "fact1": "Ósemka",
+        "fact2": "2 próby"
       },
       "autocross": {
         "title": "Autocross",
-        "text": "Konkurencja, podczas której uczestnicy mają za zadanie pokonać jedno okrążenie na torze w jak najkrótszym czasie. W konkurencji może wziąć udział dwóch kierowców z danego Zespołu, a każdy z nich ma do dyspozycji dwa przejazdy. Pod uwagę brany jest najlepszy czas z czterech."
+        "text": "Konkurencja, podczas której uczestnicy mają za zadanie pokonać jedno okrążenie na torze w jak najkrótszym czasie. W konkurencji może wziąć udział dwóch kierowców z danego Zespołu, a każdy z nich ma do dyspozycji dwa przejazdy. Pod uwagę brany jest najlepszy czas z czterech.",
+        "fact1": "1 okrążenie",
+        "fact2": "4 przejazdy"
       },
       "endurance": {
         "title": "Endurance",
-        "text": "Konkurencja polegająca na wyścigu na około 22 kilometry. Po przejechaniu 11 kilometrów następuje zmiana kierowcy, na którą Zespół ma 3 minuty. Jest to najwyżej punktowana konkurencja, ale punkty otrzymują tylko Zespoły, które ukończyły przejazd."
+        "text": "Konkurencja polegająca na wyścigu na około 22 kilometry. Po przejechaniu 11 kilometrów następuje zmiana kierowcy, na którą Zespół ma 3 minuty. Jest to najwyżej punktowana konkurencja, ale punkty otrzymują tylko Zespoły, które ukończyły przejazd.",
+        "fact1": "22 km",
+        "fact2": "Zmiana kierowcy po 11 km"
       },
       "cost": {
         "title": "Cost and Manufacturing",
-        "text": "Konkurencja oceniająca skrupulatność, z jaką przygotowano kosztorys projektu oraz wiedzę Członków Zespołu na temat kosztów materiałów oraz wytworzenia bolidu."
+        "text": "Konkurencja oceniająca skrupulatność, z jaką przygotowano kosztorys projektu oraz wiedzę Członków Zespołu na temat kosztów materiałów oraz wytworzenia bolidu.",
+        "fact1": "Kosztorys",
+        "fact2": "Koszty materiałów i wytworzenia"
       },
       "engineering": {
         "title": "Engineering Design",
-        "text": "Konkurencja polegająca na prezentacji projektu bolidu. Sędziowie oceniają umiejętności inżynierskie oraz pomysłowość Członków Zespołu przy projektowaniu zarówno całokształtu, jak i poszczególnych systemów pojazdu. Jest to najwyżej punktowana konkurencja statyczna, którą oceniają eksperci z branży motoryzacyjnej."
+        "text": "Konkurencja polegająca na prezentacji projektu bolidu. Sędziowie oceniają umiejętności inżynierskie oraz pomysłowość Członków Zespołu przy projektowaniu zarówno całokształtu, jak i poszczególnych systemów pojazdu. Jest to najwyżej punktowana konkurencja statyczna, którą oceniają eksperci z branży motoryzacyjnej.",
+        "fact1": "Projekt bolidu",
+        "fact2": "Oceniają eksperci z branży"
       },
       "business": {
         "title": "Business Plan Presentation",
-        "text": "Konkurencja oceniająca umiejętność opracowania, zaprezentowania i obrony kompletnego modelu biznesowego opartego na produkcie wykorzystującym komponent naszego bolidu. Zespół ma dziesięć minut na pitch przed jury w roli inwestorów, po czym odpowiada na ich pytania podczas sesji Q&A."
+        "text": "Konkurencja oceniająca umiejętność opracowania, zaprezentowania i obrony kompletnego modelu biznesowego opartego na produkcie wykorzystującym komponent naszego bolidu. Zespół ma dziesięć minut na pitch przed jury w roli inwestorów, po czym odpowiada na ich pytania podczas sesji Q&A.",
+        "fact1": "10 min",
+        "fact2": "Pitch i pytania jury"
+      }
+    },
+    "facts": {
+      "points": {
+        "value": "1000",
+        "label": "punktów do zdobycia"
+      },
+      "events": {
+        "value": "7",
+        "label": "konkurencji"
+      },
+      "classes": {
+        "value": "EV · CV",
+        "label": "klasy bolidów"
+      },
+      "driverless": {
+        "value": "DV",
+        "label": "kategoria autonomiczna"
       }
     }
   },

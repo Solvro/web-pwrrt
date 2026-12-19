@@ -26,11 +26,11 @@ export function HistorySection({
   return (
     <div id="history-section" className="relative bg-[#110F0F]">
       <Container>
-        <div className="my-8 md:my-20">
+        <div className="my-12 md:my-20">
           <div className="font-monument-extended hidden md:mb-8 md:block">
             {aboutUs ? <Title color="white">{t("title")}</Title> : null}
           </div>
-          <div className="grid grid-cols-1 gap-4 md:gap-20 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-8 md:gap-20 lg:grid-cols-2">
             <div className="relative order-3 flex h-88 items-center justify-center lg:order-1 lg:h-full">
               <Image
                 className=""
@@ -132,7 +132,7 @@ export function HistorySection({
                 </div>
               </div>
               <div className="font-pp-monument-extended">
-                <Title wrap size="big" color="white">
+                <Title wrap size="big" color="white" className="mb-4 md:mb-0">
                   {t("subtitle")}
                 </Title>
                 <Text

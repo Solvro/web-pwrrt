@@ -45,7 +45,7 @@ export function InternationalAbout() {
           <Title wrap color="white">
             {t("internationalsTracksTitle")}
           </Title>
-          <div className="mt-6 mb-10 flex flex-col gap-4 md:max-w-4xl">
+          <div className="mt-6 mb-8 flex flex-col gap-4 md:mb-10 md:max-w-4xl">
             <Text
               font="monument-extended-light"
               small
@@ -68,6 +68,7 @@ export function InternationalAbout() {
             </div>
           </div>
           <SwipeCarousel
+            className="mb-12 md:mb-20"
             items={SLIDES.map((slide) => (
               <div
                 key={slide.textKey}
@@ -99,9 +100,12 @@ export function InternationalAbout() {
               <div className="text-custom-red text-2xl leading-none font-bold">
                 <FaQuoteLeft />
               </div>
-              <Text font="monument-extended-light" color="white" small>
-                <span className="tracking-wide">{t("quote1")}</span>
-              </Text>
+              {/* justified text opens wide gaps between words in a phone-wide column */}
+              <div className="[&>p]:text-left md:[&>p]:text-justify">
+                <Text font="monument-extended-light" color="white" small>
+                  <span className="tracking-wide">{t("quote1")}</span>
+                </Text>
+              </div>
               <div className="mt-4 flex items-end justify-end">
                 <div className="flex items-center justify-center gap-4">
                   <div className="opacity-60">

@@ -47,9 +47,9 @@
     "description": "PWR Racing Team is a Strategic Science Club of Wrocław University of Science and Technology, as well as the oldest and most titled Formula Student racing team in Poland since 2009."
   },
   "fsSection": {
-    "title": "FORMULA STUDENT",
-    "description": "The Formula Student competition not only tests the performance of the car but also engineering knowledge and management skills. Participants are divided into classes depending on the type of car - electric (EV) or combustion (CV). In some editions, there is also the possibility to compete in the optional autonomous category (DV). The competition consists of several scored events, which are divided into static and dynamic. The team with the highest number of points out of a thousand possible is declared the winner of their class. The scoring method varies slightly between editions.",
-    "buttonText": "Learn more"
+    "title": "FORMULA STUDENT COMPETITIONS",
+    "lead": "The Formula Student competition not only tests the performance of the car but also engineering knowledge and management skills.",
+    "description": "Participants are divided into classes depending on the type of car: electric (EV) or combustion (CV). In some editions, there is also the possibility to compete in the optional autonomous category (DV). The competition consists of several scored events, which are divided into static and dynamic. The team with the highest number of points out of a thousand possible is declared the winner of their class. The scoring method varies slightly between editions."
   },
   "teamSection": {
     "title": "Team",
@@ -179,7 +179,8 @@
     }
   },
   "heroAbout": {
-    "title": "MEET OUR TEAM"
+    "title": "MEET OUR TEAM",
+    "photoAlt": "The driver in a helmet in the car's cockpit, a team member leaning over, at sunset"
   },
   "navAbout": {
     "garage": "Garage",
@@ -188,7 +189,8 @@
     "formulaStudent": "Formula Student",
     "paragraph1": "PWR Racing Team is a Strategic Research Club at Wrocław University of Technology and the oldest and most successful Formula Student racing team in Poland. Since 2009, a group of about 90 students from Wrocław universities has been designing and constructing racing cars every year, which compete in prestigious international engineering competitions around the world. The greatest success of the PWR Racing Team is its victory in the Formula Student Easter competition in 2026, including 1st place in the overall classification and wins in four competitions - Endurance, Efficiency, Cost and Manufacturing, and Business Plan Presentation. Another important milestone in the Team's history was winning the entire Formula SAE Italy competition in 2017. It was the first victory for a Polish Formula Student Team in history.",
     "paragraph2": "Over the years, the Team has constructed 12 combustion engine racing cars, which have repeatedly taken top places in Formula Student competitions in Europe and around the world. Responding to dynamic changes in the automotive industry, PWR Racing Team took on a new challenge and made the transition to electric drive in just one year. At the same time, a set of innovative solutions enabling autonomous driving was developed. As a result, in 2022, the first electric car with autonomous driving systems was created – the RT12e. Work is currently underway on the sixth racing car of this type – the RT17e.",
-    "paragraph3": "The design and construction of a Formula Student racing car is an advanced, interdisciplinary engineering project that enables the development of young engineers and future managers. It requires enormous commitment from the Team, translating into thousands of hours that Members spend in the workshop and on design and construction work. The project is made possible thanks to the support of Wrocław University of Science and Technology, the City of Wrocław, the Manus Foundation and around 150 partners – companies and institutions from all over Europe."
+    "paragraph3": "The design and construction of a Formula Student racing car is an advanced, interdisciplinary engineering project that enables the development of young engineers and future managers. It requires enormous commitment from the Team, translating into thousands of hours that Members spend in the workshop and on design and construction work. The project is made possible thanks to the support of Wrocław University of Science and Technology, the City of Wrocław, the Manus Foundation and around 150 partners – companies and institutions from all over Europe.",
+    "photoAlt": "The team with a trophy, the PWR Racing Team banner and a Polish flag in front of a garage at an event"
   },
   "garage": {
     "title": "Garage",
@@ -241,31 +243,63 @@
     "competitions": {
       "acceleration": {
         "title": "Acceleration",
-        "text": "A competition that involves covering 75 meters as quickly as possible, thus assessing the acceleration of the car. Teams have two attempts, and the better one is evaluated."
+        "text": "A competition that involves covering 75 meters as quickly as possible, thus assessing the acceleration of the car. Teams have two attempts, and the better one is evaluated.",
+        "fact1": "75 m",
+        "fact2": "2 attempts"
       },
       "skidPad": {
         "title": "Skid Pad",
-        "text": "A competition involving driving in a “figure-eight” pattern. Each team has two attempts, and the better one is considered for scoring."
+        "text": "A competition involving driving in a “figure-eight” pattern. Each team has two attempts, and the better one is considered for scoring.",
+        "fact1": "Figure eight",
+        "fact2": "2 attempts"
       },
       "autocross": {
         "title": "Autocross",
-        "text": "A competition where participants aim to complete one lap of the track in the shortest time possible. Two drivers from each team can participate, each having two runs. The best time from the four runs is considered."
+        "text": "A competition where participants aim to complete one lap of the track in the shortest time possible. Two drivers from each team can participate, each having two runs. The best time from the four runs is considered.",
+        "fact1": "1 lap",
+        "fact2": "4 runs"
       },
       "endurance": {
         "title": "Endurance",
-        "text": "A competition involving a race of about 22 kilometers. After 11 kilometers, there is a driver change, which the team has 3 minutes to complete. This is the highest-scoring competition, but only teams that finish the race receive points."
+        "text": "A competition involving a race of about 22 kilometers. After 11 kilometers, there is a driver change, which the team has 3 minutes to complete. This is the highest-scoring competition, but only teams that finish the race receive points.",
+        "fact1": "22 km",
+        "fact2": "Driver change after 11 km"
       },
       "cost": {
         "title": "Cost and Manufacturing",
-        "text": "A competition that evaluates the accuracy of the project cost estimate and the team members' knowledge of material and manufacturing costs of the car."
+        "text": "A competition that evaluates the accuracy of the project cost estimate and the team members' knowledge of material and manufacturing costs of the car.",
+        "fact1": "Cost report",
+        "fact2": "Material and manufacturing costs"
       },
       "engineering": {
         "title": "Engineering Design",
-        "text": "A competition involving the presentation of the car design. Judges assess the engineering skills and ingenuity of the team members in designing both the overall vehicle and individual systems. This is the highest-scoring static competition, judged by automotive industry experts."
+        "text": "A competition involving the presentation of the car design. Judges assess the engineering skills and ingenuity of the team members in designing both the overall vehicle and individual systems. This is the highest-scoring static competition, judged by automotive industry experts.",
+        "fact1": "Car design",
+        "fact2": "Judged by industry experts"
       },
       "business": {
         "title": "Business Plan Presentation",
-        "text": "A competition that assesses the ability to develop, present and defend a complete business model based on a product that uses a component of our car. The team has ten minutes to pitch to a jury acting as investors, and then answers their questions during a Q&A session."
+        "text": "A competition that assesses the ability to develop, present and defend a complete business model based on a product that uses a component of our car. The team has ten minutes to pitch to a jury acting as investors, and then answers their questions during a Q&A session.",
+        "fact1": "10 min",
+        "fact2": "Pitch and jury questions"
+      }
+    },
+    "facts": {
+      "points": {
+        "value": "1000",
+        "label": "points to score"
+      },
+      "events": {
+        "value": "7",
+        "label": "events"
+      },
+      "classes": {
+        "value": "EV · CV",
+        "label": "car classes"
+      },
+      "driverless": {
+        "value": "DV",
+        "label": "autonomous category"
       }
     }
   },

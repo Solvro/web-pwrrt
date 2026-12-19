@@ -80,7 +80,7 @@ const FILL_FS = /* glsl */ `
     gl_FragColor = vec4(uColor, a);
   }`;
 
-interface Meta {
+export interface Meta {
   bbox: { min: [number, number, number]; max: [number, number, number] };
   layout: Record<
     string,
