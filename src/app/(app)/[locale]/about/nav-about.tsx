@@ -1,119 +1,43 @@
-"use client";
-
-import Image1 from "@public/images/meet_us.jpg";
+import MeetUsImage from "@public/images/meet_us.jpg";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import { useEffect } from "react";
 
-import { Container } from "@/components/container";
-import { Text } from "@/components/text";
+import { PAGE_GUTTER } from "@/components/section-label";
+import { cn } from "@/lib/utils";
 
-interface NavAboutItemProps {
-  children: React.ReactNode;
-  scrollToId: string;
-}
-
-// Scroll without adding "#section" to the address, so it stays /about.
-function scrollToSection(id: string, behavior: ScrollBehavior) {
-  document.querySelector(`#${CSS.escape(id)}`)?.scrollIntoView({ behavior });
-}
-
-function NavAboutItem({ children, scrollToId }: NavAboutItemProps) {
-  return (
-    <li className="min-w-fit p-2 first:pl-0 last:flex last:basis-full last:justify-center lg:p-8 lg:last:block lg:last:basis-auto">
-      <a
-        href={`#${scrollToId}`}
-        onClick={(event) => {
-          event.preventDefault();
-          scrollToSection(scrollToId, "smooth");
-        }}
-        className="hover:text-custom-red block w-full cursor-pointer text-left duration-300 ease-in-out"
-      >
-        <Text font="monument-extended" small wide color="white" center>
-          <span className="tracking-wider">{children}</span>
-        </Text>
-      </a>
-    </li>
-  );
-}
-
+/**
+ * Who the team is, under the top of the About page: the team photo with its bottom-left corner cut at
+ * 45 degrees, and the three paragraphs (the first one as the lead).
+ */
 export function NavAbout() {
   const t = useTranslations("navAbout");
 
-  // Links from other pages (e.g. /about#history-section) still land on the
-  // section, then the "#..." part is removed from the address.
-  useEffect(() => {
-    const id = decodeURIComponent(window.location.hash.slice(1));
-    if (id === "") {
-      return;
-    }
-    scrollToSection(id, "instant");
-    window.history.replaceState(
-      window.history.state,
-      "",
-      window.location.pathname + window.location.search,
-    );
-  }, []);
   return (
-    <div className="bg-black pt-160">
-      <div className="relative bg-neutral-800">
-        <Container>
-          <div className="w-full">
-            <ul className="font-monument-extended mb-8 flex flex-wrap justify-center text-white sm:flex-nowrap md:justify-start">
-              <NavAboutItem scrollToId="garage-section">
-                {t("garage")}
-              </NavAboutItem>
-              <NavAboutItem scrollToId="history-section">
-                {t("teamHistory")}
-              </NavAboutItem>
-              <NavAboutItem scrollToId="department-section">
-                {t("departments")}
-              </NavAboutItem>
-              <NavAboutItem scrollToId="formulastudent-section">
-                {t("formulaStudent")}
-              </NavAboutItem>
-            </ul>
-            <div className="mt-0 flex flex-col-reverse gap-8 md:mt-12 md:flex-row md:gap-20">
-              <div className="relative h-80 md:h-auto md:w-3/5">
-                <Image
-                  className=""
-                  src={Image1}
-                  alt="bolid"
-                  fill
-                  sizes="100%"
-                  style={{
-                    objectFit: "cover",
-                    objectPosition: "57%",
-                  }}
-                />
-              </div>
-              <div className="font-pp-monument-extended flex flex-col gap-8 md:w-3/5">
-                <Text font="monument-extended" small wide color="white" center>
-                  {t("paragraph1")}
-                </Text>
-                <Text
-                  font="monument-extended-light"
-                  small
-                  wide
-                  color="white"
-                  center
-                >
-                  {t("paragraph2")}
-                </Text>
-                <Text
-                  font="monument-extended-light"
-                  small
-                  wide
-                  color="white"
-                  center
-                >
-                  {t("paragraph3")}
-                </Text>
-              </div>
-            </div>
-          </div>
-        </Container>
+    <section className={cn(PAGE_GUTTER, "pb-12 md:pb-24")}>
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-8 md:gap-12 lg:grid-cols-12 lg:gap-x-12">
+        <div className="relative aspect-[3/2] self-start [clip-path:polygon(0_0,100%_0,100%_100%,72px_100%,0_calc(100%_-_72px))] lg:col-span-5">
+          <Image
+            src={MeetUsImage}
+            alt={t("photoAlt")}
+            fill
+            placeholder="blur"
+            sizes="(min-width: 1024px) 38vw, 100vw"
+            className="object-cover"
+            style={{ objectPosition: "57%" }}
+          />
+        </div>
+        <div className="flex flex-col gap-4 border-white/10 md:gap-6 lg:col-span-7 lg:border-l lg:pl-12">
+          <p className="text-base leading-relaxed text-white md:text-lg">
+            {t("paragraph1")}
+          </p>
+          <p className="text-base leading-relaxed text-white/60 md:text-lg">
+            {t("paragraph2")}
+          </p>
+          <p className="text-base leading-relaxed text-white/60 md:text-lg">
+            {t("paragraph3")}
+          </p>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

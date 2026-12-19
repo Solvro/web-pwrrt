@@ -5,12 +5,12 @@ import { AccentLine } from "@/components/accent-line";
 /** Side padding shared by the redesigned subpages (partners, recruitment, contact). */
 export const PAGE_GUTTER = "px-6 md:px-12 lg:px-24 2xl:px-48";
 
-/** Section label of the redesigned subpages: "1 —— PARTNERZY" (number, crimson accent line, name). */
+/** Section label of the redesigned subpages: "1 —— PARTNERZY" (number, crimson accent line, name); without a number "—— O NAS". */
 export function SectionLabel({
   number,
   children,
 }: {
-  number: number;
+  number?: number;
   children: ReactNode;
 }) {
   return (

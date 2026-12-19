@@ -1,7 +1,6 @@
 import config from "@payload-config";
 import { getPayload } from "payload";
 
-import { FSSection } from "@/components/section/FSSection";
 import { HistorySection } from "@/components/section/HistorySection";
 import { JoinusSection } from "@/components/section/JoinusSection";
 import { staticPageMetadata } from "@/lib/seo";
@@ -9,7 +8,7 @@ import { staticPageMetadata } from "@/lib/seo";
 // import { SponsorsSection } from "@/components/section/SponsorsSection";
 
 import { DepartmentsAbout } from "./DepartmentsAbout";
-import { FSAbout } from "./fs-about";
+import { FormulaStudentAbout } from "./FormulaStudentAbout";
 import { GarageAbout } from "./garage-about";
 import { HeroAbout } from "./hero-about";
 import { InternationalAbout } from "./international-about";
@@ -26,15 +25,17 @@ export default async function AboutUs() {
   });
 
   return (
-    <div className="">
+    // the top, the divisions and Formula Student redesigned (December 2026) like /joinus: no background of
+    // their own (the divisions are pitch black), so the site background shows through; garage, history and
+    // international keep the old look for now
+    <div className="pt-16 md:pt-[80px]">
       <HeroAbout />
       <NavAbout />
       <GarageAbout />
       <HistorySection aboutUs teamStats={teamStats} />
       <InternationalAbout />
       <DepartmentsAbout />
-      <FSSection aboutUs />
-      <FSAbout />
+      <FormulaStudentAbout />
       {/* <SponsorsSection /> */}
       <JoinusSection />
     </div>
