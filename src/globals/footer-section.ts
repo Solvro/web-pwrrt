@@ -18,7 +18,7 @@ const FooterSection: GlobalConfig = {
       name: "email",
       type: "email",
       label: "E-mail zespołu",
-      defaultValue: "racing.pwrrt@gmail.com",
+      defaultValue: "racing.pwr@gmail.com",
       required: true,
       admin: {
         description: "Pokazywany w stopce i na górze strony kontaktu.",
