@@ -75,6 +75,7 @@ export async function getAllBolidsFunction(
           power: true,
           mass: true,
           updatedAt: true,
+          _status: true,
         },
   });
 

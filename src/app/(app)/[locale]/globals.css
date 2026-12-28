@@ -714,3 +714,89 @@ body,
     opacity: 1;
   }
 }
+
+/* About page: the chosen car rolls in from the side it stands on along the line (--from: 1 = from the right,
+   -1 = from the left), its year fades in behind it. */
+@keyframes about-car-in {
+  from {
+    transform: translateX(calc(var(--from, 1) * 8%));
+    opacity: 0;
+  }
+}
+@keyframes about-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes about-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+.about-car-in {
+  animation: about-car-in 0.45s ease-out;
+}
+.about-year-in {
+  animation: about-fade-in 0.45s ease-out;
+}
+
+/* The window with more details: a 45-degree edge runs across it, a crimson band just ahead of the content.
+   The edge starts and ends one screen height outside, so it is always 45 degrees. */
+@keyframes about-dialog-in {
+  from {
+    clip-path: polygon(0 0, 0 0, -100svh 100svh, 0 100svh);
+  }
+  to {
+    clip-path: polygon(0 0, calc(100% + 100svh) 0, 100% 100svh, 0 100svh);
+  }
+}
+@keyframes about-dialog-band {
+  from {
+    clip-path: polygon(
+      0 0,
+      calc(100% + 100svh) 0,
+      calc(100% + 100svh) 100svh,
+      -100svh 100svh
+    );
+  }
+  to {
+    clip-path: polygon(
+      calc(100% + 100svh) 0,
+      calc(100% + 100svh) 0,
+      calc(100% + 100svh) 100svh,
+      100% 100svh
+    );
+  }
+}
+.about-dialog[data-state="open"] {
+  animation: about-dialog-in 0.55s ease-in-out;
+}
+.about-dialog::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  background: var(--color-crimson);
+  clip-path: polygon(0 0, 0 0, 0 0);
+}
+.about-dialog[data-state="open"]::after {
+  animation: about-dialog-band 0.55s 0.12s ease-in-out backwards;
+}
+.about-dialog-scrim[data-state="open"] {
+  animation: about-fade-in 0.25s ease-out;
+}
+.about-dialog[data-state="closed"],
+.about-dialog-scrim[data-state="closed"] {
+  animation: about-fade-out 0.18s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-car-in,
+  .about-year-in,
+  .about-dialog[data-state],
+  .about-dialog[data-state]::after,
+  .about-dialog-scrim[data-state] {
+    animation: none;
+  }
+}

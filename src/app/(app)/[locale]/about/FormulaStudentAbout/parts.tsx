@@ -26,22 +26,22 @@ export const SECTION_ID = "formulastudent-section";
 
 export const number = (index: number) => String(index + 1).padStart(2, "0");
 
-const FACTS = ["points", "events", "classes", "driverless"] as const;
+const FACTS = ["points", "events"] as const;
 
-/** The competition in numbers (1000 points, 7 events, the classes) as a row of hairline cells. */
+/** The competition in numbers (1000 points, 7 events) as hairline cells. */
 export function FactCells({ className }: { className?: string }) {
   const t = useTranslations("fsAbout.facts");
   return (
     <dl
       className={cn(
-        "grid grid-cols-2 border-t border-l border-white/10 sm:grid-cols-4",
+        "grid grid-cols-2 border-t border-l border-white/10",
         className,
       )}
     >
       {FACTS.map((fact) => (
         <div
           key={fact}
-          className="flex flex-col-reverse gap-2 border-r border-b border-white/10 p-4"
+          className="flex flex-col-reverse justify-end gap-2 border-r border-b border-white/10 p-4"
         >
           <dt className="text-xs leading-snug text-white/60">
             {t(`${fact}.label`)}
