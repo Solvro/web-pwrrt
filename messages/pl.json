@@ -59,20 +59,6 @@
     "buttonLabel": "Poznaj nasz zespół",
     "members": "członków"
   },
-  "historySection": {
-    "title": "HISTORIA ZESPOŁU",
-    "subtitle": "HISTORIA NASZEGO ZESPOŁU",
-    "members": "CZŁONKÓW",
-    "membersDescription": "Których łączy jedna pasja",
-    "projects": "PROJEKTÓW",
-    "projectsDescription": "Bolidów wyścigowych",
-    "achievements": "OSIĄGNIĘĆ",
-    "achievementsDescription": "W międzynarodowych zawodach",
-    "formmulaStudentPlace": "MIEJSCE",
-    "formmulaStudentPlaceDescription": "W Formula Student na świecie",
-    "description": "PWR Racing Team jest najstarszym oraz najbardziej utytułowanym Zespołem Formula Student w Polsce. Od momentu powstania w 2009 roku zaprojektowaliśmy i skonstruowaliśmy łącznie 17 pojazdów, w tym 12 bolidów spalinowych oraz pięć bolidów elektrycznych wyposażone w systemy jazdy autonomicznej. Obecnie pracujemy nad szóstą konstrukcją tego typu. Z sezonu na sezon konsekwentnie udoskonalamy nasze projekty, wdrażając coraz bardziej innowacyjne rozwiązania inżynierskie. Na przestrzeni 16 lat działalności trzykrotnie zajęliśmy 1. miejsce w klasyfikacji generalnej zawodów Formuły Student, tym samym zwyciężając całe edycje. Po raz pierwszy miało to miejsce w 2017 roku podczas zawodów Formula SAE Italy, następnie w sezonie 2022/2023 podczas pierwszej polskiej odsłony rywalizacji. Ostatnie zwycięstwo odnieśliśmy w 2026 roku podczas zawodów Formula Student Easter, gdzie oprócz triumfu w klasyfikacji generalnej wygraliśmy również cztery konkurencje - 2 dynamiczne oraz 2 statyczne. Obecnie utrzymujemy tytuł najlepszego polskiego Zespołu Formula Student.",
-    "buttonText": "Dowiedz się więcej"
-  },
   "joinusSection": {
     "team": {
       "title": "Rekrutacja do teamu",
@@ -178,25 +164,9 @@
       "drivers": "Kierowcy i trenerzy"
     }
   },
-  "heroAbout": {
-    "title": "POZNAJ NASZ ZESPÓŁ",
-    "photoAlt": "Kierowca w kasku w kokpicie bolidu, nad nim członek Zespołu, o zachodzie słońca"
-  },
   "navAbout": {
-    "garage": "Garaż",
-    "teamHistory": "Historia Zespołu",
     "departments": "Piony i podprojekty",
-    "formulaStudent": "Formula Student",
-    "paragraph1": "PWR Racing Team to Strategiczne Koło Naukowe Politechniki Wrocławskiej oraz najstarszy i najbardziej utytułowany Zespół wyścigowy Formula Student w Polsce. Od 2009 roku grupa około 90 studentów i studentek wrocławskich uczelni każdego roku projektuje i konstruuje bolidy wyścigowe, z którymi rywalizuje w prestiżowych, międzynarodowych zawodach inżynierskich na całym świecie. Największym sukcesem PWR Racing Teamu jest zwycięstwo w zawodach Formula Student Easter w 2026 roku, obejmujące 1. miejsce w klasyfikacji generalnej oraz wygrane w czterech konkurencjach - Endurance, Efficiency, Cost and Manufacturing oraz Business Plan Presentation. Istotnym kamieniem milowym w historii Zespołu było również wygranie całej edycji zawodów Formula SAE Italy w 2017 roku. Było to pierwsze zwycięstwo polskiego Zespołu Formula Student w historii.",
-    "paragraph2": "Na przestrzeni lat działalności Zespół skonstruował 12 bolidów spalinowych, które wielokrotnie zajmowały czołowe miejsca w zawodach Formula Student w Europie i na całym świecie. Odpowiadając na dynamiczne zmiany w branży motoryzacyjnej, PWR Racing Team podjął nowe wyzwanie i w ciągu zaledwie jednego roku dokonał przejścia na napęd elektryczny. Równolegle opracowano zestaw innowacyjnych rozwiązań umożliwiających jazdę autonomiczną. W efekcie w 2022 roku powstał pierwszy bolid elektryczny z systemami jazdy autonomicznej – RT12e. Obecnie trwają prace nad szóstą konstrukcją tego typu – RT17e.",
-    "paragraph3": "Projektowanie i budowa bolidu klasy Formula Student to zaawansowany, interdyscyplinarny projekt inżynierski, który umożliwia rozwój młodym inżynierom oraz przyszłym menedżerom. Wymaga on ogromnego zaangażowania Zespołu, przekładającego się na tysiące godzin, które Członkowie spędzają w warsztacie oraz przy pracach projektowych i wykonawczych. Realizacja projektu jest możliwa dzięki wsparciu Politechniki Wrocławskiej, Miasta Wrocław, Fundacji Manus oraz około 150 partnerów – firm i instytucji z całej Europy.",
-    "photoAlt": "Zespół z pucharem, banerem PWR Racing Team i polską flagą przed garażem na zawodach"
-  },
-  "garage": {
-    "title": "Garaż",
-    "paragraph": "Przy ulicy Sopockiej 16, w spokojnej okolicy Wrocławia, znajdują się nasze warsztaty – garaże, w których z pasją i zaangażowaniem pracujemy nad naszymi bolidami. Te sześć przestronnych garaży to nasza strefa kreatywności i innowacji, gdzie każdego dnia Zespół PWR Racing Team stawia czoła nowym wyzwaniom inżynieryjnym. Każdy z garaży jest dostosowany do specyficznych potrzeb naszych Działów, zapewniając optymalne warunki do pracy nad zawieszeniem, aerodynamiką, elektroniką czy systemami autonomicznymi naszych bolidów. Przestrzeń ta nie tylko sprzyja rozwojowi technologicznemu, ale również stanowi miejsce integracji Zespołu, wymiany wiedzy i wspólnego rozwiązywania problemów.",
-    "address": "ul. Sopocka 16, Wrocław",
-    "contact": "Kontakt"
+    "formulaStudent": "Formula Student"
   },
   "departmentsAbout": {
     "title": "3 PIONY, 16 PODPROJEKTÓW",
@@ -292,14 +262,6 @@
       "events": {
         "value": "7",
         "label": "konkurencji"
-      },
-      "classes": {
-        "value": "EV · CV",
-        "label": "klasy bolidów"
-      },
-      "driverless": {
-        "value": "DV",
-        "label": "kategoria autonomiczna"
       }
     }
   },
@@ -397,36 +359,6 @@
       "zoomOut": "Oddal"
     }
   },
-  "teamPage": {
-    "doBolidu": "Do bolidu",
-    "zadzwon": "Zadzwoń do mnie!",
-    "napisz": "Napisz do mnie!",
-    "team": "Zespół",
-    "teamDescription": "PWR Racing Team – Najlepszy, Najstarszy oraz Najbardziej Utytułowany Zespół Formula Student w Polsce",
-    "raceSeries": "SERIA WYŚCIGÓW",
-    "raceSeriesDescription": "Uczestnik międzynarodowych zawodów Formula Student w takich krajach, jak: Niemcy, Czechy, Austria, Węgry, Holandia, Polska i inne.",
-    "location": "LOKALIZACJA",
-    "locationDescription": " POLSKA",
-    "members": "CZŁONKÓW",
-    "projects": "PROJEKTÓW",
-    "achievements": "OSIĄGNIĘĆ",
-    "meetOurTeam": "POZNAJ NASZ ZESPÓŁ",
-    "meetOurTeamDescription": "Jesteśmy najstarszym i najbardziej utytułowanym zespołem <link>Formuły Student</link> w Polsce. Obecnie posiadamy tytuł najlepszego zespołu w kraju, zajmując 1. miejsce w Polsce i 33. miejsce na świecie. Działamy przy Politechnice Wrocławskiej nieprzerwanie od 2009 roku. Nasz zespół tworzy około 90 studentów i studentek z różnych wrocławskich uczelni, którzy co roku projektują i budują bolidy wyścigowe, a następnie startują w prestiżowych zawodach na całym świecie.",
-    "teamHistory": "HISTORIA ZESPOŁU",
-    "getToKnowUs": "POZNAJ NAS",
-    "getToKnowUsDescription1": "PWR Racing Team to Zespół studentów Politechniki Wrocławskiej, działający nieprzerwanie od 2009 roku. Każdego roku projektujemy i budujemy nowy bolid wyścigowy – do tej pory stworzyliśmy 12 konstrukcji spalinowych oraz trzy bolidy elektryczne z systemami jazdy autonomicznej.",
-    "getToKnowUsDescription2": "Obecnie pracujemy nad szesnastą konstrukcją Zespołu – RT16e. W 2017 roku jako pierwszy polski Zespół zwyciężyliśmy w zawodach Formula SAE Italy. Od tego momentu nieprzerwanie utrzymujemy się w światowej czołówce. W 2021 roku zajęliśmy 1. miejsce w Polsce oraz 11. miejsce na świecie. W bieżącym sezonie ponownie jesteśmy najlepsi w kraju oraz plasujemy się na 33. miejscu w światowym rankingu spośród 448 Zespołów. Dodatkowo znajdujemy się w ścisłej czołówce trzech najlepszych Zespołów Formula Student na świecie z napędem na tylną oś.",
-    "internationalsTracksTitle": "PWR RACING TEAM NA ARENIE MIĘDZYNARODOWEJ",
-    "internationalsTracksDescription1": "PWR Racing Team nigdy nie zwalnia tempa! Nasz Zespół z sukcesami reprezentuje Politechnikę Wrocławską na międzynarodowych zawodach Formula Student. W minionym sezonie rywalizowaliśmy na torach na Węgrzech, w Holandii, Austrii oraz Czechach, gdzie nasz bolid mierzył się z najlepszymi zespołami z całej Europy.",
-    "internationalsTracksDescription2": "Dzięki ciężkiej pracy, innowacyjnym rozwiązaniom oraz doskonałej współpracy zespołowej osiągnęliśmy wysokie lokaty w klasyfikacjach generalnych. Największym osiągnięciem sezonu było zwycięstwo w zawodach Formula Student Easter, gdzie zajęliśmy 1. miejsce w klasyfikacji generalnej oraz wygraliśmy 4 z poszczególnych konkurencji.",
-    "slide1Text": "Nasz bolid RT11B dwa lata temu zadebiutował na torze w Michigan",
-    "slide2Text": "RT14e zawody we Włoszech",
-    "slide3Text": "RT11 zawody w Czechach",
-    "slide4Text": "RT14e podczas testów na torze Krzywa",
-    "joinUsLabel": "DOŁĄCZ DO PWR RACING TEAM",
-    "quote1": "PWR Racing Team oficjalnie potwierdza swoją pozycję wśród najlepszych zespołów na świecie, awansując o 95 pozycji na 33. lokatę w światowym rankingu Formula Student! Ponadto, Zespół z Politechniki Wrocławskiej klasyfikuje się na 1. miejscu w Polsce! Otrzymał on miano najlepszego, a zarazem najbardziej utytułowanego Zespołu Formula Student w kraju. Jest to historyczny wynik i dowód na to, że technologiczne ambicje i ciężka praca Członków przynoszą zauważalne efekty na arenie regionalnej, jak i międzynarodowej.",
-    "quote2": "Został zbudowany przez ponad 50 entuzjastów z Politechniki Wrocławskiej. Od samego początku w 2009 roku członkowie PWR RACING TEAM chcieli rywalizować w międzynarodowych zawodach Formula Student."
-  },
   "formulaStudent": {
     "title": "FORMUŁA STUDENT",
     "description": "Zawody Formuły Student oceniają nie tylko osiągi bolidu, ale też wiedzę inżynierską i umiejętności zarządzania. Rywalizacja toczy się w klasach EV (elektrycznej), CV (spalinowej) oraz opcjonalnie DV (autonomicznej). Zespoły zdobywają punkty w konkurencjach statycznych i dynamicznych – zwycięża ten, który zdobędzie ich najwięcej (maks. 1000). System punktacji może się nieznacznie różnić między edycjami.",
@@ -486,6 +418,197 @@
           "title": "Kontakt"
         }
       }
+    }
+  },
+  "aboutTop": {
+    "title": "POZNAJ NASZ ZESPÓŁ",
+    "lead": "Najstarszy i najbardziej utytułowany Zespół Formula Student w Polsce. Od 2009 roku co sezon budujemy bolid i startujemy z nim w międzynarodowych zawodach.",
+    "inShort": "Zespół w skrócie",
+    "history": "Historia Zespołu",
+    "more": "Więcej szczegółów",
+    "readMore": "Zobacz bolid {name}",
+    "map": "Pokaż na mapie",
+    "contact": "Kontakt",
+    "topics": {
+      "who": {
+        "title": "Kim jesteśmy",
+        "lead": "Jesteśmy kołem naukowym, w którym studenci i studentki wrocławskich uczelni co sezon projektują i budują bolid wyścigowy.",
+        "alt": "Zespół z pucharem, banerem PWR Racing Team i polską flagą przed garażem na zawodach"
+      },
+      "results": {
+        "title": "Co wygraliśmy",
+        "lead": "Cztery razy zajęliśmy 1. miejsce w klasyfikacji generalnej zawodów Formula Student.",
+        "alt": "Trofeum za 1. miejsce w Formula Student Easter 2025"
+      },
+      "garage": {
+        "title": "Gdzie pracujemy",
+        "lead": "Mamy sześć garaży przy ulicy Sopockiej 16 we Wrocławiu.",
+        "alt": "Dwóch członków Zespołu przy pracy nad elektroniką w garażu"
+      },
+      "abroad": {
+        "title": "Gdzie startujemy",
+        "lead": "W sezonie 2026 startowaliśmy na Węgrzech, w Czechach, w Niemczech i w Chorwacji.",
+        "alt": "Bolid RT14e na torze podczas zawodów we Włoszech"
+      }
+    },
+    "facts": {
+      "founded": "rok założenia",
+      "members": "studentów i studentek",
+      "garages": "garaży we Wrocławiu",
+      "inHouse": "części projektujemy sami",
+      "countries": "kraje w sezonie 2026",
+      "worldTeams": "zespołów w światowym rankingu",
+      "ordinal": "{count}."
+    },
+    "rows": {
+      "founded": {
+        "label": "Rok założenia",
+        "value": "2009"
+      },
+      "status": {
+        "label": "Status",
+        "value": "Strategiczne Koło Naukowe Politechniki Wrocławskiej"
+      },
+      "members": {
+        "label": "Członkowie",
+        "value": "{members} studentów i studentek wrocławskich uczelni"
+      },
+      "work": {
+        "label": "Nakład pracy",
+        "value": "Tysiące godzin w warsztacie i przy projektowaniu w każdym sezonie"
+      },
+      "learning": {
+        "label": "Czego uczy projekt",
+        "value": "Inżynierii i zarządzania: pracują tu przyszli inżynierowie i menedżerowie"
+      },
+      "support": {
+        "label": "Kto nas wspiera",
+        "value": "Politechnika Wrocławska, Miasto Wrocław, Fundacja Manus i około 100 partnerów z całej Europy"
+      },
+      "world": {
+        "label": "Światowy ranking",
+        "value": "{place}. miejsce"
+      },
+      "poland": {
+        "label": "Polska",
+        "value": "1. miejsce, najwyżej notowany polski Zespół"
+      },
+      "achievements": {
+        "label": "Wszystkie osiągnięcia",
+        "value": "{achievements} w międzynarodowych zawodach"
+      },
+      "address": {
+        "label": "Adres",
+        "value": "ul. Sopocka 16, 50-344 Wrocław"
+      },
+      "garages": {
+        "label": "Miejsce",
+        "value": "Każdy garaż jest przygotowany do innej pracy"
+      },
+      "areas": {
+        "label": "Stanowiska",
+        "value": "Zawieszenie, aerodynamika, elektronika i systemy autonomiczne"
+      },
+      "together": {
+        "label": "Poza budową",
+        "value": "Spotkania Zespołu, wymiana wiedzy i wspólne rozwiązywanie problemów"
+      },
+      "autonomous": {
+        "label": "Pierwsi w Polsce",
+        "value": "Ukończyliśmy wszystkie konkurencje autonomiczne"
+      },
+      "earlier": {
+        "label": "Wcześniej",
+        "value": "Holandia, Austria, Włochy, Polska i Michigan w USA"
+      }
+    },
+    "wins": {
+      "italy2017": {
+        "event": "Formula SAE Italy",
+        "note": "Pierwsze zwycięstwo polskiego Zespołu Formula Student w historii"
+      },
+      "poland2023": {
+        "event": "Formula Student Poland",
+        "note": "Pierwsza polska edycja zawodów"
+      },
+      "easter2025": {
+        "event": "Formula Student Easter",
+        "note": "Także 1. miejsca w Endurance, Efficiency, Cost and Manufacturing i Business Plan Presentation"
+      },
+      "easter2026": {
+        "event": "Formula Student Easter",
+        "note": "Także 1. miejsca w Acceleration, Autocross, Endurance i Efficiency"
+      }
+    },
+    "season": {
+      "hungary": {
+        "country": "Węgry",
+        "event": "Formula Student Easter",
+        "result": "1. miejsce w klasyfikacji generalnej"
+      },
+      "czechia": {
+        "country": "Czechy",
+        "event": "Formula Student Czech Republic",
+        "result": "5. miejsce wśród bolidów autonomicznych"
+      },
+      "germany": {
+        "country": "Niemcy",
+        "event": "Formula Student Germany",
+        "result": "2. miejsce w Business Plan Presentation"
+      },
+      "croatia": {
+        "country": "Chorwacja",
+        "event": "Formula Student Alpe Adria",
+        "result": "7. miejsce w klasyfikacji generalnej"
+      }
+    },
+    "quoteIntro": "motosport.pzm.pl o naszym awansie o 95 miejsc w światowym rankingu:",
+    "quote": "„Jest to historyczny wynik i dowód na to, że technologiczne ambicje i ciężka praca Członków przynoszą zauważalne efekty na arenie regionalnej, jak i międzynarodowej.”",
+    "timeline": {
+      "hint": "Wybierz bolid na osi albo użyj strzałek.",
+      "previous": "Poprzedni bolid",
+      "next": "Następny bolid",
+      "combustion": "Spalinowy",
+      "electric": "Elektryczny, autonomiczny",
+      "building": "W budowie",
+      "win": "1. miejsce",
+      "power": "Moc",
+      "mass": "Masa",
+      "acceleration": "0 do 100 km/h",
+      "wins": "wygrane zawody",
+      "combustionCount": "{count, plural, one {# spalinowy} few {# spalinowe} other {# spalinowych}}",
+      "electricCount": "{count, plural, one {# elektryczny} few {# elektryczne} other {# elektrycznych}}",
+      "milestones": {
+        "RT01": "Pierwszy bolid Zespołu. Koło działa od 2009 roku.",
+        "RT08": "Wygrywamy Formula SAE Italy. To pierwsze zwycięstwo polskiego Zespołu Formula Student w historii.",
+        "RT09": "2. miejsce w Formula Student Czech Republic i 3. miejsce w Formula Student Italy.",
+        "RTX": "2. miejsce w Formula Student Czech Republic.",
+        "RT11": "3. miejsce w Formula Student Czech Republic.",
+        "RT12e": "Pierwszy bolid elektryczny z jazdą autonomiczną. Przejście z silnika spalinowego zajęło nam rok.",
+        "RT11b": "Ostatni bolid spalinowy. 2. miejsce w Formula SAE Michigan w USA.",
+        "RT13e": "Wygrywamy Formula Student Poland, pierwszą polską edycję zawodów.",
+        "RT14e": "2. miejsce w Formula Student Poland.",
+        "RT15e": "Wygrywamy Formula Student Easter oraz konkurencje Endurance, Efficiency, Cost and Manufacturing i Business Plan Presentation.",
+        "RT16e": "Drugi raz wygrywamy Formula Student Easter. Pierwszy bolid z napędem na cztery koła i pierwszy polski, który ukończył wszystkie konkurencje autonomiczne.",
+        "RT17e": "Szósty bolid elektryczny. Teraz go budujemy."
+      }
+    },
+    "allResults": "Wszystkie wyniki",
+    "close": "Zamknij"
+  },
+  "aboutCta": {
+    "label": "Rekrutacja i współpraca",
+    "join": {
+      "word": "Dołącz",
+      "text": "Pracujemy w 16 podprojektach, od aerodynamiki po marketing.",
+      "statusOpen": "Rekrutacja trwa",
+      "statusFrom": "Rekrutacja rusza {date}",
+      "statusSoon": "Termin kolejnej rekrutacji podamy wkrótce"
+    },
+    "partner": {
+      "word": "Wspieraj",
+      "text": "Około 100 firm i instytucji pomaga nam budować bolidy. Ich logotypy jeżdżą z nami na międzynarodowe zawody.",
+      "status": "Miejsce na bolidzie, koszulkach i w mediach społecznościowych"
     }
   }
 }

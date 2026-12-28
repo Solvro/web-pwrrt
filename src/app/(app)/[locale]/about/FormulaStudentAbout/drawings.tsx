@@ -17,8 +17,8 @@ import type { CompetitionKey } from "./parts";
  * one on top, which leaves the two edges; so the drawings need a black background.
  */
 
-const CRIMSON = "#af1d29";
-const DIM = "#5b4a4c";
+export const CRIMSON = "#af1d29";
+export const DIM = "#5b4a4c";
 const CONE = "#8c8283";
 const LABEL = "#d9d9d9";
 const BLACK = "#000000";
@@ -93,7 +93,7 @@ function course(
 const DRAW_SECONDS = 1.8;
 
 /** The props that make a stroke draw itself in (see .fs-line), starting `delay` seconds after the rest. */
-const line = (delay = 0) => ({
+export const line = (delay = 0) => ({
   pathLength: 1,
   className: "fs-line",
   style:
@@ -101,7 +101,7 @@ const line = (delay = 0) => ({
       ? ({ transitionDelay: `${f(delay)}s` } as CSSProperties)
       : undefined,
 });
-const fade = (delay: number) => ({
+export const fade = (delay: number) => ({
   className: "fs-fade",
   style: { transitionDelay: `${delay.toFixed(2)}s` } as CSSProperties,
 });
