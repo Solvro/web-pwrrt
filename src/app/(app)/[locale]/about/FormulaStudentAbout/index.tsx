@@ -26,19 +26,20 @@ export function FormulaStudentAbout() {
     >
       <SectionLabel number={4}>{tNav("formulaStudent")}</SectionLabel>
 
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-12 lg:gap-x-12">
+      {/* two columns: the numbers stand under the title, so both sides end level */}
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-12">
         <h2 className="font-monument-extended text-2xl text-white uppercase sm:text-4xl lg:col-span-5">
           {tSection("title")}
         </h2>
-        <div className="flex flex-col gap-6 border-white/10 lg:col-span-7 lg:border-l lg:pl-12">
+        <div className="flex flex-col gap-6 border-white/10 lg:col-span-7 lg:row-span-2 lg:border-l lg:pl-12">
           <p className="text-base leading-relaxed text-white md:text-lg">
             {tSection("lead")}
           </p>
           <p className="text-base leading-relaxed text-white/60">
             {tSection("description")}
           </p>
-          <FactCells className="mt-2" />
         </div>
+        <FactCells className="self-end lg:col-span-5 lg:row-start-2" />
       </div>
 
       {GROUPS.map((group) => (
@@ -49,9 +50,11 @@ export function FormulaStudentAbout() {
           <ol>
             {COMPETITIONS.map((competition, index) =>
               competition.kind === group.kind ? (
+                // one column: the line between two competitions is the only one, so each drawing clearly
+                // belongs to the text under it
                 <li
                   key={competition.key}
-                  className="grid grid-cols-[minmax(0,1fr)] items-center gap-4 border-b border-white/10 py-8 lg:grid-cols-12 lg:gap-x-12 lg:py-16"
+                  className="grid grid-cols-[minmax(0,1fr)] items-center gap-4 border-b border-white/30 py-8 lg:grid-cols-12 lg:gap-x-12 lg:border-white/10 lg:py-16"
                 >
                   <CompetitionDrawing
                     competition={competition.key}
@@ -77,7 +80,7 @@ export function FormulaStudentAbout() {
                     <p className="text-base leading-relaxed text-white/70">
                       {t(`competitions.${competition.key}.text`)}
                     </p>
-                    <div className="grid grid-cols-2 border-t border-white/10 pt-4">
+                    <div className="grid grid-cols-2 border-white/10 lg:border-t lg:pt-4">
                       <p className="font-monument-extended text-base text-white uppercase">
                         {t(`competitions.${competition.key}.fact1`)}
                       </p>
