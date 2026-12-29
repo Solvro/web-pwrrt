@@ -14,12 +14,12 @@ import type { CompetitionKey } from "./parts";
  * the driver change) and, for the static events, a cost sheet with a nut and a bolt, a front view of the
  * suspension, a presentation screen with a stopwatch. They draw themselves in once scrolled into view
  * (.fs-drawing in globals.css). A track is two strokes of one path: a wide crimson one and a narrower black
- * one on top, which leaves the two edges; so the drawings need a black background.
+ * one on top, which leaves the two edges; so the drawings need a black background. No cones and no
+ * measurements on them: the numbers stand in the text beside, only the endurance distance is in the drawing.
  */
 
 export const CRIMSON = "#af1d29";
 export const DIM = "#5b4a4c";
-const CONE = "#8c8283";
 const LABEL = "#d9d9d9";
 const BLACK = "#000000";
 
@@ -31,28 +31,14 @@ type Step = { straight: number } | { turn: number; radius: number };
 
 /**
  * A course driven like a car: straights and arcs (`turn` in degrees, positive to the right), from `start`
- * heading `heading` degrees (0 = right, 90 = down). Returns the SVG path and cones along both edges.
+ * heading right. Returns the SVG path along the middle of the track.
  */
-function course(
-  start: { x: number; y: number },
-  heading: number,
-  steps: Step[],
-  { width, spacing }: { width: number; spacing: number },
-) {
+function course(start: { x: number; y: number }, steps: Step[]) {
   let { x, y } = start;
-  let h = heading;
+  let h = 0;
   let d = `M${f(x)} ${f(y)}`;
-  // points every unit along the middle of the track, with the heading there
-  const middle: { x: number; y: number; h: number }[] = [];
   for (const step of steps) {
     if ("straight" in step) {
-      for (let s = 0; s < step.straight; s += 1) {
-        middle.push({
-          x: x + Math.cos(rad(h)) * s,
-          y: y + Math.sin(rad(h)) * s,
-          h,
-        });
-      }
       x += Math.cos(rad(h)) * step.straight;
       y += Math.sin(rad(h)) * step.straight;
       d += ` L${f(x)} ${f(y)}`;
@@ -60,34 +46,13 @@ function course(
       const sign = Math.sign(step.turn);
       const cx = x + Math.cos(rad(h + sign * 90)) * step.radius;
       const cy = y + Math.sin(rad(h + sign * 90)) * step.radius;
-      const length = (Math.abs(step.turn) / 180) * Math.PI * step.radius;
-      for (let s = 0; s < length; s += 1) {
-        const a = h + (step.turn * s) / length;
-        middle.push({
-          x: cx + Math.cos(rad(a - sign * 90)) * step.radius,
-          y: cy + Math.sin(rad(a - sign * 90)) * step.radius,
-          h: a,
-        });
-      }
       h += step.turn;
       x = cx + Math.cos(rad(h - sign * 90)) * step.radius;
       y = cy + Math.sin(rad(h - sign * 90)) * step.radius;
       d += ` A${f(step.radius)} ${f(step.radius)} 0 ${Math.abs(step.turn) > 180 ? "1" : "0"} ${sign > 0 ? "1" : "0"} ${f(x)} ${f(y)}`;
     }
   }
-  const cones: { x: string; y: string; at: number }[] = [];
-  const offset = width / 2 + 5;
-  for (let index = 0; index < middle.length; index += spacing) {
-    const point = middle[index];
-    for (const side of [-1, 1]) {
-      cones.push({
-        x: f(point.x + Math.cos(rad(point.h + 90)) * offset * side),
-        y: f(point.y + Math.sin(rad(point.h + 90)) * offset * side),
-        at: index / middle.length,
-      });
-    }
-  }
-  return { d, cones, end: { x, y, h } };
+  return d;
 }
 
 const DRAW_SECONDS = 1.8;
@@ -113,49 +78,6 @@ function Track({ d, width }: { d: string; width: number }) {
       <path d={d} {...line()} stroke={CRIMSON} strokeWidth={width + 3} />
       <path d={d} {...line()} stroke={BLACK} strokeWidth={width} />
     </>
-  );
-}
-
-function Cones({ cones }: { cones: { x: string; y: string; at: number }[] }) {
-  return cones.map((cone) => (
-    <circle
-      key={`${cone.x} ${cone.y}`}
-      cx={cone.x}
-      cy={cone.y}
-      r={2.2}
-      fill={CONE}
-      {...fade(0.2 + cone.at * DRAW_SECONDS)}
-    />
-  ));
-}
-
-function Label({
-  x,
-  y,
-  size = 14,
-  anchor = "middle",
-  delay = DRAW_SECONDS * 0.8,
-  children,
-}: {
-  x: number;
-  y: number;
-  size?: number;
-  anchor?: "start" | "middle" | "end";
-  delay?: number;
-  children: ReactNode;
-}) {
-  return (
-    <text
-      x={x}
-      y={y}
-      fill={LABEL}
-      fontSize={size}
-      textAnchor={anchor}
-      className="font-monument-extended fs-fade uppercase"
-      style={{ transitionDelay: `${f(delay)}s` }}
-    >
-      {children}
-    </text>
   );
 }
 
@@ -195,45 +117,13 @@ function Chequer({
   return <g {...fade(delay)}>{squares}</g>;
 }
 
-/** Dimension line with 45-degree ticks at both ends, like on a technical drawing. */
-function Dimension({
-  from,
-  to,
-  y,
-  delay = DRAW_SECONDS * 0.6,
-}: {
-  from: number;
-  to: number;
-  y: number;
-  delay?: number;
-}) {
-  return (
-    <g stroke={DIM} strokeWidth={1.2}>
-      <path d={`M${f(from)} ${f(y)} H${f(to)}`} {...line(delay)} />
-      <path
-        d={`M${f(from - 6)} ${f(y + 6)} L${f(from + 6)} ${f(y - 6)}`}
-        {...line(delay)}
-      />
-      <path
-        d={`M${f(to - 6)} ${f(y + 6)} L${f(to + 6)} ${f(y - 6)}`}
-        {...line(delay)}
-      />
-    </g>
-  );
-}
-
 // ---------------------------------------------------------------------------------------------------------
 // the four dynamic events: tracks from above
 
-function Acceleration({ fact1, fact2 }: Facts) {
-  const track = course({ x: 50, y: 180 }, 0, [{ straight: 540 }], {
-    width: 64,
-    spacing: 45,
-  });
+function Acceleration() {
   return (
     <>
-      <Track d={track.d} width={64} />
-      <Cones cones={track.cones} />
+      <Track d="M50 180 H590" width={64} />
       <path d="M50 146 V214" stroke={CRIMSON} strokeWidth={1.5} {...line()} />
       <Chequer x={548} y={148} across={4} size={16} />
       {/* the car on the start line, from above */}
@@ -249,58 +139,17 @@ function Acceleration({ fact1, fact2 }: Facts) {
         <path d="M32 -13 h10 v5 h-10 z M32 8 h10 v5 h-10 z" {...line(0.2)} />
         <path d="M46 -13 h4 v26 h-4 z" {...line(0.1)} />
       </g>
-      {/* two attempts: two arrows along the straight */}
-      <g stroke={DIM} strokeWidth={1.2}>
-        <path d="M70 84 H330 M322 76 L330 84 L322 92" {...line(0.3)} />
-        <path d="M70 108 H330 M322 100 L330 108 L322 116" {...line(0.5)} />
-      </g>
-      <Label x={348} y={101} size={13} anchor="start">
-        {fact2}
-      </Label>
-      {/* 75 m */}
-      <g stroke={DIM} strokeWidth={1.2}>
-        <path d="M50 218 V292 M590 218 V292" {...line(0.6)} />
-      </g>
-      <Dimension from={50} to={590} y={284} />
-      <Label x={320} y={270} size={16}>
-        {fact1}
-      </Label>
     </>
   );
 }
 
 function SkidPad() {
   // to scale, 12 units a metre: circle centres 18.25 m apart, the 3 m lane between 15.25 m and 21.25 m circles
-  const left = { x: 210.5, y: 180 };
-  const right = { x: 429.5, y: 180 };
   const r = 109.5;
   // the right circle clockwise from the middle, then the left one anticlockwise, like the cars drive them
   const rightLoop = `M320 180 A${f(r)} ${f(r)} 0 1 1 539 180 A${f(r)} ${f(r)} 0 1 1 320 180`;
   const leftLoop = `M320 180 A${f(r)} ${f(r)} 0 1 0 101 180 A${f(r)} ${f(r)} 0 1 0 320 180`;
   const lane = "M320 345 V15";
-  const cones: { x: string; y: string; at: number }[] = [];
-  for (const centre of [left, right]) {
-    const other = centre === left ? right : left;
-    for (let a = 0; a < 360; a += 20) {
-      cones.push({
-        x: f(centre.x + Math.cos(rad(a)) * 88),
-        y: f(centre.y + Math.sin(rad(a)) * 88),
-        at: a / 360,
-      });
-    }
-    for (let a = 0; a < 360; a += 12) {
-      const x = centre.x + Math.cos(rad(a)) * 131;
-      const y = centre.y + Math.sin(rad(a)) * 131;
-      // not inside the other circle's lane, and not on the way in and out
-      if (
-        Math.hypot(x - other.x, y - other.y) < 131 ||
-        Math.abs(x - 320) < 24
-      ) {
-        continue;
-      }
-      cones.push({ x: f(x), y: f(y), at: a / 360 });
-    }
-  }
   return (
     <>
       {/* all the wide strokes first, then all the narrow ones: the lanes merge where they cross */}
@@ -310,7 +159,6 @@ function SkidPad() {
       {[lane, rightLoop, leftLoop].map((d) => (
         <path key={d} d={d} {...line()} stroke={BLACK} strokeWidth={36} />
       ))}
-      <Cones cones={cones} />
       {/* which way round: right circle clockwise, left one anticlockwise */}
       <g stroke={DIM} strokeWidth={1.5} fill="none">
         <path d="M424 64 L431 70.5 L424 77" {...line(0.8)} />
@@ -324,77 +172,66 @@ function SkidPad() {
 }
 
 function Autocross() {
-  const track = course(
-    { x: 40, y: 312 },
-    0,
-    [
-      { straight: 30 },
-      { turn: -35, radius: 34 },
-      { turn: 70, radius: 34 },
-      { turn: -70, radius: 34 },
-      { turn: 70, radius: 34 },
-      { turn: -35, radius: 34 },
-      { straight: 30 },
-      { turn: -90, radius: 45 },
-      { straight: 20 },
-      { turn: 90, radius: 35 },
-      { straight: 100 },
-      { turn: 90, radius: 30 },
-      { turn: -180, radius: 26 },
-      { straight: 130 },
-      { turn: -90, radius: 40 },
-      { straight: 60 },
-      { turn: -45, radius: 30 },
-      { straight: 30 },
-      { turn: 45, radius: 30 },
-      { straight: 160 },
-      { turn: -90, radius: 40 },
-      { straight: 40 },
-      { turn: 90, radius: 34 },
-      // back round to the start: one closed lap
-      { straight: 80.4 },
-      { turn: -180, radius: 43.6 },
-    ],
-    { width: 22, spacing: 20 },
-  );
+  const track = course({ x: 40, y: 312 }, [
+    { straight: 30 },
+    { turn: -35, radius: 34 },
+    { turn: 70, radius: 34 },
+    { turn: -70, radius: 34 },
+    { turn: 70, radius: 34 },
+    { turn: -35, radius: 34 },
+    { straight: 30 },
+    { turn: -90, radius: 45 },
+    { straight: 20 },
+    { turn: 90, radius: 35 },
+    { straight: 100 },
+    { turn: 90, radius: 30 },
+    { turn: -180, radius: 26 },
+    { straight: 130 },
+    { turn: -90, radius: 40 },
+    { straight: 60 },
+    { turn: -45, radius: 30 },
+    { straight: 30 },
+    { turn: 45, radius: 30 },
+    { straight: 160 },
+    { turn: -90, radius: 40 },
+    { straight: 40 },
+    { turn: 90, radius: 34 },
+    // back round to the start: one closed lap
+    { straight: 80.4 },
+    { turn: -180, radius: 43.6 },
+  ]);
   return (
     <g transform="translate(36 -32) scale(1.104)">
-      <Track d={`${track.d} Z`} width={22} />
-      <Cones cones={track.cones} />
+      <Track d={`${track} Z`} width={22} />
       {/* start and finish on the same line */}
       <Chequer x={50} y={300.9} across={3} size={7.4} />
     </g>
   );
 }
 
-function Endurance({ fact1, fact2 }: Facts) {
-  const track = course(
-    { x: 200, y: 300 },
-    0,
-    [
-      { straight: 260 },
-      { turn: -90, radius: 60 },
-      { straight: 40 },
-      { turn: -45, radius: 40 },
-      { straight: 40 },
-      { turn: 45, radius: 40 },
-      { straight: 20 },
-      { turn: -90, radius: 50 },
-      { straight: 180 },
-      { turn: -90, radius: 40 },
-      { straight: 30 },
-      { turn: 90, radius: 30 },
-      { straight: 40 },
-      { turn: -90, radius: 40 },
-      { straight: 60 },
-      { turn: -90, radius: 55 },
-      { straight: 56.7 },
-    ],
-    { width: 22, spacing: 30 },
-  );
+function Endurance({ distance }: { distance: string }) {
+  const track = course({ x: 200, y: 300 }, [
+    { straight: 260 },
+    { turn: -90, radius: 60 },
+    { straight: 40 },
+    { turn: -45, radius: 40 },
+    { straight: 40 },
+    { turn: 45, radius: 40 },
+    { straight: 20 },
+    { turn: -90, radius: 50 },
+    { straight: 180 },
+    { turn: -90, radius: 40 },
+    { straight: 30 },
+    { turn: 90, radius: 30 },
+    { straight: 40 },
+    { turn: -90, radius: 40 },
+    { straight: 60 },
+    { turn: -90, radius: 55 },
+    { straight: 56.7 },
+  ]);
   return (
     <g transform="translate(-29.6 -18.4) scale(1.15)">
-      <Track d={`${track.d} Z`} width={22} />
+      <Track d={`${track} Z`} width={22} />
       {/* the pit lane inside the main straight, with the box for the driver change */}
       <path
         d="M236 289 L258 267 H394 L416 289"
@@ -408,12 +245,17 @@ function Endurance({ fact1, fact2 }: Facts) {
         {...fade(DRAW_SECONDS)}
       />
       <Chequer x={150} y={289} across={3} size={7.4} />
-      <Label x={330} y={248} size={9.5}>
-        {fact2}
-      </Label>
-      <Label x={304} y={178} size={26}>
-        {fact1}
-      </Label>
+      <text
+        x={304}
+        y={178}
+        fill={LABEL}
+        fontSize={26}
+        textAnchor="middle"
+        className="font-monument-extended fs-fade uppercase"
+        style={{ transitionDelay: `${f(DRAW_SECONDS * 0.8)}s` }}
+      >
+        {distance}
+      </text>
     </g>
   );
 }
@@ -496,7 +338,7 @@ function Engineering() {
       {/* the ground and the car's centre line */}
       <path d="M40 320 H600" stroke={DIM} strokeWidth={1.2} {...line()} />
       <path
-        d="M150 60 V334"
+        d="M150 60 V320"
         stroke={DIM}
         strokeWidth={1}
         strokeDasharray="14 4 2 4"
@@ -543,16 +385,11 @@ function Engineering() {
           <circle key={`${f(x)} ${f(y)}`} cx={x} cy={y} r={4} />
         ))}
       </g>
-      {/* half the track, from the centre line to the middle of the tyre */}
-      <g stroke={DIM} strokeWidth={1.2}>
-        <path d="M491 322 V348" {...line(0.8)} />
-      </g>
-      <Dimension from={150} to={491} y={340} delay={1} />
     </>
   );
 }
 
-function Business({ fact1 }: Facts) {
+function Business() {
   const bars = [
     [160, 30],
     [200, 52],
@@ -618,19 +455,14 @@ function Business({ fact1 }: Facts) {
           {...line(0.3)}
         />
       </g>
-      <Label x={510} y={222} size={14}>
-        {fact1}
-      </Label>
     </>
   );
 }
 
-interface Facts {
-  fact1: string;
-  fact2: string;
-}
-
-const PICTURES: Record<CompetitionKey, (facts: Facts) => ReactNode> = {
+const PICTURES: Record<
+  CompetitionKey,
+  (props: { distance: string }) => ReactNode
+> = {
   acceleration: Acceleration,
   skidPad: SkidPad,
   autocross: Autocross,
@@ -645,12 +477,12 @@ const PICTURES: Record<CompetitionKey, (facts: Facts) => ReactNode> = {
  * and the text follows close underneath on phones.
  */
 const CROP: Record<CompetitionKey, [number, number]> = {
-  acceleration: [64, 240],
+  acceleration: [138, 84],
   skidPad: [8, 344],
-  autocross: [22, 316],
+  autocross: [25, 322],
   endurance: [12, 336],
   cost: [28, 304],
-  engineering: [48, 308],
+  engineering: [52, 276],
   business: [28, 310],
 };
 
@@ -696,10 +528,7 @@ export function CompetitionDrawing({
       aria-hidden="true"
       className={cn("fs-drawing h-auto w-full", className)}
     >
-      <Picture
-        fact1={t(`${competition}.fact1`)}
-        fact2={t(`${competition}.fact2`)}
-      />
+      <Picture distance={t("endurance.fact1")} />
     </svg>
   );
 }
