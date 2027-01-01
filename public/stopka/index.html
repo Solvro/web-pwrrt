@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stopka mailowa PWRRT</title>
+    <meta
+      name="description"
+      content="Generator stopki mailowej dla członków PWR Racing Team."
+    />
+    <meta name="robots" content="noindex" />
+    <style>
+      @font-face {
+        font-family: Monument;
+        src: url(/fonts/MonumentExtended-Ultrabold.otf);
+        font-display: swap;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        color-scheme: dark;
+        background: #110f0f;
+        color: #f5f3f3;
+        font:
+          16px/1.55 "Open Sans",
+          "Segoe UI",
+          system-ui,
+          Arial,
+          sans-serif;
+        overflow-x: clip;
+      }
+      .band {
+        padding: clamp(28px, 4vw, 56px) max(5vw, 16px);
+      }
+      .band > * {
+        max-width: 1180px;
+        margin-inline: auto;
+      }
+      h1,
+      h2,
+      .main {
+        font-family: Monument, "Arial Black", sans-serif;
+        font-weight: 400;
+        text-transform: uppercase;
+      }
+      h1 {
+        font-size: clamp(26px, 4.6vw, 46px);
+        line-height: 1.08;
+        margin-block: 0 12px;
+      }
+      h2 {
+        font-size: clamp(18px, 2.4vw, 24px);
+        line-height: 1.2;
+        margin-block: 0 24px;
+      }
+      .lead {
+        margin-block: 0 32px;
+        color: #cbc5c5;
+      }
+      .tool {
+        display: grid;
+        grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+        gap: 40px;
+        align-items: start;
+      }
+      form {
+        display: grid;
+        gap: 18px;
+      }
+      label {
+        display: block;
+        font-size: 14px;
+        color: #cbc5c5;
+        margin-bottom: 6px;
+      }
+      input[type="text"],
+      input[type="email"],
+      input[type="tel"] {
+        width: 100%;
+        height: 48px;
+        padding: 0 14px;
+        font: inherit;
+        color: #fff;
+        background: #000;
+        border: 1px solid #4a4545;
+        border-radius: 0;
+      }
+      input::placeholder {
+        color: #8f8888;
+      }
+      input[aria-invalid="true"] {
+        border-color: #ff6b80;
+      }
+      .check {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        margin: 0;
+        font-size: 15px;
+        color: #f5f3f3;
+        min-height: 44px;
+        cursor: pointer;
+      }
+      .check input {
+        width: 20px;
+        height: 20px;
+        margin: 2px 0 0;
+        accent-color: #d41e3e;
+        flex: none;
+      }
+      button,
+      .btn {
+        min-height: 48px;
+        padding: 12px 20px;
+        border: 1px solid #6b6464;
+        border-radius: 0;
+        background: none;
+        color: #fff;
+        font:
+          600 15px/1.4 "Open Sans",
+          "Segoe UI",
+          system-ui,
+          sans-serif;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        text-align: center;
+      }
+      .main {
+        background: #af1d29;
+        border-color: #af1d29;
+        font-size: 15px;
+      }
+      .main:hover {
+        background: #c92233;
+      }
+      button:not(.main):hover,
+      .btn:hover {
+        border-color: #fff;
+      }
+      :focus-visible {
+        outline: 3px solid #fff;
+        outline-offset: 2px;
+      }
+      #status {
+        margin: 0;
+        min-height: 25px;
+        font-size: 15px;
+      }
+      #status.err {
+        color: #ff8a9b;
+      }
+      .mail {
+        background: #fff;
+        color: #222;
+      }
+      .mail header {
+        background: #2b2727;
+        color: #fff;
+        padding: 10px 20px;
+        font-size: 14px;
+      }
+      .mail dl {
+        margin: 0;
+        padding: 0 20px;
+        font-size: 14px;
+      }
+      .mail dl div {
+        padding: 9px 0;
+        border-bottom: 1px solid #e4e0e0;
+        color: #5c5656;
+      }
+      .mail p {
+        margin: 0;
+        padding: 20px 20px 24px;
+        font:
+          13px/1.5 Arial,
+          sans-serif;
+        color: #000;
+      }
+      #preview {
+        padding: 0 20px 32px;
+        overflow-x: auto;
+      }
+      .steps {
+        background: #1f0409;
+      }
+      ol {
+        list-style: none;
+        padding: 0;
+        margin-block: 0;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 32px;
+        counter-reset: n;
+      }
+      li {
+        counter-increment: n;
+      }
+      li::before {
+        content: counter(n);
+        display: block;
+        font:
+          400 30px/1 Monument,
+          "Arial Black",
+          sans-serif;
+        color: #ff6b80;
+        margin-bottom: 14px;
+      }
+      li b {
+        display: block;
+        margin-bottom: 6px;
+      }
+      li .btn {
+        margin-top: 14px;
+      }
+      .other {
+        margin-block: 32px 0;
+        color: #d9d0d2;
+        max-width: 1180px;
+      }
+      @media (max-width: 960px) {
+        .tool {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        form {
+          grid-template-columns: repeat(
+            auto-fit,
+            minmax(min(260px, 100%), 1fr)
+          );
+        }
+        .check,
+        .acts,
+        #status {
+          grid-column: 1 / -1;
+        }
+        ol {
+          grid-template-columns: repeat(
+            auto-fit,
+            minmax(min(240px, 100%), 1fr)
+          );
+        }
+      }
+      .acts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .acts .main {
+        flex: 1 1 200px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="band">
+        <h1>Stopka mailowa</h1>
+        <p class="lead">
+          Wpisz swoje dane, skopiuj stopkę i wklej ją w ustawieniach Gmaila.
+        </p>
+        <div class="tool">
+          <form id="form" novalidate>
+            <div>
+              <label for="name">Imię i nazwisko</label
+              ><input
+                type="text"
+                id="name"
+                autocomplete="name"
+                placeholder="Jan Kowalski"
+              />
+            </div>
+            <div>
+              <label for="role">Funkcja w zespole</label
+              ><input type="text" id="role" placeholder="Mechanical Engineer" />
+            </div>
+            <div>
+              <label for="mail">Mail zespołowy</label
+              ><input
+                type="email"
+                id="mail"
+                autocomplete="email"
+                placeholder="jan.kowalski.pwrrt@gmail.com"
+              />
+            </div>
+            <div>
+              <label for="phone">Telefon (opcjonalnie)</label
+              ><input
+                type="tel"
+                id="phone"
+                autocomplete="tel"
+                placeholder="+48 123 456 789"
+              />
+            </div>
+            <label class="check"
+              ><input type="checkbox" id="note" checked /><span
+                >Dodaj prośbę o „Odpowiedz wszystkim” (do maili z
+                partnerami)</span
+              ></label
+            >
+            <div class="acts">
+              <button class="main" type="submit">Kopiuj stopkę</button>
+              <button type="button" id="code">Kopiuj kod HTML</button>
+            </div>
+            <p id="status" role="status"></p>
+          </form>
+          <div class="mail">
+            <header>Nowa wiadomość</header>
+            <dl>
+              <div>Do: partner@firma.pl</div>
+              <div>Temat: Współpraca z PWR Racing Team</div>
+            </dl>
+            <p>
+              Dzień dobry,<br />tak będzie wyglądać Twoja stopka pod treścią
+              maila.
+            </p>
+            <div id="preview"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band steps">
+        <h2>Jak wkleić stopkę w Gmailu</h2>
+        <ol>
+          <li>
+            <b>Otwórz ustawienia</b>Na komputerze, na koncie zespołowym: koło
+            zębate, „Zobacz wszystkie ustawienia”, zakładka „Ogólne”.<br /><a
+              class="btn"
+              href="https://mail.google.com/mail/#settings/general"
+              target="_blank"
+              rel="noopener"
+              >Ustawienia Gmaila</a
+            >
+          </li>
+          <li>
+            <b>Wklej podpis</b>W sekcji „Podpis” utwórz nowy, usuń starą stopkę
+            i wklej tę: Ctrl+V, a na Macu Cmd+V.
+          </li>
+          <li>
+            <b>Ustaw jako domyślny</b>Pod okienkiem wybierz ten podpis dla
+            nowych e-maili i dla odpowiedzi.
+          </li>
+          <li>
+            <b>Zapisz zmiany</b>Przycisk jest na samym dole strony. Potem wyślij
+            do siebie maila testowego.
+          </li>
+        </ol>
+        <p class="other">
+          Używasz innego programu, np. Thunderbirda? Kliknij „Kopiuj kod HTML” i
+          wklej kod w polu podpisu z włączoną obsługą HTML.
+        </p>
+      </section>
+    </main>
+
+    <script>
+      {
+        // Folder with the images on the public server. Every sent e-mail loads them from here,
+        // so once the footers are in use, do not move, rename or delete these files.
+        const HOST = "https://racing-pwr.pl/stopka/";
+
+        const SITE = "https://racing-pwr.pl/";
+        const TEAM = "PWR Racing Team";
+        const ADDRESS = "ul. Sopocka 16, 50-344 Wrocław";
+        const SOCIALS = [
+          ["facebook", "Facebook", "https://www.facebook.com/PWRRacingTeam"],
+          [
+            "instagram",
+            "Instagram",
+            "https://www.instagram.com/pwrracingteam/",
+          ],
+          [
+            "linkedin",
+            "LinkedIn",
+            "https://www.linkedin.com/company/pwr-racing-team/",
+          ],
+          ["youtube", "YouTube", "https://www.youtube.com/@PWRRacingTeam"],
+        ];
+        const NOTE =
+          "W celu usprawnienia naszej komunikacji, przy odpowiadaniu na tę wiadomość bardzo proszę o korzystanie z opcji 'Odpowiedz wszystkim'.";
+        const CLOSING = "Z poważaniem,";
+
+        const $ = (id) => document.getElementById(id);
+        const FIELDS = ["name", "role", "mail", "phone"];
+        const KEY = "pwrrt-stopka-v2";
+        const esc = (s) =>
+          String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+        // Tables and inline styles only: mail clients ignore almost everything else.
+        function footer(d, base) {
+          const font = "font-family:Arial,Helvetica,sans-serif;color:#000000;";
+          const table =
+            '<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse"';
+          const img = (file, w, h, alt) =>
+            `<img src="${base}${file}.png" width="${w}" height="${h}" alt="${alt}" style="display:block;border:0">`;
+          const a = (href, inner) =>
+            `<a href="${esc(href)}" style="color:#000000;text-decoration:none">${inner}</a>`;
+          const contact = [
+            ["mail", a("mailto:" + d.mail, esc(d.mail))],
+            d.phone && [
+              "telefon",
+              a("tel:" + d.phone.replace(/[^\d+]/g, ""), esc(d.phone)),
+            ],
+            ["adres", esc(ADDRESS)],
+            ["link", a(SITE, "<b>racing-pwr.pl</b>")],
+          ].filter(Boolean);
+          return (
+            `<div style="${font}font-size:12px;line-height:14px">${d.note ? `<i>${esc(NOTE)}</i><br>` : ""}${CLOSING}</div>` +
+            `${table}><tr>` +
+            `<td valign="top" style="padding:0 30px 0 0"><a href="${SITE}">${img("logo", 176, 42, TEAM)}</a></td>` +
+            `<td valign="top">${table} width="243">` +
+            `<tr><td style="${font}font-size:14px;line-height:18px;padding:0 0 16px 1px;white-space:nowrap"><b>${esc(d.name)}</b><br>${esc(d.role)}<br>${TEAM}</td></tr>` +
+            `<tr><td style="border-top:3px solid #D41E3E;border-bottom:3px solid #D41E3E;padding:15px 0">${table}>` +
+            contact
+              .map(
+                ([icon, text]) =>
+                  `<tr><td height="23" style="padding:0 8px 0 2px">${img(icon, 17, 17, "")}</td><td style="${font}font-size:14px;line-height:23px;white-space:nowrap">${text}</td></tr>`,
+              )
+              .join("") +
+            `</table></td></tr>` +
+            `<tr><td style="padding:23px 0 0 3px">${table}><tr>` +
+            SOCIALS.map(
+              ([icon, label, href]) =>
+                `<td style="padding:0 11px 0 0"><a href="${href}">${img(icon, 25, 24, label)}</a></td>`,
+            ).join("") +
+            `</tr></table></td></tr>` +
+            `</table></td></tr></table>`
+          );
+        }
+
+        const plain = (d) =>
+          [
+            d.note && NOTE,
+            CLOSING,
+            "",
+            d.name,
+            d.role,
+            TEAM,
+            "",
+            d.mail,
+            d.phone,
+            ADDRESS,
+            "racing-pwr.pl",
+          ]
+            .filter((l) => l || l === "")
+            .join("\n");
+
+        const read = () => ({
+          ...Object.fromEntries(FIELDS.map((f) => [f, $(f).value.trim()])),
+          note: $("note").checked,
+        });
+
+        // The preview fills empty fields with the example from the placeholder.
+        function draw() {
+          const d = read();
+          const blank = !d.name && !d.role && !d.mail && !d.phone;
+          for (const f of ["name", "role", "mail"]) d[f] ||= $(f).placeholder;
+          if (blank) d.phone = $("phone").placeholder;
+          $("preview").innerHTML = footer(d, "");
+        }
+
+        function save() {
+          try {
+            localStorage.setItem(KEY, JSON.stringify({ ...read(), ownMail }));
+          } catch {}
+        }
+
+        function say(text, err) {
+          $("status").textContent = text;
+          $("status").className = err ? "err" : "";
+        }
+
+        // "Łukasz Żak" -> lukasz.zak.pwrrt@gmail.com, until someone types their own address.
+        let ownMail = false;
+        const mailFrom = (name) => {
+          const parts = name
+            .toLowerCase()
+            .replace(/ł/g, "l")
+            .normalize("NFD")
+            .replace(/[^a-z\s-]/g, "")
+            .trim()
+            .split(/\s+/)
+            .filter(Boolean);
+          return parts.length > 1 ? parts.join(".") + ".pwrrt@gmail.com" : "";
+        };
+
+        const tidyPhone = (p) => {
+          const n = p
+            .replace(/[^\d+]/g, "")
+            .replace(/^(\+|00)?48(?=\d{9}$)/, "");
+          return /^\d{9}$/.test(n)
+            ? "+48 " + n.replace(/(\d{3})(\d{3})(\d{3})/, "$1 $2 $3")
+            : p.trim();
+        };
+
+        function check() {
+          const d = read();
+          const bad = {
+            name: !d.name && "Wpisz imię i nazwisko.",
+            role: !d.role && "Wpisz funkcję w zespole.",
+            mail: !/^\S+@\S+\.\S+$/.test(d.mail) && "Sprawdź adres mailowy.",
+          };
+          for (const f in bad) $(f).setAttribute("aria-invalid", !!bad[f]);
+          const first = Object.keys(bad).find((f) => bad[f]);
+          if (!first) return d;
+          say(bad[first], true);
+          $(first).focus();
+          return null;
+        }
+
+        // Older browsers: select a hidden copy of the footer and copy the selection.
+        function copyBySelection(html) {
+          const box = document.createElement("div");
+          box.contentEditable = "true";
+          box.style.cssText =
+            "position:fixed;left:-9999px;top:0;background:#fff";
+          box.innerHTML = html;
+          document.body.append(box);
+          const sel = getSelection();
+          sel.removeAllRanges();
+          const range = document.createRange();
+          range.selectNodeContents(box);
+          sel.addRange(range);
+          let ok = false;
+          try {
+            ok = document.execCommand("copy");
+          } catch {}
+          sel.removeAllRanges();
+          box.remove();
+          return ok;
+        }
+
+        async function copyFooter() {
+          const d = check();
+          if (!d) return;
+          const html = footer(d, HOST);
+          let ok = false;
+          try {
+            await navigator.clipboard.write([
+              new ClipboardItem({
+                "text/html": new Blob([html], { type: "text/html" }),
+                "text/plain": new Blob([plain(d)], { type: "text/plain" }),
+              }),
+            ]);
+            ok = true;
+          } catch {
+            ok = copyBySelection(html);
+          }
+          ok
+            ? say("Skopiowano. Teraz wklej stopkę w ustawieniach Gmaila.")
+            : say(
+                "Przeglądarka zablokowała kopiowanie. Otwórz stronę w Chrome i spróbuj ponownie.",
+                true,
+              );
+        }
+
+        async function copyCode() {
+          const d = check();
+          if (!d) return;
+          try {
+            await navigator.clipboard.writeText(footer(d, HOST));
+            say("Skopiowano kod HTML stopki.");
+          } catch {
+            say(
+              "Przeglądarka zablokowała kopiowanie. Otwórz stronę w Chrome i spróbuj ponownie.",
+              true,
+            );
+          }
+        }
+
+        try {
+          const old = JSON.parse(localStorage.getItem(KEY));
+          if (old) {
+            for (const f of FIELDS) $(f).value = old[f] || "";
+            $("note").checked = old.note !== false;
+            ownMail = !!old.ownMail;
+          }
+        } catch {}
+
+        $("form").addEventListener("input", (e) => {
+          if (e.target.id === "mail") ownMail = !!$("mail").value;
+          if (e.target.id === "name" && !ownMail)
+            $("mail").value = mailFrom($("name").value);
+          e.target.removeAttribute("aria-invalid");
+          say("");
+          draw();
+          save();
+        });
+        $("phone").addEventListener("change", () => {
+          $("phone").value = tidyPhone($("phone").value);
+          draw();
+          save();
+        });
+        $("form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          copyFooter();
+        });
+        $("code").addEventListener("click", copyCode);
+
+        draw();
+      }
+    </script>
+  </body>
+</html>

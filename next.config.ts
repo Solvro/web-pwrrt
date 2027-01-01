@@ -11,6 +11,15 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  // Short address of the team's e-mail footer generator, a static page in public/stopka.
+  redirects: async () =>
+    await Promise.resolve([
+      {
+        source: "/stopka",
+        destination: "/stopka/index.html",
+        permanent: false,
+      },
+    ]),
   transpilePackages: ["three"],
   typedRoutes: true,
 };
