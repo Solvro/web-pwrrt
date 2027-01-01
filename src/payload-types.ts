@@ -73,6 +73,7 @@ export interface Config {
     partners: Partner;
     teamMembers: TeamMember;
     media: Media;
+    footerPhotos: FooterPhoto;
     users: User;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -87,6 +88,7 @@ export interface Config {
     partners: PartnersSelect<false> | PartnersSelect<true>;
     teamMembers: TeamMembersSelect<false> | TeamMembersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    footerPhotos: FooterPhotosSelect<false> | FooterPhotosSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -106,6 +108,7 @@ export interface Config {
     'main-page': MainPage;
     departments: Department;
     'privacy-policy': PrivacyPolicy;
+    'footer-generator': FooterGenerator;
   };
   globalsSelect: {
     banner: BannerSelect<false> | BannerSelect<true>;
@@ -116,6 +119,7 @@ export interface Config {
     'main-page': MainPageSelect<false> | MainPageSelect<true>;
     departments: DepartmentsSelect<false> | DepartmentsSelect<true>;
     'privacy-policy': PrivacyPolicySelect<false> | PrivacyPolicySelect<true>;
+    'footer-generator': FooterGeneratorSelect<false> | FooterGeneratorSelect<true>;
   };
   locale: 'en' | 'pl';
   widgets: {
@@ -384,6 +388,29 @@ export interface TeamMember {
   createdAt: string;
 }
 /**
+ * Zdjęcia dodane na racing-pwr.pl/stopka. Usunięcie zdjęcia usuwa je też z wysłanych już maili tej osoby.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "footerPhotos".
+ */
+export interface FooterPhoto {
+  id: string;
+  name: string;
+  prefix?: string | null;
+  _objectKey?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
  * Konta osób, które mogą logować się do tego panelu. Usuń konto, gdy ktoś odchodzi z zespołu.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -459,6 +486,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'media';
         value: string | Media;
+      } | null)
+    | ({
+        relationTo: 'footerPhotos';
+        value: string | FooterPhoto;
       } | null)
     | ({
         relationTo: 'users';
@@ -618,6 +649,26 @@ export interface TeamMembersSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  prefix?: T;
+  _objectKey?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "footerPhotos_select".
+ */
+export interface FooterPhotosSelect<T extends boolean = true> {
+  name?: T;
   prefix?: T;
   _objectKey?: T;
   updatedAt?: T;
@@ -863,6 +914,21 @@ export interface PrivacyPolicy {
   createdAt?: string | null;
 }
 /**
+ * Ustawienia strony racing-pwr.pl/stopka.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "footer-generator".
+ */
+export interface FooterGenerator {
+  id: string;
+  /**
+   * Podaj go członkom zespołu, np. na Slacku. Bez tego kodu nikt nie wgra zdjęcia do stopki. Puste pole wyłącza wgrywanie.
+   */
+  photoCode?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "banner_select".
  */
@@ -967,6 +1033,16 @@ export interface DepartmentsSelect<T extends boolean = true> {
  */
 export interface PrivacyPolicySelect<T extends boolean = true> {
   content?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "footer-generator_select".
+ */
+export interface FooterGeneratorSelect<T extends boolean = true> {
+  photoCode?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
