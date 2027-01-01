@@ -10,6 +10,7 @@ import sharp from "sharp";
 
 import { Achievements } from "./collections/achievements";
 import { Bolids } from "./collections/bolids";
+import { FooterPhotos } from "./collections/footer-photos";
 import { Media } from "./collections/media";
 import { News } from "./collections/news";
 import Partners from "./collections/partners";
@@ -18,6 +19,7 @@ import { Users } from "./collections/users";
 import Banner from "./globals/banner";
 import Contact from "./globals/contact";
 import Departments from "./globals/departments";
+import FooterGenerator from "./globals/footer-generator";
 import FooterSection from "./globals/footer-section";
 import JoinUs from "./globals/join-us";
 import MainPage from "./globals/main-page";
@@ -46,6 +48,7 @@ export default buildConfig({
     Partners,
     TeamMembers,
     Media,
+    FooterPhotos,
     Users,
   ],
   globals: [
@@ -57,6 +60,7 @@ export default buildConfig({
     MainPage,
     Departments,
     PrivacyPolicy,
+    FooterGenerator,
   ],
   upload: {
     limits: {
@@ -91,6 +95,7 @@ export default buildConfig({
       alwaysInsertFields: true,
       collections: {
         media: true,
+        footerPhotos: true,
       },
       bucket: process.env.S3_BUCKET ?? "",
       config: {

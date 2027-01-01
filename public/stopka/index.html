@@ -233,7 +233,8 @@
           );
         }
         .check,
-        .acts,
+        .photo,
+        #form > .acts,
         #status {
           grid-column: 1 / -1;
         }
@@ -248,6 +249,70 @@
         display: flex;
         flex-wrap: wrap;
         gap: 12px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .label {
+        display: block;
+        font-size: 14px;
+        color: #cbc5c5;
+        margin-bottom: 6px;
+      }
+      #file {
+        position: absolute;
+        opacity: 0;
+        width: 1px;
+        height: 1px;
+      }
+      label.btn {
+        margin: 0;
+        color: #fff;
+        font-size: 15px;
+      }
+      #file:focus-visible + .btn {
+        outline: 3px solid #fff;
+        outline-offset: 2px;
+      }
+      #crop {
+        display: grid;
+        gap: 14px;
+        margin-top: 16px;
+        max-width: 340px;
+      }
+      canvas {
+        display: block;
+        width: 180px;
+        height: 180px;
+        margin-inline: auto;
+        border-radius: 50%;
+        background: #000;
+        cursor: grab;
+        touch-action: none;
+      }
+      canvas:active {
+        cursor: grabbing;
+      }
+      input[type="range"] {
+        width: 100%;
+        height: 32px;
+        margin: 0;
+        accent-color: #d41e3e;
+      }
+      .hint,
+      #photo-status {
+        margin: 0;
+        font-size: 14px;
+        color: #cbc5c5;
+      }
+      #photo-status:not(:empty) {
+        margin-top: 10px;
+      }
+      #photo-status.err {
+        color: #ff8a9b;
+      }
+      #preview img[width="145"] {
+        border-radius: 50%;
       }
       .acts .main {
         flex: 1 1 200px;
@@ -293,6 +358,51 @@
                 autocomplete="tel"
                 placeholder="+48 123 456 789"
               />
+            </div>
+            <div class="photo">
+              <span class="label">Zdjęcie (opcjonalnie)</span>
+              <div class="acts">
+                <input type="file" id="file" accept="image/*" />
+                <label for="file" class="btn" id="pick">Wybierz zdjęcie</label>
+                <button type="button" id="drop" hidden>Usuń ze stopki</button>
+              </div>
+              <div id="crop" hidden>
+                <canvas
+                  id="canvas"
+                  width="580"
+                  height="580"
+                  tabindex="0"
+                  role="img"
+                  aria-label="Kadr zdjęcia. Przesuwaj myszką, palcem albo strzałkami."
+                ></canvas>
+                <p class="hint">
+                  Przeciągnij zdjęcie, żeby ustawić twarz w kole.
+                </p>
+                <div>
+                  <label for="zoom">Przybliżenie</label>
+                  <input
+                    type="range"
+                    id="zoom"
+                    min="1"
+                    max="4"
+                    step="0.01"
+                    value="1"
+                  />
+                </div>
+                <div>
+                  <label for="team">Kod zespołu</label>
+                  <input type="text" id="team" autocomplete="off" />
+                </div>
+                <p class="hint">
+                  Zdjęcie zapisze się na racing-pwr.pl i zobaczy je każdy, kto
+                  dostanie Twojego maila.
+                </p>
+                <div class="acts">
+                  <button type="button" id="send">Wgraj zdjęcie</button>
+                  <button type="button" id="cancel">Anuluj</button>
+                </div>
+              </div>
+              <p id="photo-status" role="status"></p>
             </div>
             <label class="check"
               ><input type="checkbox" id="note" checked /><span
@@ -405,11 +515,15 @@
             ["adres", esc(ADDRESS)],
             ["link", a(SITE, "<b>racing-pwr.pl</b>")],
           ].filter(Boolean);
+          const logo = `<a href="${SITE}">${img("logo", 176, 42, TEAM)}</a>`;
+          const rule = `${table}><tr><td width="91" height="15" style="border-bottom:3px solid #D41E3E;font-size:1px;line-height:1px">&nbsp;</td></tr></table>`;
+          const portrait = `${table}><tr><td style="padding:0 0 19px 15px"><img src="${esc(d.photo)}" width="145" height="145" alt="${esc(d.name)}" style="display:block;border:0"></td></tr><tr><td>${logo}</td></tr></table>`;
           return (
             `<div style="${font}font-size:12px;line-height:14px">${d.note ? `<i>${esc(NOTE)}</i><br>` : ""}${CLOSING}</div>` +
+            (d.photo ? rule : "") +
             `${table}><tr>` +
-            `<td valign="top" style="padding:0 30px 0 0"><a href="${SITE}">${img("logo", 176, 42, TEAM)}</a></td>` +
-            `<td valign="top">${table} width="243">` +
+            `<td valign="top" style="padding:${d.photo ? 20 : 0}px 30px 0 0">${d.photo ? portrait : logo}</td>` +
+            `<td valign="top" style="padding:${d.photo ? 17 : 0}px 0 0 0">${table} width="243">` +
             `<tr><td style="${font}font-size:14px;line-height:18px;padding:0 0 16px 1px;white-space:nowrap"><b>${esc(d.name)}</b><br>${esc(d.role)}<br>${TEAM}</td></tr>` +
             `<tr><td style="border-top:3px solid #D41E3E;border-bottom:3px solid #D41E3E;padding:15px 0">${table}>` +
             contact
@@ -449,7 +563,13 @@
         const read = () => ({
           ...Object.fromEntries(FIELDS.map((f) => [f, $(f).value.trim()])),
           note: $("note").checked,
+          photo,
         });
+
+        // Address of the uploaded photo on this site, e.g. /api/footerPhotos/file/….png
+        let photo = "";
+        // The photo being cropped: { image, x, y }, with the centre of the circle in its pixels.
+        let crop = null;
 
         // The preview fills empty fields with the example from the placeholder.
         function draw() {
@@ -457,12 +577,16 @@
           const blank = !d.name && !d.role && !d.mail && !d.phone;
           for (const f of ["name", "role", "mail"]) d[f] ||= $(f).placeholder;
           if (blank) d.phone = $("phone").placeholder;
+          if (crop) d.photo = $("canvas").toDataURL("image/jpeg", 0.9);
           $("preview").innerHTML = footer(d, "");
         }
 
         function save() {
           try {
-            localStorage.setItem(KEY, JSON.stringify({ ...read(), ownMail }));
+            localStorage.setItem(
+              KEY,
+              JSON.stringify({ ...read(), ownMail, team: $("team").value }),
+            );
           } catch {}
         }
 
@@ -503,10 +627,154 @@
           };
           for (const f in bad) $(f).setAttribute("aria-invalid", !!bad[f]);
           const first = Object.keys(bad).find((f) => bad[f]);
-          if (!first) return d;
+          if (!first && crop) {
+            say("Najpierw kliknij „Wgraj zdjęcie” albo „Anuluj”.", true);
+            return null;
+          }
+          if (!first) {
+            // In the e-mail the photo needs its full address.
+            return { ...d, photo: d.photo && new URL(d.photo, SITE).href };
+          }
           say(bad[first], true);
           $(first).focus();
           return null;
+        }
+
+        function sayPhoto(text, err) {
+          $("photo-status").textContent = text;
+          $("photo-status").className = err ? "err" : "";
+        }
+
+        function showPhotoButtons() {
+          $("crop").hidden = !crop;
+          $("drop").hidden = !photo || !!crop;
+          $("pick").textContent =
+            photo || crop ? "Zmień zdjęcie" : "Wybierz zdjęcie";
+        }
+
+        // Side of the visible square, in pixels of the photo.
+        const cropSide = () =>
+          Math.min(crop.image.naturalWidth, crop.image.naturalHeight) /
+          $("zoom").value;
+
+        function drawCrop() {
+          const side = cropSide();
+          const keepInside = (v, size) =>
+            Math.min(Math.max(v, side / 2), size - side / 2);
+          crop.x = keepInside(crop.x, crop.image.naturalWidth);
+          crop.y = keepInside(crop.y, crop.image.naturalHeight);
+          const canvas = $("canvas");
+          const context = canvas.getContext("2d");
+          context.fillStyle = "#fff";
+          context.fillRect(0, 0, canvas.width, canvas.height);
+          context.imageSmoothingQuality = "high";
+          context.drawImage(
+            crop.image,
+            crop.x - side / 2,
+            crop.y - side / 2,
+            side,
+            side,
+            0,
+            0,
+            canvas.width,
+            canvas.height,
+          );
+          draw();
+        }
+
+        // Moves the photo by a distance on the screen.
+        function moveCrop(dx, dy) {
+          const scale = cropSide() / $("canvas").clientWidth;
+          crop.x -= dx * scale;
+          crop.y -= dy * scale;
+          drawCrop();
+        }
+
+        function closeCrop() {
+          crop = null;
+          $("file").value = "";
+          showPhotoButtons();
+          draw();
+        }
+
+        async function openPhoto(file) {
+          const image = new Image();
+          const url = URL.createObjectURL(file);
+          image.src = url;
+          try {
+            await image.decode();
+          } catch {
+            sayPhoto(
+              "Nie mogę otworzyć tego pliku. Wybierz zdjęcie JPG lub PNG.",
+              true,
+            );
+            $("file").value = "";
+            return;
+          } finally {
+            URL.revokeObjectURL(url);
+          }
+          // Faces are usually above the middle of a portrait photo.
+          crop = {
+            image,
+            x: image.naturalWidth / 2,
+            y: image.naturalHeight * 0.4,
+          };
+          $("zoom").value = 1;
+          sayPhoto("");
+          showPhotoButtons();
+          drawCrop();
+        }
+
+        const UPLOAD_ERRORS = {
+          disabled:
+            "Wgrywanie zdjęć jest wyłączone. Napisz do osoby, która zajmuje się stroną.",
+          wrong_code: "Zły kod zespołu.",
+          too_large: "To zdjęcie jest za duże. Wybierz inne.",
+          not_an_image: "Nie mogę odczytać tego zdjęcia. Wybierz inne.",
+        };
+
+        async function sendPhoto() {
+          const name = $("name").value.trim();
+          const team = $("team").value.trim();
+          const missing = !name ? "name" : !team ? "team" : "";
+          if (missing) {
+            sayPhoto(
+              missing === "name"
+                ? "Najpierw wpisz imię i nazwisko."
+                : "Wpisz kod zespołu.",
+              true,
+            );
+            $(missing).focus();
+            return;
+          }
+          $("send").disabled = true;
+          sayPhoto("Wgrywam zdjęcie...");
+          try {
+            const blob = await new Promise((done) =>
+              $("canvas").toBlob(done, "image/jpeg", 0.92),
+            );
+            const body = new FormData();
+            body.append("name", name);
+            body.append("photo", blob, "photo.jpg");
+            const response = await fetch("/api/email-footer/photo", {
+              method: "POST",
+              headers: { "x-team-code": encodeURIComponent(team) },
+              body,
+            });
+            const answer = await response.json();
+            if (!response.ok) throw new Error(answer.error);
+            photo = answer.url;
+            closeCrop();
+            save();
+            sayPhoto("Zdjęcie jest w stopce. Teraz skopiuj stopkę.");
+          } catch (error) {
+            sayPhoto(
+              UPLOAD_ERRORS[error.message] ||
+                "Nie udało się wgrać zdjęcia. Spróbuj ponownie za chwilę.",
+              true,
+            );
+          }
+          $("send").disabled = false;
         }
 
         // Older browsers: select a hidden copy of the footer and copy the selection.
@@ -575,6 +843,8 @@
             for (const f of FIELDS) $(f).value = old[f] || "";
             $("note").checked = old.note !== false;
             ownMail = !!old.ownMail;
+            photo = old.photo || "";
+            $("team").value = old.team || "";
           }
         } catch {}
 
@@ -598,6 +868,50 @@
         });
         $("code").addEventListener("click", copyCode);
 
+        $("file").addEventListener("change", () => {
+          if ($("file").files[0]) openPhoto($("file").files[0]);
+        });
+        $("zoom").addEventListener("input", drawCrop);
+        $("send").addEventListener("click", sendPhoto);
+        $("cancel").addEventListener("click", () => {
+          closeCrop();
+          sayPhoto("");
+        });
+        $("drop").addEventListener("click", () => {
+          photo = "";
+          showPhotoButtons();
+          sayPhoto("");
+          draw();
+          save();
+        });
+        $("team").addEventListener("keydown", (e) => {
+          if (e.key !== "Enter") return;
+          e.preventDefault();
+          sendPhoto();
+        });
+        let last = null;
+        $("canvas").addEventListener("pointerdown", (e) => {
+          last = e;
+          $("canvas").setPointerCapture(e.pointerId);
+        });
+        $("canvas").addEventListener("pointermove", (e) => {
+          if (!crop || !$("canvas").hasPointerCapture(e.pointerId)) return;
+          moveCrop(e.clientX - last.clientX, e.clientY - last.clientY);
+          last = e;
+        });
+        $("canvas").addEventListener("keydown", (e) => {
+          const step = {
+            ArrowLeft: [-4, 0],
+            ArrowRight: [4, 0],
+            ArrowUp: [0, -4],
+            ArrowDown: [0, 4],
+          }[e.key];
+          if (!step) return;
+          e.preventDefault();
+          moveCrop(...step);
+        });
+
+        showPhotoButtons();
         draw();
       }
     </script>
